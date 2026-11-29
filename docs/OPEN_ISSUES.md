@@ -27,7 +27,8 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
     — przy uruchomieniu lokalnym bez HTTPS nie mają zastosowania albo wymagają doprecyzowania.
 9. **Zadania bez osoby (kolumna J):** F-1.1 Makiety (4 h), B-7.1 — wszystkie 3 zadania (CSRF, ukrywanie błędów,
    minimalizacja danych), F-7.2 „ograniczenie animacji (prefers-reduced-motion)”.
-10. **Nierówne obciążenie** (średnia z szacunków): PW 28,5 h, MM 16,6 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,3 h.
+10. **Nierówne obciążenie** (średnia z szacunków): PW 25,3 h, MM 19,8 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,3 h
+    (równy podział ≈ 19,1 h). 2026-11-29: 4 zadania B-1.2 przeniesione z PW na MM. Do odciążenia nadal PW, do dociążenia GG i PE.
 
 ## Ogólne
 11. **Kalorie:** przyjęto ręczne wpisywanie. Alternatywa: szacowanie z formy, czasu i wagi z profilu (nowe wymaganie).
