@@ -2,9 +2,13 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
+use App\Filter\ActivitySortFilter;
+use App\Filter\DateRangeFilter;
 use App\Repository\ActivityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -15,7 +19,47 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ApiResource(
-    operations: [new GetCollection(), new Get()],
+    operations: [
+        new GetCollection(parameters: [
+            'from' => new QueryParameter(
+                filter: new DateRangeFilter(),
+                property: 'date',
+                filterContext: 'from',
+                schema: ['type' => 'string', 'format' => 'date'],
+                description: 'Data od (włącznie), RRRR-MM-DD',
+                constraints: [new Assert\Date()],
+            ),
+            'to' => new QueryParameter(
+                filter: new DateRangeFilter(),
+                property: 'date',
+                filterContext: 'to',
+                schema: ['type' => 'string', 'format' => 'date'],
+                description: 'Data do (włącznie), RRRR-MM-DD; nie wcześniejsza niż „from”',
+                constraints: [new Assert\Date()],
+            ),
+            'exerciseType' => new QueryParameter(
+                filter: new ExactFilter(),
+                property: 'exerciseType',
+                schema: ['type' => 'integer'],
+                description: 'ID formy ćwiczenia',
+                constraints: [new Assert\Regex('/^\d+$/')],
+            ),
+            'sort' => new QueryParameter(
+                filter: new ActivitySortFilter(),
+                schema: ['type' => 'string', 'enum' => ActivitySortFilter::FIELDS],
+                description: 'Pole sortowania (domyślnie date)',
+                constraints: [new Assert\Choice(choices: ActivitySortFilter::FIELDS)],
+                default: 'date',
+            ),
+            'order' => new QueryParameter(
+                schema: ['type' => 'string', 'enum' => ActivitySortFilter::DIRECTIONS],
+                description: 'Kierunek sortowania (domyślnie desc)',
+                constraints: [new Assert\Choice(choices: ActivitySortFilter::DIRECTIONS)],
+                default: 'desc',
+            ),
+        ]),
+        new Get(),
+    ],
     normalizationContext: ['groups' => ['activity:read']],
     order: ['date' => 'DESC', 'id' => 'DESC'],
 )]
