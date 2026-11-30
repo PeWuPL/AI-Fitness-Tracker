@@ -28,7 +28,10 @@ Konta (hasło `Demo1234!`): `demo@samozamykacz.local` (4 formy, ok. 60 dni aktyw
 
 Inne porty: `BACKEND_PORT=8080 FRONTEND_PORT=3100 scripts/frontend.sh`.
 
-Dokumentacja API: http://localhost:8000/api. Baza SQLite: `backend/var/data_dev.db`.
+Dokumentacja API: http://localhost:8000/api/docs (Swagger UI). Baza SQLite: `backend/var/data_dev.db`.
+
+`GET /api/activities` — parametry: `from`, `to` (RRRR-MM-DD, włącznie), `exerciseType` (ID formy),
+`sort` (`date` | `steps` | `caloriesBurned`), `order` (`asc` | `desc`), `page`.
 Inny UID/GID niż 1000: `UID=$(id -u) GID=$(id -g) docker compose build`.
 
 ## Dokumentacja
