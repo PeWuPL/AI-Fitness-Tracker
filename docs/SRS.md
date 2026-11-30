@@ -6,6 +6,11 @@
 >
 > **Decyzja zespołu (2026-11-26):** projekt działa lokalnie, bez wdrożenia. Poza zakresem: e-mail aktywacyjny,
 > zmiana hasła i usunięcie konta. Odpowiednie punkty są przekreślone poniżej; w .docx jeszcze ich nie usunięto.
+>
+> **Decyzje zespołu (2026-11-30, makiety — `DESIGN.md`):** aktywność nie ma pól „wartość” i „notatka”; zamiast nich
+> tytuł, godzina rozpoczęcia i miary (dystans, czas, tempo, tętno, VO2 max, kroki, kalorie). Forma ćwiczenia bez
+> jednostki. Stoper i mapa na ekranie Mierzenie aktywności są wyłącznie kosmetyczne (bez GPS). Zmiany oznaczone
+> „zmiana 2026-11-30”; w .docx jeszcze ich nie ma.
 
 ---
 
@@ -37,7 +42,7 @@ Gromadzenie informacji o ćwiczeniach w jednym miejscu i analiza własnej aktywn
 Aby zapisywać ćwiczenia, sprawdzać historię treningów i porównywać wyniki z różnych okresów.
 
 **Cele główne**
-- Rejestrowanie aktywności z rodzajem ćwiczenia, datą i uzyskaną wartością.
+- Rejestrowanie aktywności z rodzajem ćwiczenia, datą ~~i uzyskaną wartością~~ i godziną oraz miarami (dystans, czas, kroki, kalorie itd.). *(zmiana 2026-11-30)*
 - Wykresy dopasowane do rodzaju aktywności.
 - Przeglądanie, edycja i usuwanie historii treningów.
 - Statystyki i podsumowania z wybranego okresu.
@@ -156,6 +161,7 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 - WF-1.3: System musi odrzucić rejestrację, gdy e-mail jest zajęty albo hasło ma mniej niż 8 znaków, i wyświetlić komunikat.
 - WF-1.4: System pozwala na logowanie e-mailem i hasłem. Przy błędnych danych pokazuje ogólny komunikat (bez ujawniania, czy konto istnieje).
 - WF-1.5: System musi czasowo zablokować logowanie po 5 nieudanych próbach.
+- WF-1.6: Rejestracja wymaga podania imienia, powtórzenia hasła i akceptacji polityki prywatności; system odrzuca ją, gdy hasła się różnią lub brak akceptacji. *(zmiana 2026-11-30)*
 
 ### 3.2 Część publiczna
 **3.2.1 Opis** — Strona główna, polityka prywatności i zgoda na ciasteczka. Priorytet: **średni**
@@ -182,6 +188,7 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 - WF-4.2: System daje możliwość przewijania wykresu w lewo i w prawo (poprzednie/następne dni) i jego przybliżania.
 - WF-4.3: System musi dobrać typ wykresu do formy ćwiczenia (np. liniowy dla dystansu, słupkowy dla powtórzeń).
 - WF-4.4: Przy braku danych system musi wyświetlić komunikat „Brak aktywności” z odnośnikiem do ekranu Mierzenie aktywności.
+- WF-4.5: Wykres dnia ma oś czasu w godzinach; aktywności są umieszczane według godziny rozpoczęcia. *(zmiana 2026-11-30)*
 
 ### 3.5 Karty wykresów i statystyk
 **3.5.1 Opis** — Karty z wykresami i statystykami w Menu głównym. Priorytet: **wysoki**
@@ -196,7 +203,7 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 **3.6.1 Opis** — Lista wykonanych aktywności z krótkim podsumowaniem, filtrowanie i sortowanie. Priorytet: **wysoki**
 
 **3.6.2 Wymagania funkcjonalne**
-- WF-6.1: System musi wyświetlić pod kartami listę aktywności; każdy wpis pokazuje formę, datę, wartość, liczbę kroków i spalone kalorie.
+- ~~WF-6.1: System musi wyświetlić pod kartami listę aktywności; każdy wpis pokazuje formę, datę, wartość, liczbę kroków i spalone kalorie.~~ — zastąpione przez WF-6.11 *(zmiana 2026-11-30)*
 - WF-6.2: Historia udostępnia panel filtrowania (wymagania w sekcji 3.11).
 - WF-6.3: System daje możliwość sortowania listy po dacie, liczbie kroków i spalonych kaloriach, rosnąco lub malejąco.
 - WF-6.4: Domyślnie lista jest posortowana po dacie, od najnowszej.
@@ -206,35 +213,53 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 - WF-6.8: System pozwala na edycję wpisu inline; błędne dane są odrzucane z komunikatem przy polu.
 - WF-6.9: System pozwala na usunięcie wpisu po potwierdzeniu.
 - WF-6.10: System musi odświeżyć wykresy po edycji lub usunięciu wpisu.
+- WF-6.11: System musi wyświetlić pod kartami listę aktywności; każdy wpis pokazuje tytuł, formę, datę oraz podane miary
+  (dystans, śr. tempo, czas, tętno, kroki, kalorie) i miniaturę mapy (statyczny obraz zastępczy). *(zmiana 2026-11-30)*
+- WF-6.12: Pod każdym wpisem historii jest pasek akcji: ulubione, udostępnij, pobierz, więcej, polub, statystyki, trofeum
+  (działanie przycisków do ustalenia — `OPEN_ISSUES.md`). *(zmiana 2026-11-30)*
+- WF-6.13: Szczegóły aktywności pokazują wskaźnik „kcal na 1000 kroków”, wyliczany, gdy podano kroki (> 0) i kalorie. *(zmiana 2026-11-30)*
 
 ### 3.7 Mierzenie aktywności
 **3.7.1 Opis** — Wprowadzanie danych o ćwiczeniu. Priorytet: **wysoki**
 
 **3.7.2 Wymagania funkcjonalne**
-- WF-7.1: System musi udostępniać formularz z polami: forma ćwiczenia (lista), data (domyślnie dzisiejsza), wartość; opcjonalnie liczba kroków, spalone kalorie (kcal), notatka.
-- WF-7.2: System musi wyświetlić jednostkę wartości zgodną z wybraną formą (km, min, powtórzenia).
-- WF-7.3: System musi odrzucić zapis, gdy pole wymagane jest puste, data jest z przyszłości albo wartość, kroki lub kalorie są ujemne lub nie są liczbą (kroki — liczba całkowita), i wskazać błędne pole.
+- ~~WF-7.1: System musi udostępniać formularz z polami: forma ćwiczenia (lista), data (domyślnie dzisiejsza), wartość; opcjonalnie liczba kroków, spalone kalorie (kcal), notatka.~~ — zastąpione przez WF-7.5 *(zmiana 2026-11-30)*
+- ~~WF-7.2: System musi wyświetlić jednostkę wartości zgodną z wybraną formą (km, min, powtórzenia).~~ — brak pola wartość *(zmiana 2026-11-30)*
+- ~~WF-7.3: System musi odrzucić zapis, gdy pole wymagane jest puste, data jest z przyszłości albo wartość, kroki lub kalorie są ujemne lub nie są liczbą (kroki — liczba całkowita), i wskazać błędne pole.~~ — zastąpione przez WF-7.7 *(zmiana 2026-11-30)*
 - WF-7.4: System musi potwierdzić zapis komunikatem i wyczyścić formularz.
+- WF-7.5: System musi udostępniać formularz z polami: forma ćwiczenia (lista), data i godzina rozpoczęcia (domyślnie bieżące),
+  tytuł (opcjonalny, nadaje użytkownik) oraz miary: dystans (km), czas trwania, tempo (min/km), tętno (bpm), VO2 max,
+  kroki, spalone kalorie (kcal). Miary wpisuje się ręcznie; dopuszczalne są wartości losowe (dane demonstracyjne). *(zmiana 2026-11-30)*
+- WF-7.6: Aktywność musi mieć co najmniej jedną miarę (obserwacja = data + wartość, OG-6). *(zmiana 2026-11-30)*
+- WF-7.7: System musi odrzucić zapis, gdy brak formy lub daty, data jest z przyszłości, nie podano żadnej miary albo miara
+  jest ujemna lub nie jest liczbą (kroki — liczba całkowita), i wskazać błędne pole. *(zmiana 2026-11-30)*
+- WF-7.8: Ekran zawiera stoper (START / ZAKOŃCZ) i mapę — wyłącznie elementy kosmetyczne: bez geolokalizacji i GPS,
+  mapa to statyczny obraz zastępczy. *(zmiana 2026-11-30)*
 
 ### 3.8 Zarządzanie formami ćwiczeń
 **3.8.1 Opis** — Zmienne (formy ćwiczeń), do których przypisuje się obserwacje. Priorytet: **wysoki**
 
 **3.8.2 Wymagania funkcjonalne**
-- WF-8.1: System pozwala na dodanie formy ćwiczenia z nazwą, jednostką i typem wykresu.
-- WF-8.2: System pozwala na edycję nazwy, jednostki i typu wykresu.
+- WF-8.1: System pozwala na dodanie formy ćwiczenia z nazwą~~, jednostką~~ i typem wykresu. *(zmiana 2026-11-30)*
+- WF-8.2: System pozwala na edycję nazwy~~, jednostki~~ i typu wykresu. *(zmiana 2026-11-30)*
 - WF-8.3: System pozwala na usunięcie formy; musi ostrzec, że zostaną usunięte także jej obserwacje.
 - WF-8.4: System musi odrzucić formę o nazwie, która już istnieje na koncie użytkownika.
+- WF-8.5: Lista form pokazuje przy każdej formie liczbę jej aktywności. *(zmiana 2026-11-30)*
 
 ### 3.9 Podsumowanie okresowe i cele treningowe (O mnie)
 **3.9.1 Opis** — Podsumowanie ćwiczeń w wybranym okresie. Priorytet: **średni**
 
 **3.9.2 Wymagania funkcjonalne**
-- WF-9.1: System musi wyświetlić podsumowanie bieżącego miesiąca: liczbę treningów i sumę wartości dla każdej formy.
+- WF-9.1: System musi wyświetlić podsumowanie bieżącego miesiąca: liczbę treningów ~~i sumę wartości dla każdej formy~~ i średnią aktywność (WF-9.7). *(zmiana 2026-11-30)*
 - WF-9.2: System daje możliwość zmiany okresu na tydzień, miesiąc, rok lub zakres własny.
 - WF-9.3: System musi odrzucić zakres, w którym data początkowa jest późniejsza niż końcowa.
 - WF-9.4: System pozwala na ustawienie celu dla wybranej formy ćwiczenia (wartość docelowa i okres realizacji).
 - WF-9.5: System musi wyświetlać postęp realizacji celu na podstawie zapisanych aktywności.
 - WF-9.6: System pozwala na edycję i usunięcie celu.
+- WF-9.7: Ekran O mnie pokazuje średnią aktywność w bieżącym miesiącu (spalone kalorie, tętno, dystans, VO2 max, liczba
+  treningów) i wykres dzienny tygodnia (PN–ND). *(zmiana 2026-11-30)*
+- WF-9.8: Ekran O mnie zawiera informacje o koncie (awatar z inicjałem imienia, panel użytkownika — sekcja 3.10).
+  Logowanie jest wyłącznie na osobnym ekranie. *(zmiana 2026-11-30)*
 
 ### 3.10 Panel użytkownika
 **3.10.1 Opis** — Ustawienia konta i wylogowanie. Priorytet: **średni**
@@ -285,13 +310,16 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 ### 4.1 Logiczny model danych
 (do uzupełnienia — diagram encji: Użytkownik, Forma ćwiczenia, Aktywność, Cel, Ustawienia kart)
 
+Zmiany 2026-11-30: Aktywność — bez `wartość` i `notatka`; nowe: tytuł, godzina rozpoczęcia (data → data i godzina),
+dystans, czas trwania, tempo, tętno, VO2 max (kroki i kalorie bez zmian). Forma ćwiczenia — bez `jednostka`.
+
 ### 4.2 Raporty
 - **Wykresy i statystyki (Menu główne):** ulubiona aktywność z przewijaniem dni oraz karty z wykresami i statystykami.
-- **Podsumowanie okresowe (O mnie):** liczba treningów i sumy wartości według form w wybranym okresie; postęp celów.
+- **Podsumowanie okresowe (O mnie):** liczba treningów ~~i sumy wartości według form~~ i średnia aktywność w wybranym okresie; postęp celów. *(zmiana 2026-11-30)*
 - **Historia aktywności (Menu główne):** lista aktywności z filtrowaniem po okresie i formie oraz sortowaniem po dacie, krokach i kaloriach.
 
 ### 4.3 Pozyskiwanie, integralność, przechowywanie i usuwanie danych
-- **Pozyskiwanie:** użytkownik ręcznie wprowadza formę, datę i wartość, opcjonalnie kroki, kalorie i notatkę. Brak automatycznego pobierania z GPS i zegarków.
+- **Pozyskiwanie:** użytkownik ręcznie wprowadza formę, datę i godzinę, tytuł i miary (WF-7.5); ~~wartość, notatkę~~ *(zmiana 2026-11-30)*. Brak automatycznego pobierania z GPS i zegarków.
 - **Integralność i przechowywanie:** baza SQLite przez Doctrine. Walidacja pól wymaganych, typów liczbowych, zakresów dat i relacji użytkownik–forma–aktywność.
 - **Usuwanie:** użytkownik usuwa własne aktywności i cele ~~oraz trwale usuwa konto z danymi po potwierdzeniu hasłem~~ (poza zakresem). Usunięcie formy usuwa jej obserwacje po ostrzeżeniu.
 
@@ -308,11 +336,11 @@ Interfejs dostępny przez przeglądarkę, dostosowany do urządzeń mobilnych i 
 - UI-1.3 Stopka: odnośnik do polityki prywatności (1.3.1).
 
 **UI-2: Ekran logowania**
-- UI-2.1 Formularz: pole e-mail (2.1.1), pole hasła (2.1.2), przycisk „Zaloguj się” (2.1.3), komunikat błędnych danych (2.1.4), komunikat o ~~nieaktywnym koncie lub~~ czasowej blokadzie (2.1.5).
+- UI-2.1 Formularz: pole e-mail (2.1.1), pole hasła (2.1.2), przycisk „Zaloguj się” (2.1.3), komunikat błędnych danych (2.1.4), komunikat o ~~nieaktywnym koncie lub~~ czasowej blokadzie (2.1.5), pokaż/ukryj hasło (2.1.6) *(zmiana 2026-11-30)*.
 - UI-2.2 Nawigacja: odnośnik do rejestracji (2.2.1).
 
 **UI-3: Ekran rejestracji**
-- UI-3.1 Formularz: pole e-mail (3.1.1), pole hasła (3.1.2), przycisk „Zarejestruj się” (3.1.3), komunikaty: nieprawidłowy e-mail (3.1.4), hasło krótsze niż 8 znaków (3.1.5), zajęty e-mail (3.1.6).
+- UI-3.1 Formularz: pole e-mail (3.1.1), pole hasła (3.1.2), przycisk „Zarejestruj się” (3.1.3), komunikaty: nieprawidłowy e-mail (3.1.4), hasło krótsze niż 8 znaków (3.1.5), zajęty e-mail (3.1.6); *(zmiana 2026-11-30)*: imię (3.1.7), powtórz hasło (3.1.8), pokaż/ukryj hasło (3.1.9), akceptacja polityki prywatności z odnośnikiem (3.1.10), komunikat „hasła się różnią” (3.1.11).
 - ~~UI-3.2 Potwierdzenie: informacja o wysłaniu wiadomości aktywacyjnej (3.2.1), komunikat o poprawnej aktywacji (3.2.2).~~ — **poza zakresem**
 - UI-3.3 Nawigacja: odnośnik do logowania (3.3.1).
 
@@ -320,29 +348,32 @@ Interfejs dostępny przez przeglądarkę, dostosowany do urządzeń mobilnych i 
 - UI-4.1 Dolny pasek: „Menu główne” z ikoną domu (4.1.1), „Mierzenie aktywności” (4.1.2), „O mnie” z ikoną użytkownika (4.1.3), wyróżnienie aktywnego ekranu (4.1.4).
 
 **UI-5: Menu główne (Home)**
-- UI-5.1 Wykres ulubionej aktywności: nazwa aktywności (5.1.1), wykres wartości (5.1.2), przyciski poprzedni/następny dzień (5.1.3–5.1.4), przybliżanie (5.1.5), komunikat „Brak aktywności” (5.1.6), odnośnik do dodawania aktywności (5.1.7).
+- UI-5.1 Wykres ulubionej aktywności: nazwa aktywności (5.1.1), wykres ~~wartości~~ miary z osią godzinową (5.1.2) *(zmiana 2026-11-30)*, przyciski poprzedni/następny dzień (5.1.3–5.1.4), przybliżanie (5.1.5), komunikat „Brak aktywności” (5.1.6), odnośnik do dodawania aktywności (5.1.7).
 - UI-5.2 Karty: wykresy pozostałych form (5.2.1), karta statystyk — suma, średnia, maksimum (5.2.2), przyciski przesuwania (5.2.3), zmiana kolejności (5.2.4), ukrywanie i pokazywanie (5.2.5).
-- UI-5.3 Historia: lista aktywności (5.3.1), forma (5.3.2), data (5.3.3), wartość z jednostką (5.3.4), kroki i kalorie, jeśli podane (5.3.5), przejście do szczegółów (5.3.6).
+- UI-5.3 Historia: lista aktywności (5.3.1), forma (5.3.2), data (5.3.3), ~~wartość z jednostką (5.3.4)~~, kroki i kalorie, jeśli podane (5.3.5), przejście do szczegółów (5.3.6); *(zmiana 2026-11-30)*: tytuł (5.3.7), dystans, śr. tempo, czas, tętno (5.3.8), miniatura mapy — obraz zastępczy (5.3.9), pasek akcji (5.3.10).
 
 **UI-6: Filtrowanie i sortowanie historii**
 - UI-6.1 Panel filtrowania: data początkowa (6.1.1), data końcowa (6.1.2), forma ćwiczenia (6.1.3), „Zastosuj” (6.1.4), „Wyczyść” (6.1.5), komunikat o braku wyników (6.1.6).
 - UI-6.2 Sortowanie: kryterium — data, kroki, kalorie (6.2.1), kolejność rosnąca/malejąca (6.2.2).
 
 **UI-7: Szczegóły aktywności**
-- UI-7.1 Informacje: forma (7.1.1), data (7.1.2), wartość z jednostką (7.1.3), kroki i kalorie (7.1.4), notatka (7.1.5).
+- UI-7.1 Informacje: forma (7.1.1), data (7.1.2), ~~wartość z jednostką (7.1.3)~~, kroki i kalorie (7.1.4), ~~notatka (7.1.5)~~; *(zmiana 2026-11-30)*: tytuł (7.1.6), pozostałe miary (7.1.7), kcal na 1000 kroków (7.1.8).
 - UI-7.2 Zarządzanie: przycisk edycji (7.2.1), pola edycji (7.2.2), zapis zmian (7.2.3), usunięcie (7.2.4), potwierdzenie usunięcia (7.2.5), komunikaty walidacyjne (7.2.6).
 
 **UI-8: Mierzenie aktywności (Record)**
-- UI-8.1 Formularz: forma ćwiczenia (8.1.1), data (8.1.2), wartość (8.1.3), etykieta jednostki (8.1.4), opcjonalnie kroki (8.1.5), kalorie (8.1.6), notatka (8.1.7), „Zapisz” (8.1.8).
+- UI-8.1 Formularz: forma ćwiczenia (8.1.1), data (8.1.2), ~~wartość (8.1.3), etykieta jednostki (8.1.4)~~, opcjonalnie kroki (8.1.5), kalorie (8.1.6), ~~notatka (8.1.7)~~, „Zapisz” (8.1.8); *(zmiana 2026-11-30)*: godzina rozpoczęcia (8.1.9), tytuł (8.1.10), dystans, czas trwania, tempo, tętno, VO2 max (8.1.11), „Anuluj” (8.1.12).
+- UI-8.3 Elementy kosmetyczne *(zmiana 2026-11-30)*: wybór formy, przycisk START / ZAKOŃCZ (8.3.1), stoper „Czas treningu” (8.3.2), kafelki dystans / tempo / kcal (8.3.3), mapa — obraz zastępczy (8.3.4).
 - UI-8.2 Komunikaty: błędne lub brakujące dane (8.2.1), potwierdzenie zapisu (8.2.2).
 
 **UI-9: Zarządzanie formami ćwiczeń**
-- UI-9.1 Lista form: lista (9.1.1), dodaj (9.1.2), edytuj (9.1.3), usuń (9.1.4).
-- UI-9.2 Formularz formy: nazwa (9.2.1), jednostka (9.2.2), typ wykresu (9.2.3), zapis (9.2.4), komunikat o istniejącej nazwie (9.2.5), ostrzeżenie o usunięciu obserwacji (9.2.6).
+- UI-9.1 Lista form: lista (9.1.1), dodaj (9.1.2), edytuj (9.1.3), usuń (9.1.4), liczba aktywności przy formie (9.1.5) *(zmiana 2026-11-30)*.
+- UI-9.2 Formularz formy: nazwa (9.2.1), ~~jednostka (9.2.2)~~ *(zmiana 2026-11-30)*, typ wykresu (9.2.3), zapis (9.2.4), komunikat o istniejącej nazwie (9.2.5), ostrzeżenie o usunięciu obserwacji (9.2.6).
 
 **UI-10: O mnie**
-- UI-10.1 Podsumowanie okresowe: liczba treningów (10.1.1), wartości według form (10.1.2), wybór okresu — tydzień, miesiąc, rok (10.1.3), własny zakres dat (10.1.4), komunikat błędnego zakresu (10.1.5).
+- UI-10.1 Podsumowanie okresowe: liczba treningów (10.1.1), ~~wartości według form (10.1.2)~~ *(zmiana 2026-11-30)*, wybór okresu — tydzień, miesiąc, rok (10.1.3), własny zakres dat (10.1.4), komunikat błędnego zakresu (10.1.5).
 - UI-10.2 Cele treningowe: lista celów (10.2.1), dodaj cel (10.2.2), forma ćwiczenia (10.2.3), wartość docelowa (10.2.4), okres realizacji (10.2.5), zapis (10.2.6), wskaźnik postępu (10.2.7), edytuj (10.2.8), usuń (10.2.9).
+- UI-10.3 Średnia aktywność miesiąca *(zmiana 2026-11-30)*: spalone kalorie (10.3.1), tętno (10.3.2), dystans i VO2 max (10.3.3), liczba treningów (10.3.4), wykres dzienny tygodnia PN–ND (10.3.5).
+- UI-10.4 Konto *(zmiana 2026-11-30)*: awatar z inicjałem imienia (10.4.1), panel użytkownika UI-11 na ekranie O mnie (10.4.2).
 
 **UI-11: Panel użytkownika**
 - UI-11.1 Profil: imię (11.1.1), wiek (11.1.2), waga (11.1.3), wzrost (11.1.4), zapis (11.1.5).
@@ -429,11 +460,11 @@ Interfejs dostępny przez przeglądarkę, dostosowany do urządzeń mobilnych i 
 
 | Pojęcie | Definicja |
 |---|---|
-| Aktywność / obserwacja | Pojedynczy zapis ćwiczenia: data i wartość, opcjonalnie kroki, spalone kalorie, notatka. |
-| Forma ćwiczenia / zmienna | Rodzaj aktywności (np. bieganie, rower). Ma nazwę, jednostkę i typ wykresu. |
+| Aktywność / obserwacja | Pojedynczy zapis ćwiczenia: forma, data i godzina, tytuł oraz co najmniej jedna miara (dystans, czas, tempo, tętno, VO2 max, kroki, kalorie). |
+| Forma ćwiczenia / zmienna | Rodzaj aktywności (np. bieganie, rower). Ma nazwę i typ wykresu. |
 | Cel treningowy | Wartość docelowa dla formy ćwiczenia w określonym okresie; postęp liczony z zapisanych aktywności. |
 | Ulubiona aktywność | Forma ćwiczenia, której wykres wyświetla się jako pierwszy w Menu głównym. |
-| Jednostka | Miara wartości obserwacji (km, min, powtórzenia). |
+| Miara | Wartość liczbowa obserwacji: dystans (km), czas trwania, tempo (min/km), tętno (bpm), VO2 max, kroki, kalorie (kcal). |
 | Kroki | Liczba kroków w czasie aktywności (liczba całkowita, opcjonalna). |
 | Spalone kalorie | Szacunkowa energia wydatkowana w czasie aktywności, w kcal (opcjonalna). |
 | Filtrowanie | Zawężenie historii do aktywności z wybranego zakresu dat i/lub formy ćwiczenia. |
@@ -441,8 +472,8 @@ Interfejs dostępny przez przeglądarkę, dostosowany do urządzeń mobilnych i 
 | Karta | Przesuwany panel w Menu głównym z wykresem lub statystykami. |
 | Wstążka | Stały pasek nawigacji na dole ekranu (Menu główne, Mierzenie aktywności, O mnie). |
 | Menu główne (Home) | Ekran startowy części zamkniętej: wykres ulubionej aktywności, karty, historia. |
-| Mierzenie aktywności (Record) | Ekran z formularzem wprowadzania obserwacji. |
-| O mnie | Ekran z podsumowaniem okresowym, celami treningowymi i panelem użytkownika. |
+| Mierzenie aktywności (Record) | Ekran wprowadzania obserwacji: formularz oraz kosmetyczny stoper i mapa zastępcza. |
+| O mnie | Ekran z informacjami o koncie: średnia aktywność miesiąca, podsumowanie okresowe, cele treningowe, panel użytkownika. |
 | Historia aktywności | Lista zapisanych obserwacji z krótkim podsumowaniem. |
 | Podsumowanie okresowe | Zestawienie ćwiczeń w wybranym okresie (domyślnie miesiąc). |
 | Część publiczna / zamknięta | Strony dostępne bez logowania / tylko po zalogowaniu. |
