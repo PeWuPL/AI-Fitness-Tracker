@@ -7,7 +7,8 @@ case "${1:-start}" in
     start)
         compose up -d --build php
         compose exec php composer install -n
-        compose exec php bin/console doctrine:migrations:migrate -n --allow-no-migration
+        compose exec php php bin/console lexik:jwt:generate-keypair --skip-if-exists
+        compose exec php php bin/console doctrine:migrations:migrate -n --allow-no-migration
         echo "Backend: http://localhost:$BACKEND_PORT  (API: http://localhost:$BACKEND_PORT/api)"
         ;;
     stop)  compose stop php ;;
