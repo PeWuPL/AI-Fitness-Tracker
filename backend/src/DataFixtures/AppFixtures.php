@@ -27,7 +27,9 @@ class AppFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        mt_srand(2026); // powtarzalne wartości przy każdym załadowaniu
+        // Stałe ziarno: ten sam zestaw danych przy każdym załadowaniu tego samego dnia.
+        // Daty liczone są od dzisiaj, więc z dnia na dzień zestaw się przesuwa.
+        mt_srand(2026);
 
         $demo = $this->createUser($manager, 'demo@samozamykacz.local', 'Demo', 25, '75.00', '180.00');
         $run = $this->createType($manager, $demo, 'Bieg', 'km', 'line');
