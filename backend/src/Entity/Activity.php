@@ -84,18 +84,51 @@ class Activity
     #[Groups(['activity:read'])]
     private ?ExerciseType $exerciseType = null;
 
-    #[ORM\Column(name: 'data', type: Types::DATE_IMMUTABLE)]
+    /** Data i godzina rozpoczęcia (czas lokalny, bez strefy — WIL-2). */
+    #[ORM\Column(name: 'data_rozpoczecia', type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
+    #[Assert\LessThanOrEqual('now', message: 'Data aktywności nie może być z przyszłości.')]
     #[Groups(['activity:read'])]
-    #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'])]
+    #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
     private ?\DateTimeImmutable $date = null;
 
-    #[ORM\Column(name: 'wartosc', type: Types::DECIMAL, precision: 10, scale: 2)]
-    #[Assert\NotBlank]
+    #[ORM\Column(name: 'tytul', length: 100, nullable: true)]
+    #[Assert\Length(max: 100)]
+    #[Groups(['activity:read'])]
+    private ?string $title = null;
+
+    // Miary (WF-7.5): każda opcjonalna, ale co najmniej jedna wymagana (WF-7.6).
+
+    /** Dystans w km. */
+    #[ORM\Column(name: 'dystans_km', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\PositiveOrZero]
     #[Groups(['activity:read'])]
-    private ?string $value = null;
+    private ?string $distanceKm = null;
+
+    /** Czas trwania w sekundach. */
+    #[ORM\Column(name: 'czas_trwania_s', nullable: true)]
+    #[Assert\PositiveOrZero]
+    #[Groups(['activity:read'])]
+    private ?int $durationSeconds = null;
+
+    /** Średnie tempo w sekundach na km (np. 330 = 5:30 min/km). */
+    #[ORM\Column(name: 'tempo_s_na_km', nullable: true)]
+    #[Assert\PositiveOrZero]
+    #[Groups(['activity:read'])]
+    private ?int $paceSecondsPerKm = null;
+
+    /** Średnie tętno w bpm. */
+    #[ORM\Column(name: 'tetno', nullable: true)]
+    #[Assert\PositiveOrZero]
+    #[Groups(['activity:read'])]
+    private ?int $heartRate = null;
+
+    #[ORM\Column(name: 'vo2_max', type: Types::DECIMAL, precision: 4, scale: 1, nullable: true)]
+    #[Assert\Type('numeric')]
+    #[Assert\PositiveOrZero]
+    #[Groups(['activity:read'])]
+    private ?string $vo2Max = null;
 
     #[ORM\Column(name: 'kroki', nullable: true)]
     #[Assert\PositiveOrZero]
@@ -108,11 +141,6 @@ class Activity
     #[Groups(['activity:read'])]
     private ?string $caloriesBurned = null;
 
-    #[ORM\Column(name: 'notatka', type: Types::TEXT, nullable: true)]
-    #[Assert\Length(max: 1000)]
-    #[Groups(['activity:read'])]
-    private ?string $note = null;
-
     public function getId(): ?int { return $this->id; }
 
     public function getUser(): ?User { return $this->user; }
@@ -124,14 +152,61 @@ class Activity
     public function getDate(): ?\DateTimeImmutable { return $this->date; }
     public function setDate(\DateTimeImmutable $date): static { $this->date = $date; return $this; }
 
-    public function getValue(): ?string { return $this->value; }
-    public function setValue(string $value): static { $this->value = $value; return $this; }
+    public function getTitle(): ?string { return $this->title; }
+    public function setTitle(?string $title): static
+    {
+        $title = null === $title ? null : trim($title);
+        $this->title = '' === $title ? null : $title;
+
+        return $this;
+    }
+
+    public function getDistanceKm(): ?string { return $this->distanceKm; }
+    public function setDistanceKm(?string $distanceKm): static { $this->distanceKm = $distanceKm; return $this; }
+
+    public function getDurationSeconds(): ?int { return $this->durationSeconds; }
+    public function setDurationSeconds(?int $durationSeconds): static { $this->durationSeconds = $durationSeconds; return $this; }
+
+    public function getPaceSecondsPerKm(): ?int { return $this->paceSecondsPerKm; }
+    public function setPaceSecondsPerKm(?int $paceSecondsPerKm): static { $this->paceSecondsPerKm = $paceSecondsPerKm; return $this; }
+
+    public function getHeartRate(): ?int { return $this->heartRate; }
+    public function setHeartRate(?int $heartRate): static { $this->heartRate = $heartRate; return $this; }
+
+    public function getVo2Max(): ?string { return $this->vo2Max; }
+    public function setVo2Max(?string $vo2Max): static { $this->vo2Max = $vo2Max; return $this; }
 
     public function getSteps(): ?int { return $this->steps; }
     public function setSteps(?int $steps): static { $this->steps = $steps; return $this; }
 
     public function getCaloriesBurned(): ?string { return $this->caloriesBurned; }
     public function setCaloriesBurned(?string $caloriesBurned): static { $this->caloriesBurned = $caloriesBurned; return $this; }
+
+    /** Wskaźnik „kcal na 1000 kroków” (WF-6.13); null, gdy brak kalorii lub kroków (> 0). */
+    #[Groups(['activity:read'])]
+    public function getCaloriesPer1000Steps(): ?float
+    {
+        if (null === $this->caloriesBurned || null === $this->steps || $this->steps <= 0) {
+            return null;
+        }
+
+        return round((float) $this->caloriesBurned * 1000 / $this->steps, 1);
+    }
+
+    #[Assert\Callback]
+    public function validateAtLeastOneMeasure(ExecutionContextInterface $context): void
+    {
+        $measures = [
+            $this->distanceKm, $this->durationSeconds, $this->paceSecondsPerKm, $this->heartRate,
+            $this->vo2Max, $this->steps, $this->caloriesBurned,
+        ];
+        foreach ($measures as $measure) {
+            if (null !== $measure && '' !== $measure) {
+                return;
+            }
+        }
+        $context->buildViolation('Podaj co najmniej jedną miarę aktywności.')->addViolation();
+    }
 
     #[Assert\Callback]
     public function validateExerciseTypeOwner(ExecutionContextInterface $context): void
@@ -142,7 +217,4 @@ class Activity
                 ->addViolation();
         }
     }
-
-    public function getNote(): ?string { return $this->note; }
-    public function setNote(?string $note): static { $this->note = $note; return $this; }
 }
