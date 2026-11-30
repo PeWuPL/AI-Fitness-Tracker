@@ -1,4 +1,4 @@
-# Środowisko deweloperskie: docker compose up -d --build
+# Środowisko deweloperskie. Uruchamianie: scripts/backend.sh, scripts/frontend.sh
 services:
   php:
     build:
@@ -10,8 +10,24 @@ services:
       - ./backend:/app
       - composer_cache:/home/dev/.composer/cache
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:8000"
     command: symfony serve --no-tls --listen-ip=0.0.0.0 --port=8000
+
+  # Next.js (katalog frontend/). Profil: nie startuje przy samym `docker compose up`.
+  frontend:
+    image: node:24-alpine
+    profiles: [frontend]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}
+      NEXT_TELEMETRY_DISABLED: 1
+      npm_config_cache: /tmp/.npm
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    command: sh -c "npm install && npm run dev -- --hostname 0.0.0.0 --port 3000"
 
 volumes:
   composer_cache:

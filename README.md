@@ -11,11 +11,13 @@ i wyświetlania wykresów dla każdej formy ćwiczeń.
 Wymagany tylko Docker z Compose — PHP, Composer i Symfony CLI są w kontenerze `php`.
 
 ```bash
-docker compose up -d --build                                    # serwer: http://localhost:8000
-docker compose exec php composer install
-docker compose exec php bin/console doctrine:migrations:migrate -n
-docker compose exec php bin/phpunit                             # testy
+scripts/backend.sh             # build, composer install, migracje, serwer: http://localhost:8000
+scripts/frontend.sh            # Next.js z katalogu frontend/: http://localhost:3000
+scripts/backend.sh stop|logs|shell     # (tak samo frontend.sh)
+docker compose exec php bin/phpunit    # testy backendu
 ```
+
+Inne porty: `BACKEND_PORT=8080 FRONTEND_PORT=3100 scripts/frontend.sh`.
 
 Dokumentacja API: http://localhost:8000/api. Baza SQLite: `backend/var/data_dev.db`.
 Inny UID/GID niż 1000: `UID=$(id -u) GID=$(id -g) docker compose build`.
