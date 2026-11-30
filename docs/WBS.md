@@ -58,7 +58,7 @@ Po zmianie godzin w `WBS` trzeba je przepisać także tam.
 | Kamień | Pakiet | Kto | śr. h* |
 |---|---|---|---|
 | M1 | B-1.1 Wspólne: repozytorium, struktura, README | PW | 2,6 |
-| M1 | B-1.2 Konfiguracja Symfony | PW | 3,8 |
+| M1 | B-1.2 Konfiguracja Symfony | MM (CORS: PW) | 3,8 |
 | M1 | F-1.1 Makiety | **nieprzypisane** | 4,0 |
 | M1 | F-1.2 Konfiguracja Next.js (Bootstrap) | GG | 2,4 |
 | M2 | B-2.1 Model danych i migracje | MM | 3,2 |
@@ -90,8 +90,8 @@ Po zmianie godzin w `WBS` trzeba je przepisać także tam.
 ## Obciążenie osób
 | Osoba | Zadań | h wg własnego szacunku | h wg średniej |
 |---|---|---|---|
-| PW | 33 | 28,5 | 28,5 |
-| MM | 21 | 17 | 16,6 |
+| PW | 29 | 24,5 | 25,3 |
+| MM | 25 | 21 | 19,8 |
 | PE | 16 | 17,5 | 14,1 |
 | GG | 12 | 7,5 | 9,9 |
 | nieprzypisane | 5 | — | 7,3 |
@@ -114,4 +114,5 @@ Przed korektą: PE 126,5 h, MM 158 h. `WBS - Czysty` jest mniejszy od `WBS` o 3 
 4. Szacunki czterech osób (K–N), wspólny wiersz makiet; szacowanie zamknięte przez prowadzącego.
 5. Arkusze `WBS (czysty)`, `Backend`, `Frontend` (pakiety pracy, kamienie M1–M7), generowane `tools/wbs_build.py`.
 6. Edycja zespołu w repo: przydział osób (kolumna J), korekta szacunków PE i MM, Bootstrap zamiast Tailwind,
-   arkusz przemianowany na `WBS - Czysty`; godziny arkuszy pochodnych zsynchronizowane z `WBS`. **Aktualna.**
+   arkusz przemianowany na `WBS - Czysty`; godziny arkuszy pochodnych zsynchronizowane z `WBS`.
+7. B-1.2: konfiguracja Symfony/Doctrine, bazy, API Platform i JWT przeniesione z PW na MM (za zgodą PW, 2026-11-29). **Aktualna.**
