@@ -101,6 +101,8 @@ Sheets in the repo file:
 - Run commands as `docker compose exec php <cmd>` (or `docker compose run --rm --no-deps php <cmd>`
   when the server isn't up): `composer ...`, `bin/console ...`, `bin/phpunit`.
 - Add/remove packages only with `composer require/remove` in the container (Flex recipes, lock files).
+- Dev data: `bin/console doctrine:fixtures:load -n` (`src/DataFixtures/AppFixtures.php`, purges the DB;
+  accounts `demo@` / `drugi@samozamykacz.local`, password `Demo1234!`).
 - Backend is an API (API Platform + `nelmio/cors-bundle`, CORS allows `localhost:*`); no mailer,
   notifier or messenger; no Twig front-end (Twig kept only for API Platform's docs UI).
 - `backend/AGENTS.md` is the Symfony recipe's guide for agents working inside `backend/`.

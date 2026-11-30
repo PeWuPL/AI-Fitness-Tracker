@@ -17,6 +17,15 @@ scripts/backend.sh stop|logs|shell     # (tak samo frontend.sh)
 docker compose exec php bin/phpunit    # testy backendu
 ```
 
+Dane testowe (tylko dev; **czyści bazę** `backend/var/data_dev.db` i ładuje od nowa):
+
+```bash
+docker compose exec php bin/console doctrine:fixtures:load -n
+```
+
+Konta (hasło `Demo1234!`): `demo@samozamykacz.local` (4 formy, ok. 60 dni aktywności),
+`drugi@samozamykacz.local` (1 forma, 7 dni — do sprawdzania izolacji danych).
+
 Inne porty: `BACKEND_PORT=8080 FRONTEND_PORT=3100 scripts/frontend.sh`.
 
 Dokumentacja API: http://localhost:8000/api. Baza SQLite: `backend/var/data_dev.db`.
