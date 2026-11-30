@@ -1,0 +1,17 @@
+# Środowisko deweloperskie: docker compose up -d --build
+services:
+  php:
+    build:
+      context: docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - ./backend:/app
+      - composer_cache:/home/dev/.composer/cache
+    ports:
+      - "8000:8000"
+    command: symfony serve --no-tls --listen-ip=0.0.0.0 --port=8000
+
+volumes:
+  composer_cache:

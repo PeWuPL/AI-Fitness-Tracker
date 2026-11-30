@@ -2,8 +2,8 @@
 
 ## What this project is
 University lab project by team **SAMOZAMYKACZ**: a responsive (mobile-first) web app for logging
-physical activity and showing charts per exercise type. Current phase: **documentation and planning**
-(informal SRS + WBS with Delphi estimates). Implementation has not started.
+physical activity and showing charts per exercise type. Current phase: **implementation started** — Symfony backend scaffold
+in `backend/` (PR #4); SRS + WBS (Delphi estimates) in `docs/`. Frontend not started.
 
 All project documents are written in **Polish**. Keep writing them in Polish unless asked otherwise.
 The user prefers **concise, factual content** ("nie rozwijaj zbytnio, rzeczowo i konkretnie") and
@@ -12,6 +12,7 @@ wants template questions answered **directly** (bullet question → direct answe
 ## Fixed decisions
 From the lecturer's requirements ("SIWZ"):
 - Backend: **PHP 8.2+ / Symfony**, ORM **Doctrine** (mandatory; the lab is about a PHP backend).
+  Actual versions: PHP 8.4, Symfony 8.1 (pinned by the Docker image).
 - Frontend: **Next.js (SPA, TypeScript)** talking to a Symfony **REST API** (API Platform).
 - Mobile-first responsive UI; public part + closed (logged-in) part.
 - RODO/GDPR: privacy policy page, cookie consent. (SRS OG-5 also says "data stored in the EU" —
@@ -88,6 +89,17 @@ Sheets in the repo file:
 - **Never run `tools/wbs_build.py` on the current file, and never copy `../WBS_SAMOZAMYKACZ_2026.xlsx`
   over it** — both would erase the assignments, the estimate corrections and the sheet rename.
   Back up the file before any scripted edit.
+
+## Dev environment (Docker)
+- Host has no PHP/Composer. Everything runs in the `php` service (root `compose.yaml`,
+  image `docker/php/Dockerfile`: PHP 8.4 CLI + intl/zip/opcache, Composer, Symfony CLI),
+  `./backend` mounted at `/app`, runs as non-root user `dev` (UID/GID 1000), server on :8000.
+- Run commands as `docker compose exec php <cmd>` (or `docker compose run --rm --no-deps php <cmd>`
+  when the server isn't up): `composer ...`, `bin/console ...`, `bin/phpunit`.
+- Add/remove packages only with `composer require/remove` in the container (Flex recipes, lock files).
+- Backend is an API (API Platform + `nelmio/cors-bundle`, CORS allows `localhost:*`); no mailer,
+  notifier or messenger; no Twig front-end (Twig kept only for API Platform's docs UI).
+- `backend/AGENTS.md` is the Symfony recipe's guide for agents working inside `backend/`.
 
 ## Git conventions
 - Remote: `origin` → `https://github.com/PeWuPL/AI-Fitness-Tracker.git`.
