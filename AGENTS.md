@@ -44,20 +44,22 @@ Bottom ribbon with 3 buttons: **Menu główne (Home)**, **Mierzenie aktywności 
 - Also a "Szczegóły aktywności" (activity details) screen: view / edit / delete.
 - History list sortable by **date, steps, burned calories**; activity has optional `kroki`, `spalone kalorie`.
 - Not every SRS feature has work in the WBS packages yet (e.g. training goals, stats card, card
-  configuration, high-contrast mode) — pending team decision, `docs/OPEN_ISSUES.md` item 5.
+  configuration, high-contrast mode; since 2026-11-30 also the O mnie screen and accessibility) — pending
+  team decision, `docs/OPEN_ISSUES.md` item 5.
 
 ## Repo docs
 - SRS master lives **outside the repo**: `../SRS-SAMOZAMYKACZ_2026.docx` (wins over `docs/SRS.md`).
   Don't edit it unless asked; the user fixes typos in the .docx themselves.
 - WBS master is **the repo file** `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` since 2026-11-26 — the team
-  edits it directly (assignments, estimate changes). `../WBS_SAMOZAMYKACZ_2026.xlsx` is **outdated**.
+  edits it directly (assignments, task structure). `../WBS_SAMOZAMYKACZ_2026.xlsx` is **outdated**.
 - `docs/SRS.md` — Markdown mirror of the SRS .docx (sections 1–8, UI-x, IP/IS/IK, WN, WIL, glossary proposal),
   plus struck-through out-of-scope items. When the .docx changes, re-read it and update the mirror.
-- `docs/WBS.md` — sheets, milestones, package table, hour totals, version history.
-- `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` — `WBS` sheet + 3 derived sheets with the team's assignments.
+- `docs/WBS.md` — sheets, phases, package table, hour totals, version history.
+- `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` — master sheet `WBS - Czysty`, its split into `Backend` /
+  `Frontend` with the team's assignments, and the legacy `WBS` sheet.
   Keep this one file name; git keeps history. No version suffixes (`_2`, `_3`…).
 - `docs/OPEN_ISSUES.md` — unresolved questions and known inconsistencies. Check before editing docs.
-- `tools/wbs_build.py` — first-time generator of the derived sheets. **Do not run it on the current file** (see below).
+- `tools/wbs_build.py` — obsolete first-time generator of the derived sheets. **Do not run it** (see below).
 - Reading the files: no pandoc/python-docx/openpyxl system-wide — parse .docx XML with `zipfile`,
   and use openpyxl from a throwaway venv (`pip install -r tools/requirements.txt`).
 
@@ -65,30 +67,31 @@ Bottom ribbon with 3 buttons: **Menu główne (Home)**, **Mierzenie aktywności 
 Sheets in the repo file:
 | Sheet | What it is |
 |---|---|
-| `WBS` | The team's sheet: task tree and estimates. |
-| `WBS - Czysty` | `WBS` without red and struck-through tasks (and branches left empty). |
-| `Backend` / `Frontend` | **Work packages with assignments** (who does what). |
+| `WBS - Czysty` | **Master** (since 2026-11-30): in-scope task tree, 3 phases, hours. |
+| `Backend` / `Frontend` | `WBS - Czysty` split by side — **work packages with assignments** (who does what). |
+| `WBS` | **Legacy** — original tree incl. out-of-scope (red/struck-through) tasks. **Leave it alone.** |
 
-- **Colour code in `WBS`:** red (`FFFF0000`) or struck-through task = **out of scope / dropped**;
-  it never goes into the packages, even if it has hours.
-- Sheet `WBS` layout: tree levels in columns **B–E** (B = top level), A = milestones,
-  J = template labels, **K = Patryk Woźnicki (PW), L = Gracjan Grzeszczak, M = Paweł Ewald,
-  N = Michał Marcinkowski**, O = group discussion (not filled; O3 = lecturer's note).
-  Row 3 "Makiety (4h)" covers all mockups. Sum row **258** (`=SUM(K3:K257)`).
-- `Backend` / `Frontend` layout: A = shared milestone **M1–M7**, B = package `B-x.y` / `F-x.y`,
-  C = task (original name), **J = assignee** (PW / GG / PE / MM) per task, K–N = hours,
-  G4:H8 = team's `COUNTIF` summary of tasks per person. A package = one side × one feature × one
-  milestone; assignment is per task, so a package may have several people (e.g. F-2.1).
-  Repo/structure/README live in package `B-1.1 Wspólne`. Frontend styling: **Bootstrap** (not Tailwind).
+- `WBS - Czysty` layout: A = phase (**Przygotowanie aplikacji / Podstawowe funkcjonalności aplikacji /
+  Rozszerzone funkcjonalności aplikacji**), tree levels in **B–E** (B = top level),
+  **K = Patryk Woźnicki (PW), L = Gracjan Grzeszczak (GG), M = Paweł Ewald (PE), N = Michał Marcinkowski (MM)**.
+  Row 3 "Klikalne makiety (4h)" covers all mockups. Sum row **145** (`=SUM(K3:K144)`).
+- `Backend` / `Frontend` layout: rows 1–3 headers, data from row 4, sum row at the bottom.
+  A = phase, B = package (no codes; the same name may appear in several phases), C = task (same name as in
+  `WBS - Czysty`), **J = assignee** (PW / GG / PE / MM) per task, K–N = hours,
+  G4:H8 = team's `COUNTIF` summary of tasks per person (range must cover all data rows).
+  Assignment is per task, so a package may have several people. Shared work (repo, structure, README,
+  Next.js + Symfony on one URL) lives in `Backend`, package "Wspólne". Frontend styling: **Bootstrap** (not Tailwind).
+- **Rule: `Backend` + `Frontend` = exactly the tasks of `WBS - Czysty`** (each once, same hours, same phase).
+  When `WBS - Czysty` changes, add/remove/rename the tasks in `Backend` / `Frontend` and copy K–N by task
+  name (disambiguate duplicates such as "walidacja danych" by branch). Keep J, G4:H8 and labels — they are
+  the team's. Then check that Backend + Frontend totals = `WBS - Czysty`.
 - Hours only on tasks (leaves); packages and branches have no subtotals.
-- **Estimation is closed** — lecturer's note in O3 says not to fill it any more. Don't add hours.
-- **Derived sheets copy hours from `WBS`.** If hours in `WBS` change, update K–N in `WBS - Czysty`,
-  `Backend` and `Frontend` in place (match rows by task name; disambiguate duplicates such as
-  "walidacja danych" by branch). Touch nothing else — J, G4:H8 and labels are the team's.
-  Then check Backend + Frontend totals = `WBS - Czysty`, and `WBS - Czysty` = `WBS` minus red rows.
-- **Never run `tools/wbs_build.py` on the current file, and never copy `../WBS_SAMOZAMYKACZ_2026.xlsx`
-  over it** — both would erase the assignments, the estimate corrections and the sheet rename.
-  Back up the file before any scripted edit.
+- **Estimation is closed** — lecturer's note in `WBS`!O3 says not to fill it any more. Don't invent hours;
+  new tasks stay empty until the team decides. Their empty K–N cells have a **red background** (= missing
+  hours, in all three sheets); remove the fill once hours are entered. (Red *font* in legacy `WBS` = out of scope.)
+- **Never run `tools/wbs_build.py`, and never copy `../WBS_SAMOZAMYKACZ_2026.xlsx` over the file** — both
+  would erase the assignments and the current structure. Back up the file before any scripted edit; load it
+  with `openpyxl.load_workbook(..., rich_text=True)` so the red "SAMOZAMYKACZ" title run survives.
 
 ## Dev environment (Docker)
 - Host has no PHP/Composer. Everything runs in the `php` service (root `compose.yaml`,
@@ -120,7 +123,7 @@ Sheets in the repo file:
 - SRS .docx has sections 1–7 filled (functional reqs 3.1–3.12, UI-1…UI-13, interfaces, quality, i18n);
   still empty: 1.4, 4.1 data model, 8, glossary (Suplement A), Suplement B. Out-of-scope items still to
   be removed from the .docx (OPEN_ISSUES item 7).
-- WBS estimates (closed; PE and MM corrected 2026-11-26): `WBS` PW 74 / GG 53 / PE 93 / MM 86.5 h;
-  `WBS - Czysty` 73 / 53 / 92.5 / 86.5 h. Assignments done in column J; a few tasks still unassigned (OPEN_ISSUES).
+- WBS (estimation closed): `WBS - Czysty` PW 67 / GG 49 / PE 82.5 / MM 76.5 h = Backend + Frontend
+  (2026-11-30, after O mnie and Dostępność were dropped). 5 new tasks without hours; 9 tasks without assignee (OPEN_ISSUES).
 - Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), assign the remaining tasks (column J),
-  milestone dates, data model (ERD), mockups, then scaffold the Symfony + Next.js repos.
+  phase dates, data model (ERD), mockups, then scaffold the Symfony + Next.js repos.
