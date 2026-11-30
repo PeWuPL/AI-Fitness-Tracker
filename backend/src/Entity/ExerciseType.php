@@ -23,7 +23,7 @@ class ExerciseType
     #[Assert\NotNull]
     private ?User $user = null;
 
-    #[ORM\Column(name: 'nazwa', length: 100)]
+    #[ORM\Column(name: 'nazwa', length: 100, options: ['collation' => 'NOCASE'])]
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
     private ?string $name = null;
@@ -44,7 +44,7 @@ class ExerciseType
     public function setUser(?User $user): static { $this->user = $user; return $this; }
 
     public function getName(): ?string { return $this->name; }
-    public function setName(string $name): static { $this->name = $name; return $this; }
+    public function setName(string $name): static { $this->name = trim($name); return $this; }
 
     public function getUnit(): ?string { return $this->unit; }
     public function setUnit(string $unit): static { $this->unit = $unit; return $this; }

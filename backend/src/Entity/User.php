@@ -10,6 +10,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'uzytkownik')]
@@ -30,8 +31,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(name: 'hash_hasla', length: 255)]
     private ?string $password = null;
 
-    #[ORM\Column(name: 'status_konta', length: 20, nullable: true, enumType: AccountStatus::class)]
-    private ?AccountStatus $accountStatus = null;
+    #[ORM\Column(name: 'status_konta', length: 20, enumType: AccountStatus::class, options: ['default' => 'active'])]
+    private AccountStatus $accountStatus = AccountStatus::Active;
 
     #[ORM\Column(name: 'imie', length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
@@ -70,8 +71,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getPassword(): ?string { return $this->password; }
     public function setPassword(string $password): static { $this->password = $password; return $this; }
 
-    public function getAccountStatus(): ?AccountStatus { return $this->accountStatus; }
-    public function setAccountStatus(?AccountStatus $accountStatus): static { $this->accountStatus = $accountStatus; return $this; }
+    public function getAccountStatus(): AccountStatus { return $this->accountStatus; }
+    public function setAccountStatus(AccountStatus $accountStatus): static { $this->accountStatus = $accountStatus; return $this; }
 
     public function getFirstName(): ?string { return $this->firstName; }
     public function setFirstName(?string $firstName): static { $this->firstName = $firstName; return $this; }
@@ -87,6 +88,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getFavoriteExerciseType(): ?ExerciseType { return $this->favoriteExerciseType; }
     public function setFavoriteExerciseType(?ExerciseType $type): static { $this->favoriteExerciseType = $type; return $this; }
+
+    #[Assert\Callback]
+    public function validateFavoriteExerciseTypeOwner(ExecutionContextInterface $context): void
+    {
+        if ($this->favoriteExerciseType !== null && $this->favoriteExerciseType->getUser() !== $this) {
+            $context->buildViolation('Ulubiona forma ćwiczenia musi należeć do użytkownika.')
+                ->atPath('favoriteExerciseType')
+                ->addViolation();
+        }
+    }
 
     public function __construct()
     {

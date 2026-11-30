@@ -6,6 +6,7 @@ use App\Repository\ActivityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: ActivityRepository::class)]
 #[ORM\Table(name: 'aktywnosc')]
@@ -68,6 +69,16 @@ class Activity
 
     public function getCaloriesBurned(): ?string { return $this->caloriesBurned; }
     public function setCaloriesBurned(?string $caloriesBurned): static { $this->caloriesBurned = $caloriesBurned; return $this; }
+
+    #[Assert\Callback]
+    public function validateExerciseTypeOwner(ExecutionContextInterface $context): void
+    {
+        if ($this->exerciseType !== null && $this->user !== null && $this->exerciseType->getUser() !== $this->user) {
+            $context->buildViolation('Ta forma ćwiczenia nie należy do użytkownika.')
+                ->atPath('exerciseType')
+                ->addViolation();
+        }
+    }
 
     public function getNote(): ?string { return $this->note; }
     public function setNote(?string $note): static { $this->note = $note; return $this; }
