@@ -44,8 +44,7 @@ Bottom ribbon with 3 buttons: **Menu główne (Home)**, **Mierzenie aktywności 
 - Also a "Szczegóły aktywności" (activity details) screen: view / edit / delete.
 - History list sortable by **date, steps, burned calories**; activity has optional `kroki`, `spalone kalorie`.
 - Not every SRS feature has work in the WBS packages yet (e.g. training goals, stats card, card
-  configuration, high-contrast mode; since 2026-11-30 also the O mnie screen and accessibility) — pending
-  team decision, `docs/OPEN_ISSUES.md` item 5.
+  configuration, high-contrast mode) — pending team decision, `docs/OPEN_ISSUES.md` item 5.
 
 ## Repo docs
 - SRS master lives **outside the repo**: `../SRS-SAMOZAMYKACZ_2026.docx` (wins over `docs/SRS.md`).
@@ -123,7 +122,7 @@ Sheets in the repo file:
 - SRS .docx has sections 1–7 filled (functional reqs 3.1–3.12, UI-1…UI-13, interfaces, quality, i18n);
   still empty: 1.4, 4.1 data model, 8, glossary (Suplement A), Suplement B. Out-of-scope items still to
   be removed from the .docx (OPEN_ISSUES item 7).
-- WBS (estimation closed): `WBS - Czysty` PW 67 / GG 49 / PE 82.5 / MM 76.5 h = Backend + Frontend
-  (2026-11-30, after O mnie and Dostępność were dropped). 5 new tasks without hours; 9 tasks without assignee (OPEN_ISSUES).
+- WBS (estimation closed): `WBS - Czysty` PW 73 / GG 53 / PE 92.5 / MM 86.5 h = Backend + Frontend (2026-11-30).
+  O mnie and Dostępność sit in phase Rozszerzone. 5 new tasks without hours; 10 tasks without assignee (OPEN_ISSUES).
 - Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), assign the remaining tasks (column J),
   phase dates, data model (ERD), mockups, then scaffold the Symfony + Next.js repos.

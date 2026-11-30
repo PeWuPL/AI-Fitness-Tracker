@@ -16,10 +16,7 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
    - cele treningowe (WF-9.4–9.6),
    - karta statystyk i konfiguracja kart (WF-5.2–5.4), zapamiętanie sortowania (WF-6.6),
    - tryb wysokiego kontrastu (WF-12.8), tabela danych wykresu (WF-12.5), ostrzeżenie przed wygaśnięciem sesji (WF-12.14),
-   - przewijanie kart przyciskami (WF-12.6), skalowanie tekstu 200% (WF-12.9),
-   - od 2026-11-30 (usunięte z `WBS - Czysty`): ekran „O mnie” — podsumowanie okresowe, zmiana okresu,
-     edycja profilu, wybór ulubionej aktywności, profil użytkownika w API; „Dostępność” — ARIA, klawiatura
-     i fokus, link „Przejdź do treści”, prefers-reduced-motion, pola dotykowe 44×44 px.
+   - przewijanie kart przyciskami (WF-12.6), skalowanie tekstu 200% (WF-12.9).
 
    Wstążkę (WF-3.x) pokrywa zadanie „layout aplikacji i wstążka nawigacji”.
    Do decyzji: dopisać zadania do pakietów albo wyciąć wymagania z SRS.
@@ -29,8 +26,9 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
 8. **Skutki pracy lokalnej do potwierdzenia w SRS:** OG-5 (dane w UE), IK-1 (HTTPS), atrybut `Secure` ciasteczek (IK-3)
     — przy uruchomieniu lokalnym bez HTTPS nie mają zastosowania albo wymagają doprecyzowania.
 9. **Zadania bez osoby (kolumna J):** Klikalne makiety (4 h), „Ochrona aplikacji i RODO” — wszystkie 3 zadania
-   (minimalizacja danych, CSRF, ukrywanie błędów), oraz 5 nowych zadań bez godzin (punkt 13).
-10. **Nierówne obciążenie** (średnia z szacunków): PW 21,9 h, MM 18,8 h, PE 12,2 h, GG 9,3 h, nieprzypisane 6,6 h
+   (minimalizacja danych, CSRF, ukrywanie błędów), „ograniczenie animacji (prefers-reduced-motion)”
+   oraz 5 nowych zadań bez godzin (punkt 13).
+10. **Nierówne obciążenie** (średnia z szacunków): PW 25,2 h, MM 19,8 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,2 h
     (+ 5 zadań bez godzin). Do odciążenia PW, do dociążenia GG i PE.
 13. **Nowe zadania bez godzin** (2026-11-30, szacowanie zamknięte): Połączenie Next.js i Symfony na jednym URL,
     Mechanizm tłumaczeń (API i frontend), Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną.

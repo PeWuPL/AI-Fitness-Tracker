@@ -73,6 +73,11 @@ Po zmianie w `WBS - Czysty` trzeba ją przenieść do `Backend` / `Frontend`.
 | Podstawowe | F: Filtry historii | PW | 3,4 |
 | Rozszerzone | B: Aktywności: statystyki i podsumowania okresowe | MM | 0,9 |
 | Rozszerzone | F: Home: wykresy i lista aktywności | PW (1 zadanie bez osoby) | 1,9 |
+| Rozszerzone | B: Profil użytkownika (API) | MM | 1,0 |
+| Rozszerzone | F: O mnie: podsumowanie okresowe | PW | 1,8 |
+| Rozszerzone | F: O mnie: profil i ustawienia | PW | 1,6 |
+| Rozszerzone | F: Dostępność: ARIA i obsługa klawiatury | PE | 1,9 |
+| Rozszerzone | F: Dostępność: ruch i dotyk | GG (1 zadanie bez osoby) | 1,3 |
 
 \* średnia z szacunków czterech osób — tylko orientacyjnie, nie ma jej w arkuszu.
 
@@ -87,22 +92,22 @@ W arkuszach ich puste komórki K–N mają **czerwone tło** (brak godzin) — p
 ## Obciążenie osób
 | Osoba | Zadań | h wg własnego szacunku | h wg średniej |
 |---|---|---|---|
-| PW | 25 | 21,5 | 21,9 |
-| MM | 24 | 20 | 18,8 |
-| PE | 13 | 15 | 12,2 |
-| GG | 11 | 7,25 | 9,3 |
-| nieprzypisane | 9 (5 bez godzin) | — | 6,6 |
+| PW | 29 | 24,5 | 25,2 |
+| MM | 25 | 21 | 19,8 |
+| PE | 16 | 17,5 | 14,1 |
+| GG | 12 | 7,5 | 9,9 |
+| nieprzypisane | 10 (5 bez godzin) | — | 7,2 |
 
 ## Sumy godzin
 | Arkusz | PW | GG | PE | MM |
 |---|---|---|---|---|
-| `WBS - Czysty` | 67 | 49 | 82,5 | 76,5 |
-| `Backend` | 30 | 21,5 | 34,5 | 30 |
-| `Frontend` | 37 | 27,5 | 48 | 46,5 |
+| `WBS - Czysty` | 73 | 53 | 92,5 | 86,5 |
+| `Backend` | 31 | 22 | 36 | 31 |
+| `Frontend` | 42 | 31 | 56,5 | 55,5 |
 | `WBS` (archiwalny) | 74 | 53 | 93 | 86,5 |
 
-Backend + Frontend = `WBS - Czysty`. Względem 2026-11-29 z `WBS - Czysty` wypadły „O mnie” (podsumowanie okresowe,
-zmiana okresu, edycja profilu, wybór ulubionej aktywności, profil użytkownika w API) i „Dostępność” (5 zadań).
+Backend + Frontend = `WBS - Czysty`. „O mnie” i „Dostępność” są w fazie Rozszerzonej (przywrócone 2026-11-30
+po usunięciu w przesłanej wersji arkusza).
 
 ## Historia wersji arkusza
 1. Wersja wygenerowana od zera (kamienie M1–M7, gałęzie testów, wdrożenia, CI/CD, administracji).
@@ -114,5 +119,5 @@ zmiana okresu, edycja profilu, wybór ulubionej aktywności, profil użytkownika
    arkusz przemianowany na `WBS - Czysty`; godziny arkuszy pochodnych zsynchronizowane z `WBS`.
 7. Konfiguracja Symfony/Doctrine, bazy, API Platform i JWT przeniesione z PW na MM (za zgodą PW, 2026-11-29).
 8. `WBS - Czysty` arkuszem głównym, `WBS` archiwalny (2026-11-30). Kamienie M1–M7 zastąpione 3 fazami, pakiety
-   bez kodów, nowe zadania (bez godzin), usunięte „O mnie” i „Dostępność”. `Backend` / `Frontend` podzielone
+   bez kodów, nowe zadania (bez godzin, czerwone tło), „O mnie” i „Dostępność” w fazie Rozszerzonej. `Backend` / `Frontend` podzielone
    dokładnie według `WBS - Czysty`; godziny i przydział przypisane po nazwach zadań. **Aktualna.**
