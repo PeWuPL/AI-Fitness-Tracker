@@ -27,7 +27,7 @@ Team decisions:
   Out of scope: activation e-mail (WF-1.2), password change (WF-10.2), account deletion (WF-10.5),
   password reset. The .docx still lists some of these; `docs/SRS.md` shows them struck through.
   HTTPS (IK-1) and the `Secure` cookie flag (IK-3) are open questions for local use (OPEN_ISSUES item 8).
-- Data is entered **manually** (no sensor/device sync).
+- Data is entered **manually** (no sensor/device sync). Record screen's stopwatch/map are cosmetic only.
 
 ## User classes (final)
 - **UŻ-1** Użytkownik niezalogowany — public pages only (home, privacy policy, register, log in).
@@ -58,6 +58,10 @@ Bottom ribbon with 3 buttons: **Menu główne (Home)**, **Mierzenie aktywności 
   `Frontend` with the team's assignments, and the legacy `WBS` sheet.
   Keep this one file name; git keeps history. No version suffixes (`_2`, `_3`…).
 - `docs/OPEN_ISSUES.md` — unresolved questions and known inconsistencies. Check before editing docs.
+- `docs/DESIGN.md` — UI requirements from the mockups (`docs/*.png`), IDs MK-x.y mapped to SRS UI-x, plus
+  decisions on mockup-vs-SRS conflicts R-x (2026-11-30). Decided changes are in `docs/SRS.md` marked
+  "zmiana 2026-11-30" (not yet in the .docx). Activity has no `wartość`/`notatka`; form has no `jednostka`;
+  Record stopwatch and map are cosmetic (no GPS).
 - `tools/wbs_build.py` — obsolete first-time generator of the derived sheets. **Do not run it** (see below).
 - Reading the files: no pandoc/python-docx/openpyxl system-wide — parse .docx XML with `zipfile`,
   and use openpyxl from a throwaway venv (`pip install -r tools/requirements.txt`).

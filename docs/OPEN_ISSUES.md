@@ -35,6 +35,19 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
     Rozszerzony zakres przy starych godzinach: edycja pomiarów na liście, agregacja dla wielu zmiennych,
     komponent wykresu. Ustalić, czy szacujemy (zgoda prowadzącego?).
 
+14. **Makiety — otwarte po decyzjach z 2026-11-30** (`DESIGN.md`):
+    - nazwy ekranów: makiety „AKTYWNOŚĆ” / „MIERZ AKT.”, SRS „Menu główne” / „Mierzenie aktywności” (R-10),
+    - jaka miara jest na wykresie dnia i kartach (dawniej „wartość”, WF-4.1, UI-5.1.2),
+    - działanie przycisków paska akcji wpisu (WF-6.12),
+    - makieta formy ćwiczenia nie ma typu wykresu (WF-8.1); brak makiet ekranów MK-9.
+15. **Zmiany 2026-11-30 do przeniesienia do .docx** (oznaczone w `SRS.md` „zmiana 2026-11-30”), razem z punktem 7.
+16. **Skutki zmian modelu danych (kod i WBS — niezmienione):**
+    - `backend/src/Entity/Activity.php`: wymagane `wartosc`, kolumna `notatka`, data bez godziny; brak tytułu, dystansu,
+      czasu, tempa, tętna, VO2 max — potrzebna migracja i zmiana fixtures/API.
+    - `ExerciseType.jednostka` jest wymagana — do usunięcia.
+    - WBS (`WBS - Czysty`): nazwy zadań „Aktywność (data, wartość, … notatka …)” i „Forma ćwiczenia (nazwa, jednostka, …)”
+      są nieaktualne; nowe pola i elementy (stoper, mapa zastępcza, pasek akcji, kcal/1000 kroków) nie mają zadań.
+
 ## Ogólne
 11. **Kalorie:** przyjęto ręczne wpisywanie. Alternatywa: szacowanie z formy, czasu i wagi z profilu (nowe wymaganie).
 12. Terminy faz (Przygotowanie / Podstawowe / Rozszerzone) od prowadzącego.
@@ -49,3 +62,6 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
 - Filtrowanie historii ma osobną sekcję 3.11; podwójne „Home → filtrowanie listy aktywności” wypadło z pakietów.
 - Reset hasła: wypadł z pakietów (zgodnie z IK-5). Zostaje tylko w oryginalnym arkuszu `WBS`.
 - Pozostałości w arkuszu (dawne wiersze 256–285) usunięte; skład zespołu wpisany w K2:N2.
+- **Makiety vs SRS (2026-11-30):** R-1–R-9 rozstrzygnięte — stoper i mapa kosmetyczne (bez GPS), nowe miary aktywności,
+  usunięte „wartość”, „notatka” i jednostka formy, O mnie = informacje o koncie, blokada po 5 próbach, reguły hasła
+  i zakresy pól z makiet kosmetyczne. Szczegóły: `DESIGN.md`, sekcja „Decyzje”.
