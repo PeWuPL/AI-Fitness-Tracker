@@ -1,0 +1,19 @@
+<!doctype html><html lang="pl" data-bs-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O MNIE — makieta</title><link rel="stylesheet" href="theme.css"><style>
+body{background:#0c0d10}
+.app-shell{background:#16181d;min-height:100vh;padding-bottom:5rem;position:relative}
+.topbar{background:var(--bs-primary);color:#0b1112;font-weight:700;letter-spacing:.05em;padding:.75rem 1rem;display:flex;gap:.75rem;align-items:center}
+.topbar a{color:#0b1112;text-decoration:none}
+.ribbon{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#1f2229;border-top:2px solid var(--bs-primary);display:flex}
+.ribbon a{flex:1;text-align:center;padding:.6rem 0 .5rem;color:#9aa0aa;text-decoration:none;font-size:1.4rem;line-height:1}
+.ribbon a small{display:block;font-size:.65rem}
+.ribbon a.active{color:var(--bs-primary);box-shadow:inset 0 -3px 0 var(--bs-primary)}
+.tile{border:1px solid var(--bs-border-color);border-radius:.75rem;padding:.6rem;text-align:center}
+.tile b{display:block;font-size:1.4rem}
+.map{height:120px;border-radius:.75rem;background:repeating-linear-gradient(45deg,#232730,#232730 10px,#1d2027 10px,#1d2027 20px);display:flex;align-items:center;justify-content:center;color:#6b7280}
+.note{font-size:.7rem;color:#6b7280;text-align:center;padding:1rem}
+</style></head><body><div class="app-shell mx-auto" style="max-width:480px"><div class="topbar"><span>O MNIE</span></div><main class="p-3"><div class="d-flex align-items-center gap-3 mb-3"><div class="rounded-circle bg-primary text-dark fw-bold d-flex align-items-center justify-content-center" style="width:48px;height:48px">A</div><div><b>Anna</b><div class="small text-secondary">demo@samozamykacz.local</div></div></div>
+<div class="card card-body mb-3"><h2 class="h6">Wykres dzienny</h2><svg viewBox="0 0 300 100" class="w-100"><rect x="10" y="60" width="28" height="40" rx="4" fill="#2f4f4d"/><rect x="52" y="35" width="28" height="65" rx="4" fill="#2f4f4d"/><rect x="94" y="70" width="28" height="30" rx="4" fill="#2f4f4d"/><rect x="136" y="20" width="28" height="80" rx="4" fill="#1fd1c3"/><rect x="178" y="45" width="28" height="55" rx="4" fill="#2f4f4d"/><rect x="220" y="80" width="28" height="20" rx="4" fill="#2f4f4d"/><rect x="262" y="55" width="28" height="45" rx="4" fill="#2f4f4d"/></svg><div class="d-flex justify-content-between small text-secondary px-1"><span>PN</span><span>WT</span><span>ŚR</span><span>CZ</span><span>PT</span><span>SO</span><span>ND</span></div></div>
+<h2 class="h6 text-secondary">STATYSTYKI — średnia miesiąca</h2>
+<div class="row g-2 mb-3"><div class="col-6"><div class="tile"><small class="text-success">Spalone kcal</small><b class="text-success">540</b></div></div><div class="col-6"><div class="tile"><small>Tętno</small><b>142 bpm</b></div></div><div class="col-6"><div class="tile"><small>Dystans</small><b>6,1 km</b></div></div><div class="col-6"><div class="tile"><small>Treningi</small><b>18</b></div></div></div>
+<div class="list-group mb-3"><a href="formy.html" class="list-group-item list-group-item-action">Formy ćwiczeń ›</a><span class="list-group-item">Ulubiona aktywność: Bieganie</span></div>
+<a href="logowanie.html" class="btn btn-outline-danger w-100">Wyloguj się</a></main><nav class="ribbon"><a href="index.html" aria-label="Home" class="">⌂<small>Home</small></a><a href="record.html" aria-label="Record" class="">◎<small>Record</small></a><a href="o-mnie.html" aria-label="O mnie" class="active">☺<small>O mnie</small></a></nav></div></body></html>

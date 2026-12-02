@@ -128,6 +128,6 @@ Sheets in the repo file:
   still empty: 1.4, 4.1 data model, 8, glossary (Suplement A), Suplement B. Out-of-scope items still to
   be removed from the .docx (OPEN_ISSUES item 7).
 - WBS (estimation closed): `WBS - Czysty` PW 73 / GG 53 / PE 92.5 / MM 86.5 h = Backend + Frontend (2026-11-30).
-  O mnie and Dostępność sit in phase Rozszerzone. 5 new tasks without hours; 10 tasks without assignee (OPEN_ISSUES).
+  O mnie and Dostępność sit in phase Rozszerzone. 5 new tasks without hours; 7 tasks without assignee (OPEN_ISSUES). 2026-12-02: M1 frontend (Przygotowanie) assigned to PW, except Next.js init (GG) and mockups (PE) — per team screenshot; the repo xlsx still has the old column J.
 - Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), assign the remaining tasks (column J),
   phase dates, data model (ERD), mockups, then scaffold the Symfony + Next.js repos.

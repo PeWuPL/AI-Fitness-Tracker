@@ -1,0 +1,35 @@
+// Motyw wg docs/DESIGN.md (MK-0): ciemny, grafitowe tło, turkusowy akcent.
+$primary: #1fd1c3;
+$danger: #ff5a5f;
+$success: #3ddc84;
+$body-bg-dark: #16181d;
+$body-color-dark: #e6e8eb;
+$body-secondary-bg-dark: #1f2229;
+$border-color-dark: #3a3f4a;
+$border-radius: 0.75rem;
+$border-radius-lg: 1rem;
+$enable-dark-mode: true;
+$enable-shadows: false;
+$link-color: $primary;
+
+@import 'bootstrap/scss/bootstrap';
+
+// Układ mobile-first, jedna kolumna (MK-0.9); na desktopie wyśrodkowana.
+.app-shell {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+// Wypełniony przycisk główny ma ciemny tekst (kontrast na turkusie).
+.btn-primary {
+  --bs-btn-color: #0b1112;
+  --bs-btn-hover-color: #0b1112;
+  --bs-btn-active-color: #0b1112;
+  --bs-btn-disabled-color: #0b1112;
+}
+
+// Karty z jasną obwódką (MK-0.1).
+.card {
+  --bs-card-border-color: var(--bs-border-color);
+}
