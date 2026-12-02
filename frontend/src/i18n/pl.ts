@@ -41,6 +41,37 @@ export const pl = {
   landing: {
     title: 'Notuj aktywność. Zobacz postępy.',
     lead: 'Zapisuj treningi, śledź kroki i kalorie oraz oglądaj wykresy dla każdej formy ćwiczeń.',
+    featuresTitle: 'Co możesz robić',
+    features: {
+      log: 'Zapisuj aktywności: forma ćwiczenia, data, kroki i spalone kalorie.',
+      charts: 'Oglądaj wykresy z przybliżaniem i przewijaniem.',
+      history: 'Przeglądaj historię z filtrami i sortowaniem.',
+      goals: 'Sprawdzaj podsumowanie okresu w zakładce „O mnie”.',
+    },
+  },
+  privacy: {
+    title: 'Polityka prywatności',
+    back: 'Wróć do strony głównej',
+    adminTitle: 'Administrator danych',
+    adminText:
+      'Aplikacja SAMOZAMYKACZ powstaje jako projekt zespołowy na zajęcia i działa lokalnie. Administratorem danych jest zespół projektowy SAMOZAMYKACZ.',
+    scopeTitle: 'Jakie dane zbieramy',
+    scopeText:
+      'Adres e-mail, imię, wiek, wagę i wzrost (opcjonalnie) oraz zapisane przez Ciebie aktywności: data, kroki, spalone kalorie i inne miary. Dane o aktywności mogą być danymi dotyczącymi zdrowia.',
+    purposeTitle: 'Cel i podstawa przetwarzania',
+    purposeText:
+      'Dane służą wyłącznie do działania aplikacji: logowania, zapisu i prezentacji Twoich aktywności. Przetwarzamy je na podstawie Twojej zgody wyrażonej przy rejestracji.',
+    accessTitle: 'Kto ma dostęp',
+    accessText:
+      'Widzisz tylko własne dane. Nie przekazujemy danych podmiotom trzecim i nie ma w aplikacji konta administratora.',
+    retentionTitle: 'Okres przechowywania',
+    retentionText: 'Dane przechowujemy do czasu usunięcia konta lub zakończenia projektu.',
+    rightsTitle: 'Twoje prawa',
+    rightsText:
+      'Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia skargi do Prezesa UODO.',
+    cookiesTitle: 'Pliki cookie',
+    cookiesText:
+      'Niezbędne pliki cookie służą do utrzymania sesji logowania i zapamiętania wyboru dotyczącego cookie. Opcjonalnych plików cookie nie ustawiamy bez Twojej zgody.',
   },
 } as const;
 
