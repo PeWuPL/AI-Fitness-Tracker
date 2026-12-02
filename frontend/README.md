@@ -1,5 +1,10 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Jeden URL z backendem
+
+`/api/*` jest proxowane do Symfony (`next.config.ts`, zmienna `BACKEND_INTERNAL_URL`, domyślnie `http://localhost:8000`).
+Klient API w przeglądarce używa ścieżek względnych (`/api/...`), bez osobnego adresu backendu i bez CORS.
+
 ## Getting Started
 
 First, run the development server:

@@ -25,6 +25,7 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
     konto), UI-3.2, UI-11.2.2–11.2.5, UI-11.3.2–11.3.4, aktywacja w IP-2, IP-7 (SMTP), IK-5, usuwanie konta w 4.3 i 2.2.
 8. **Skutki pracy lokalnej do potwierdzenia w SRS:** OG-5 (dane w UE), IK-1 (HTTPS), atrybut `Secure` ciasteczek (IK-3)
     — przy uruchomieniu lokalnym bez HTTPS nie mają zastosowania albo wymagają doprecyzowania.
+    Od 2026-12-02 frontend i API działają pod jednym originem (proxy `/api` w Next.js), co upraszcza SameSite/`Secure`.
 9. **Zadania bez osoby (kolumna J):** Klikalne makiety (4 h), „Ochrona aplikacji i RODO” — wszystkie 3 zadania
    (minimalizacja danych, CSRF, ukrywanie błędów), „ograniczenie animacji (prefers-reduced-motion)”
    oraz 5 nowych zadań bez godzin (punkt 13).
@@ -47,6 +48,8 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
 
 ## Ogólne
 11. **Kalorie:** przyjęto ręczne wpisywanie. Alternatywa: szacowanie z formy, czasu i wagi z profilu (nowe wymaganie).
+13. **Wiek, waga, wzrost (WF-10.1, UI-11.1.2–4):** pola opcjonalne, dziś nieużywane w obliczeniach (kalorie ręcznie, pkt 11).
+    Zespół potwierdza zostawienie albo usuwa je z SRS i z `User` (osobny PR z migracją). Zasada minimalizacji danych: `SRS.md` 4.3.
 12. Terminy faz (Przygotowanie / Podstawowe / Rozszerzone) od prowadzącego.
 
 ## Rozwiązane (2026-11-26)

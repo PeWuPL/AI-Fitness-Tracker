@@ -13,7 +13,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Utworzenie repozytorium github (PW)
 - [x] Przygotowanie struktury projektu (backend + frontend) (PW)
 - [x] README – instrukcja uruchomienia (PW)
-- [ ] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby) (bez godzin)
+- [x] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby) (bez godzin)
 
 **Konfiguracja Symfony**
 
@@ -46,7 +46,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Ochrona aplikacji i RODO**
 
-- [ ] minimalizacja zbieranych danych (bez osoby)
+- [x] minimalizacja zbieranych danych (bez osoby)
 
 ## Backend — Podstawowe funkcjonalności aplikacji
 

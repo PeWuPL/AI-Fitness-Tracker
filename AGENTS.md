@@ -103,7 +103,8 @@ Sheets in the repo file:
 - Start/stop: `scripts/backend.sh [start|stop|logs|shell]` (also composer install + migrations),
   `scripts/frontend.sh [...]` (service `frontend`, `node:24-alpine`, compose profile `frontend`,
   `./frontend` → `/app`, `npm install && npm run dev`; refuses to start if `frontend/package.json`
-  is missing). Ports: `BACKEND_PORT` (8000), `FRONTEND_PORT` (3000; 3000 is taken on PW's machine).
+  is missing; also starts `php`). Single URL: Next.js `rewrites` proxy `/api/*` → `BACKEND_INTERNAL_URL`
+  (`http://php:8000` in compose); Symfony trusts forwarded headers from private ranges. Ports: `BACKEND_PORT` (8000), `FRONTEND_PORT` (3000; 3000 is taken on PW's machine).
 - Run commands as `docker compose exec php <cmd>` (or `docker compose run --rm --no-deps php <cmd>`
   when the server isn't up): `composer ...`, `bin/console ...`, `bin/phpunit`.
 - Add/remove packages only with `composer require/remove` in the container (Flex recipes, lock files).
