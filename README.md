@@ -26,6 +26,13 @@ docker compose exec php bin/console doctrine:fixtures:load -n
 Konta (hasło `Demo1234!`): `demo@samozamykacz.local` (4 formy, ok. 60 dni aktywności),
 `drugi@samozamykacz.local` (1 forma, 7 dni — do sprawdzania izolacji danych).
 
+Klucze JWT (RS256, jednorazowo po sklonowaniu; `backend/config/jwt/*.pem` jest w `.gitignore`):
+
+```bash
+echo 'JWT_PASSPHRASE=<dowolne-haslo>' > backend/.env.local
+docker compose exec php bin/console lexik:jwt:generate-keypair
+```
+
 Inne porty: `BACKEND_PORT=8080 FRONTEND_PORT=3100 scripts/frontend.sh`.
 
 Dokumentacja API: http://localhost:8000/api/docs (Swagger UI). Baza SQLite: `backend/var/data_dev.db`.
