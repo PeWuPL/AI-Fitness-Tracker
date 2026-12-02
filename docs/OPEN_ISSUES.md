@@ -41,10 +41,7 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
     - działanie przycisków paska akcji wpisu (WF-6.12),
     - makieta formy ćwiczenia nie ma typu wykresu (WF-8.1); brak makiet ekranów MK-9.
 15. **Zmiany 2026-11-30 do przeniesienia do .docx** (oznaczone w `SRS.md` „zmiana 2026-11-30”), razem z punktem 7.
-16. **Skutki zmian modelu danych (kod i WBS — niezmienione):**
-    - `backend/src/Entity/Activity.php`: wymagane `wartosc`, kolumna `notatka`, data bez godziny; brak tytułu, dystansu,
-      czasu, tempa, tętna, VO2 max — potrzebna migracja i zmiana fixtures/API.
-    - `ExerciseType.jednostka` jest wymagana — do usunięcia.
+16. **Skutki zmian modelu danych w WBS:** (encje, migracja i fixtures zaktualizowane 2026-11-30)
     - WBS (`WBS - Czysty`): nazwy zadań „Aktywność (data, wartość, … notatka …)” i „Forma ćwiczenia (nazwa, jednostka, …)”
       są nieaktualne; nowe pola i elementy (stoper, mapa zastępcza, pasek akcji, kcal/1000 kroków) nie mają zadań.
 

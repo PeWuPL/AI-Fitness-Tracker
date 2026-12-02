@@ -39,12 +39,6 @@ class ExerciseType
     #[Groups(['exercise_type:read', 'activity:read'])]
     private ?string $name = null;
 
-    #[ORM\Column(name: 'jednostka', length: 30)]
-    #[Assert\NotBlank]
-    #[Assert\Length(max: 30)]
-    #[Groups(['exercise_type:read', 'activity:read'])]
-    private ?string $unit = null;
-
     #[ORM\Column(name: 'typ_wykresu', length: 30)]
     #[Assert\NotBlank]
     #[Groups(['exercise_type:read'])]
@@ -58,9 +52,6 @@ class ExerciseType
 
     public function getName(): ?string { return $this->name; }
     public function setName(string $name): static { $this->name = trim($name); return $this; }
-
-    public function getUnit(): ?string { return $this->unit; }
-    public function setUnit(string $unit): static { $this->unit = $unit; return $this; }
 
     public function getChartType(): ?string { return $this->chartType; }
     public function setChartType(string $chartType): static { $this->chartType = $chartType; return $this; }

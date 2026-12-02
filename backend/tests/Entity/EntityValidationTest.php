@@ -43,8 +43,8 @@ final class EntityValidationTest extends KernelTestCase
         $activity = (new Activity())
             ->setUser($owner)
             ->setExerciseType($type)
-            ->setDate(new \DateTimeImmutable('2026-11-30'))
-            ->setValue('5');
+            ->setDate(new \DateTimeImmutable('2026-11-30 07:30'))
+            ->setDistanceKm('5');
 
         $violations = $this->validator->validate($activity);
         self::assertCount(1, $violations);
@@ -52,6 +52,51 @@ final class EntityValidationTest extends KernelTestCase
 
         $activity->setExerciseType($this->exerciseType($owner, 'Pływanie'));
         self::assertCount(0, $this->validator->validate($activity));
+    }
+
+    public function testActivityRequiresAtLeastOneMeasure(): void
+    {
+        $user = $this->user('a@example.com');
+        $activity = (new Activity())
+            ->setUser($user)
+            ->setExerciseType($this->exerciseType($user, 'Bieganie'))
+            ->setDate(new \DateTimeImmutable('2026-11-30 07:30'))
+            ->setTitle('Bez miar');
+
+        $violations = $this->validator->validate($activity);
+        self::assertCount(1, $violations);
+        self::assertSame('', $violations[0]->getPropertyPath());
+
+        $activity->setHeartRate(140);
+        self::assertCount(0, $this->validator->validate($activity));
+    }
+
+    public function testActivityRejectsFutureDateAndNegativeMeasure(): void
+    {
+        $user = $this->user('a@example.com');
+        $activity = (new Activity())
+            ->setUser($user)
+            ->setExerciseType($this->exerciseType($user, 'Bieganie'))
+            ->setDate(new \DateTimeImmutable('+1 hour'))
+            ->setSteps(-1);
+
+        $paths = array_map(fn ($v) => $v->getPropertyPath(), iterator_to_array($this->validator->validate($activity)));
+        self::assertEqualsCanonicalizing(['date', 'steps'], $paths);
+    }
+
+    public function testCaloriesPer1000Steps(): void
+    {
+        $activity = (new Activity())->setCaloriesBurned('645')->setSteps(10420);
+        self::assertSame(61.9, $activity->getCaloriesPer1000Steps());
+
+        self::assertNull($activity->setSteps(0)->getCaloriesPer1000Steps());
+        self::assertNull($activity->setSteps(1000)->setCaloriesBurned(null)->getCaloriesPer1000Steps());
+    }
+
+    public function testBlankTitleIsStoredAsNull(): void
+    {
+        self::assertNull((new Activity())->setTitle('   ')->getTitle());
+        self::assertSame('Bieg', (new Activity())->setTitle(' Bieg ')->getTitle());
     }
 
     public function testFavoriteExerciseTypeMustBeOwn(): void
@@ -94,6 +139,6 @@ final class EntityValidationTest extends KernelTestCase
 
     private function exerciseType(User $user, string $name): ExerciseType
     {
-        return (new ExerciseType())->setUser($user)->setName($name)->setUnit('km')->setChartType('line');
+        return (new ExerciseType())->setUser($user)->setName($name)->setChartType('line');
     }
 }

@@ -12,7 +12,7 @@ use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Component\Validator\ConstraintViolationList;
 
 /**
- * Zakres dat włącznie: parametr z `filterContext: 'from'` daje `>=`, z `filterContext: 'to'` daje `<=`.
+ * Zakres dni włącznie: `filterContext: 'from'` — od początku dnia, `filterContext: 'to'` — do końca dnia.
  * Format daty sprawdza Assert\Date na parametrze; tutaj dodatkowo `to` nie może być przed `from`.
  */
 final class DateRangeFilter implements FilterInterface
@@ -37,10 +37,12 @@ final class DateRangeFilter implements FilterInterface
             }
         }
 
+        // Kolumna zawiera godzinę: `from` = od północy, `to` = przed północą następnego dnia.
+        $day = new \DateTimeImmutable($value.' 00:00:00');
         $alias = $queryBuilder->getRootAliases()[0];
         $name = $queryNameGenerator->generateParameterName($parameter->getProperty());
         $queryBuilder
-            ->andWhere(\sprintf('%s.%s %s :%s', $alias, $parameter->getProperty(), 'to' === $bound ? '<=' : '>=', $name))
-            ->setParameter($name, new \DateTimeImmutable($value), 'date_immutable');
+            ->andWhere(\sprintf('%s.%s %s :%s', $alias, $parameter->getProperty(), 'to' === $bound ? '<' : '>=', $name))
+            ->setParameter($name, 'to' === $bound ? $day->modify('+1 day') : $day, 'datetime_immutable');
     }
 }
