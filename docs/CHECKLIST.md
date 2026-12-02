@@ -215,5 +215,5 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 ## Uwagi
 - Backend: brak pakietu JWT, zapora `main` pusta; CRUD formy i aktywności ma na razie tylko odczyt.
 - Makiety: w `docs/` są tylko PNG, brak klikalnych makiet.
-- Frontend: brak Bootstrapa, Chart.js i Prettiera w `package.json`; branch `GG_FT_nextjs-init` czeka na PR.
+- Frontend: brak Bootstrapa, Chart.js i Prettiera w `package.json` (Next.js zmergowany w PR #12).
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.
