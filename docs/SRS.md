@@ -321,6 +321,10 @@ dystans, czas trwania, tempo, tętno, VO2 max (kroki i kalorie bez zmian). Forma
 ### 4.3 Pozyskiwanie, integralność, przechowywanie i usuwanie danych
 - **Pozyskiwanie:** użytkownik ręcznie wprowadza formę, datę i godzinę, tytuł i miary (WF-7.5); ~~wartość, notatkę~~ *(zmiana 2026-11-30)*. Brak automatycznego pobierania z GPS i zegarków.
 - **Integralność i przechowywanie:** baza SQLite przez Doctrine. Walidacja pól wymaganych, typów liczbowych, zakresów dat i relacji użytkownik–forma–aktywność.
+- **Minimalizacja danych (RODO)** *(zmiana 2026-12-02, jeszcze nie w .docx)*: przy rejestracji wymagane są tylko e-mail i hasło (przechowywane wyłącznie jako hash, WN-8).
+  Opcjonalne: imię (personalizacja „O mnie”), wiek, waga, wzrost (WF-10.1; obecnie nieużywane w obliczeniach — OPEN_ISSUES pkt 17).
+  System: data rejestracji, status konta. Nie zbieramy telefonu, adresu, daty urodzenia, lokalizacji (mapa kosmetyczna, bez GPS), adresów IP ani analityki.
+  Dane aktywności mogą być danymi o zdrowiu (OG-5) — dostęp wyłącznie właściciela (WN-7).
 - **Usuwanie:** użytkownik usuwa własne aktywności i cele ~~oraz trwale usuwa konto z danymi po potwierdzeniu hasłem~~ (poza zakresem). Usunięcie formy usuwa jej obserwacje po ostrzeżeniu.
 
 ---

@@ -22,7 +22,7 @@ services:
     volumes:
       - ./frontend:/app
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}
+      BACKEND_INTERNAL_URL: http://php:8000
       NEXT_TELEMETRY_DISABLED: 1
       npm_config_cache: /tmp/.npm
     ports:

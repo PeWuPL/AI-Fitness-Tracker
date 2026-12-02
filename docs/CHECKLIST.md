@@ -13,28 +13,28 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Utworzenie repozytorium github (PW)
 - [x] Przygotowanie struktury projektu (backend + frontend) (PW)
 - [x] README – instrukcja uruchomienia (PW)
-- [ ] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby) (bez godzin)
+- [x] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby) (bez godzin)
 
 **Konfiguracja Symfony**
 
 - [x] Konfiguracja Symfony i Doctrine ORM (MM)
 - [x] Konfiguracja bazy danych (MM)
 - [x] Instalacja API Platform (MM)
-- [ ] Konfiguracja uwierzytelniania JWT (MM)
+- [x] Konfiguracja uwierzytelniania JWT (MM)
 - [x] Konfiguracja CORS (PW)
-- [ ] Mechanizm tłumaczeń po stronie API (Symfony) (bez osoby) (bez godzin)
+- [x] Mechanizm tłumaczeń po stronie API (Symfony) (bez osoby) (bez godzin)
 
 **Model danych i migracje**
 
 - [x] Użytkownik (e-mail, hash hasła, role, status, data rejestracji) (MM)
-- [ ] kaskadowe usuwanie aktywności z formą i kontem (MM)
-- [ ] unikalność e-maila i nazwy formy w obrębie użytkownika (MM)
-- [ ] walidacja na poziomie encji (Assert) (MM)
+- [x] kaskadowe usuwanie aktywności z formą i kontem (MM)
+- [x] unikalność e-maila i nazwy formy w obrębie użytkownika (MM)
+- [x] walidacja na poziomie encji (Assert) (MM)
 - [x] Migracje bazy danych (Doctrine Migrations) (MM)
 
 **Warstwa techniczna API**
 
-- [ ] DTO i grupy serializacji (ukrycie hasha hasła) (PW)
+- [x] DTO i grupy serializacji (ukrycie hasha hasła) (PW)
 
 **Formy ćwiczeń: encja i CRUD**
 
@@ -46,7 +46,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Ochrona aplikacji i RODO**
 
-- [ ] minimalizacja zbieranych danych (bez osoby)
+- [x] minimalizacja zbieranych danych (bez osoby)
 
 ## Backend — Podstawowe funkcjonalności aplikacji
 
@@ -213,7 +213,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [ ] duże pola dotykowe (min. 44×44 px) (GG)
 
 ## Uwagi
-- Backend: brak pakietu JWT, zapora `main` pusta; CRUD formy i aktywności ma na razie tylko odczyt.
+- Backend: JWT skonfigurowany (klucze lokalne, `backend/.env.local.example`), endpointy i wymóg logowania w M2; CRUD formy i aktywności ma na razie tylko odczyt.
 - Makiety: w `docs/` są tylko PNG, brak klikalnych makiet.
 - Frontend, faza Przygotowanie: wszystko zrobione na gałęzi `PW_CH_bootstrap-setup` (jeszcze bez PR, stąd `[x]` przed merge):
   Bootstrap, Prettier, Chart.js + zoom, klient API (axios), DTO, formaty pl-PL, tłumaczenia, strony publiczne, baner cookie.
