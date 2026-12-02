@@ -20,21 +20,21 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Konfiguracja Symfony i Doctrine ORM (MM)
 - [x] Konfiguracja bazy danych (MM)
 - [x] Instalacja API Platform (MM)
-- [ ] Konfiguracja uwierzytelniania JWT (MM)
+- [x] Konfiguracja uwierzytelniania JWT (MM)
 - [x] Konfiguracja CORS (PW)
-- [ ] Mechanizm tłumaczeń po stronie API (Symfony) (bez osoby) (bez godzin)
+- [x] Mechanizm tłumaczeń po stronie API (Symfony) (bez osoby) (bez godzin)
 
 **Model danych i migracje**
 
 - [x] Użytkownik (e-mail, hash hasła, role, status, data rejestracji) (MM)
-- [ ] kaskadowe usuwanie aktywności z formą i kontem (MM)
-- [ ] unikalność e-maila i nazwy formy w obrębie użytkownika (MM)
-- [ ] walidacja na poziomie encji (Assert) (MM)
+- [x] kaskadowe usuwanie aktywności z formą i kontem (MM)
+- [x] unikalność e-maila i nazwy formy w obrębie użytkownika (MM)
+- [x] walidacja na poziomie encji (Assert) (MM)
 - [x] Migracje bazy danych (Doctrine Migrations) (MM)
 
 **Warstwa techniczna API**
 
-- [ ] DTO i grupy serializacji (ukrycie hasha hasła) (PW)
+- [x] DTO i grupy serializacji (ukrycie hasha hasła) (PW)
 
 **Formy ćwiczeń: encja i CRUD**
 
@@ -213,7 +213,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [ ] duże pola dotykowe (min. 44×44 px) (GG)
 
 ## Uwagi
-- Backend: brak pakietu JWT, zapora `main` pusta; CRUD formy i aktywności ma na razie tylko odczyt.
+- Backend: JWT skonfigurowany (klucze lokalne, `backend/.env.local.example`), endpointy i wymóg logowania w M2; CRUD formy i aktywności ma na razie tylko odczyt.
 - Makiety: w `docs/` są tylko PNG, brak klikalnych makiet.
 - Frontend: brak Bootstrapa, Chart.js i Prettiera w `package.json` (Next.js zmergowany w PR #12).
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.

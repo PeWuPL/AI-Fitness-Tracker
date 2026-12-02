@@ -26,10 +26,10 @@ docker compose exec php bin/console doctrine:fixtures:load -n
 Konta (hasło `Demo1234!`): `demo@samozamykacz.local` (4 formy, ok. 60 dni aktywności),
 `drugi@samozamykacz.local` (1 forma, 7 dni — do sprawdzania izolacji danych).
 
-Klucze JWT (RS256, jednorazowo po sklonowaniu; `backend/config/jwt/*.pem` jest w `.gitignore`):
+Klucze JWT (RS256, jednorazowo po sklonowaniu; `backend/config/jwt/*.pem` i `backend/.env.local` są w `.gitignore` — hasła nie commitujemy; bez kluczy logowanie nie zadziała):
 
 ```bash
-echo 'JWT_PASSPHRASE=<dowolne-haslo>' > backend/.env.local
+cp backend/.env.local.example backend/.env.local   # wpisz własne JWT_PASSPHRASE
 docker compose exec php bin/console lexik:jwt:generate-keypair
 ```
 
