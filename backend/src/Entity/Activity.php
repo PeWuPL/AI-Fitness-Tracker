@@ -89,7 +89,7 @@ class Activity
     #[Assert\NotNull]
     #[Assert\LessThanOrEqual('now', message: 'Data aktywności nie może być z przyszłości.')]
     #[Groups(['activity:read'])]
-    #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
+    #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
     private ?\DateTimeImmutable $date = null;
 
     #[ORM\Column(name: 'tytul', length: 100, nullable: true)]
@@ -108,25 +108,25 @@ class Activity
 
     /** Czas trwania w sekundach. */
     #[ORM\Column(name: 'czas_trwania_s', nullable: true)]
-    #[Assert\PositiveOrZero]
+    #[Assert\Positive]
     #[Groups(['activity:read'])]
     private ?int $durationSeconds = null;
 
     /** Średnie tempo w sekundach na km (np. 330 = 5:30 min/km). */
     #[ORM\Column(name: 'tempo_s_na_km', nullable: true)]
-    #[Assert\PositiveOrZero]
+    #[Assert\Positive]
     #[Groups(['activity:read'])]
     private ?int $paceSecondsPerKm = null;
 
     /** Średnie tętno w bpm. */
     #[ORM\Column(name: 'tetno', nullable: true)]
-    #[Assert\PositiveOrZero]
+    #[Assert\Positive]
     #[Groups(['activity:read'])]
     private ?int $heartRate = null;
 
     #[ORM\Column(name: 'vo2_max', type: Types::DECIMAL, precision: 4, scale: 1, nullable: true)]
     #[Assert\Type('numeric')]
-    #[Assert\PositiveOrZero]
+    #[Assert\Positive]
     #[Groups(['activity:read'])]
     private ?string $vo2Max = null;
 

@@ -67,7 +67,7 @@ final class EntityValidationTest extends KernelTestCase
         self::assertCount(1, $violations);
         self::assertSame('', $violations[0]->getPropertyPath());
 
-        $activity->setHeartRate(0);
+        $activity->setHeartRate(140);
         self::assertCount(0, $this->validator->validate($activity));
     }
 
