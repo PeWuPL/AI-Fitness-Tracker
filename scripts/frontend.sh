@@ -11,7 +11,7 @@ fi
 
 case "${1:-start}" in
     start)
-        compose up -d frontend
+        compose up -d php frontend   # /api/* jest proxowane do backendu
         echo "Frontend: http://localhost:$FRONTEND_PORT  (npm install trwa przy pierwszym starcie: $(basename "$0") logs)"
         ;;
     stop)  compose stop frontend ;;
