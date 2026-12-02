@@ -51,10 +51,10 @@ Po zmianie w `WBS - Czysty` trzeba ją przenieść do `Backend` / `Frontend`.
 | Przygotowanie | B: Formy ćwiczeń: encja i CRUD | PW | 0,6 |
 | Przygotowanie | B: Aktywności: encja i CRUD | MM | 0,7 |
 | Przygotowanie | B: Ochrona aplikacji i RODO | **nieprzypisane** | 0,9 |
-| Przygotowanie | F: Makiety | **nieprzypisane** | 4,0 |
-| Przygotowanie | F: Konfiguracja Next.js (Bootstrap) | GG (2 zadania bez osoby) | 2,4 |
-| Przygotowanie | F: Klient API, layout i komponenty wspólne | GG, PE | 1,6 |
-| Przygotowanie | F: Strony publiczne | PE | 3,4 |
+| Przygotowanie | F: Makiety | PE | 4,0 |
+| Przygotowanie | F: Konfiguracja Next.js (Bootstrap) | GG (inicjalizacja), PW (reszta) | 2,4 |
+| Przygotowanie | F: Klient API, layout i komponenty wspólne | PW | 1,6 |
+| Przygotowanie | F: Strony publiczne | PW | 3,4 |
 | Podstawowe | B: Bezpieczeństwo konta: hasła, tokeny, autoryzacja | MM | 3,8 |
 | Podstawowe | B: Endpointy uwierzytelniania | MM | 2,3 |
 | Podstawowe | B: Warstwa techniczna API | PW | 1,7 |
@@ -83,13 +83,16 @@ Po zmianie w `WBS - Czysty` trzeba ją przenieść do `Backend` / `Frontend`.
 
 **Nowe zadania bez godzin** (dodane 2026-11-30, szacowanie zamknięte — do decyzji zespołu):
 Połączenie Next.js i Symfony na jednym URL, Mechanizm tłumaczeń po stronie API, Mechanizm tłumaczeń po stronie
-frontendu, Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną. Wszystkie bez osoby.
+frontendu, Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną. Bez osoby: tylko pierwsze, drugie
+i ostatnie; tłumaczenia frontendu i DTO przejął PW (2026-12-02, zrzut arkusza).
 W arkuszach ich puste komórki K–N mają **czerwone tło** (brak godzin) — po wpisaniu godzin tło usunąć.
 
 **Zadania z rozszerzonym zakresem, godziny bez zmian:** „edycja pomiarów bezpośrednio na liście”,
 „agregacja danych do wykresu … także dla wielu zmiennych”, „komponent wykresu i wyświetlanie wykresu pojedynczej zmiennej”.
 
 ## Obciążenie osób
+_Stan sprzed przypisania M1 frontendu do PW (2026-12-02) — do przeliczenia po zapisaniu arkusza w repo._
+
 | Osoba | Zadań | h wg własnego szacunku | h wg średniej |
 |---|---|---|---|
 | PW | 29 | 24,5 | 25,2 |

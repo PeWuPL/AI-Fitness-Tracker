@@ -103,27 +103,27 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Makiety**
 
-- [ ] Klikalne makiety (4h) (bez osoby)
+- [ ] Klikalne makiety (4h) (PE)
 
 **Konfiguracja Next.js**
 
 - [x] Utworzenie projektu Next.js (TypeScript) (GG)
-- [ ] Konfiguracja stylów (np. Bootstrap) (GG)
-- [ ] Instalacja biblioteki wykresów (Chart.js + zoom) (GG)
-- [ ] Konfiguracja ESLint / Prettier (GG)
-- [ ] Obiekty DTO w Next.js (TypeScript) (bez osoby) (bez godzin)
-- [ ] Mechanizm tłumaczeń po stronie frontendu (Next.js) (bez osoby) (bez godzin)
+- [x] Konfiguracja stylów (np. Bootstrap) (PW)
+- [ ] Instalacja biblioteki wykresów (Chart.js + zoom) (PW)
+- [x] Konfiguracja ESLint / Prettier (PW)
+- [ ] Obiekty DTO w Next.js (TypeScript) (PW) (bez godzin)
+- [ ] Mechanizm tłumaczeń po stronie frontendu (Next.js) (PW) (bez godzin)
 
 **Klient API, layout i komponenty wspólne**
 
-- [ ] klient API (fetch / axios) z bazowym adresem z .env (GG)
-- [ ] obsługa formatów dat i liczb (locale pl-PL) (PE)
+- [ ] klient API (fetch / axios) z bazowym adresem z .env (PW)
+- [ ] obsługa formatów dat i liczb (locale pl-PL) (PW)
 
 **Strony publiczne**
 
-- [ ] Strona główna (PE)
-- [ ] Strona polityki prywatności (PE)
-- [ ] Akceptacja ciasteczek (PE)
+- [ ] Strona główna (PW)
+- [ ] Strona polityki prywatności (PW)
+- [ ] Akceptacja ciasteczek (PW)
 
 ## Frontend — Podstawowe funkcjonalności aplikacji
 
@@ -215,5 +215,8 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 ## Uwagi
 - Backend: brak pakietu JWT, zapora `main` pusta; CRUD formy i aktywności ma na razie tylko odczyt.
 - Makiety: w `docs/` są tylko PNG, brak klikalnych makiet.
-- Frontend: brak Bootstrapa, Chart.js i Prettiera w `package.json` (Next.js zmergowany w PR #12).
+- Frontend: Bootstrap, Sass, Prettier i skrypty `format` / `typecheck` są na gałęzi `PW_CH_bootstrap-setup` (jeszcze bez PR, stąd `[x]`);
+  brak Chart.js w `package.json` (Next.js zmergowany w PR #12).
+- Przydział M1 frontendu (2026-12-02, wg zrzutu arkusza `Frontend`): PW — wszystko poza inicjalizacją Next.js (GG) i klikalnymi
+  makietami (PE). `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` w repo ma jeszcze stare przypisania — do zaktualizowania.
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.
