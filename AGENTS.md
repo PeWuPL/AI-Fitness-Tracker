@@ -3,7 +3,7 @@
 ## What this project is
 University lab project by team **SAMOZAMYKACZ**: a responsive (mobile-first) web app for logging
 physical activity and showing charts per exercise type. Current phase: **implementation started** — Symfony backend scaffold
-in `backend/` (PR #4); SRS + WBS (Delphi estimates) in `docs/`. Frontend not started.
+in `backend/` (PR #4); SRS + WBS (Delphi estimates) in `docs/`. Next.js scaffold in `frontend/` (PR #12, test scaffold: still create-next-app defaults); no real UI yet.
 
 All project documents are written in **Polish**. Keep writing them in Polish unless asked otherwise.
 The user prefers **concise, factual content** ("nie rozwijaj zbytnio, rzeczowo i konkretnie") and
@@ -102,8 +102,8 @@ Sheets in the repo file:
   `./backend` mounted at `/app`, runs as non-root user `dev` (UID/GID 1000), server on :8000.
 - Start/stop: `scripts/backend.sh [start|stop|logs|shell]` (also composer install + migrations),
   `scripts/frontend.sh [...]` (service `frontend`, `node:24-alpine`, compose profile `frontend`,
-  `./frontend` → `/app`, `npm install && npm run dev`; refuses to start until `frontend/package.json`
-  exists). Ports: `BACKEND_PORT` (8000), `FRONTEND_PORT` (3000; 3000 is taken on PW's machine).
+  `./frontend` → `/app`, `npm install && npm run dev`; refuses to start if `frontend/package.json`
+  is missing). Ports: `BACKEND_PORT` (8000), `FRONTEND_PORT` (3000; 3000 is taken on PW's machine).
 - Run commands as `docker compose exec php <cmd>` (or `docker compose run --rm --no-deps php <cmd>`
   when the server isn't up): `composer ...`, `bin/console ...`, `bin/phpunit`.
 - Add/remove packages only with `composer require/remove` in the container (Flex recipes, lock files).
