@@ -25,10 +25,10 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
     konto), UI-3.2, UI-11.2.2–11.2.5, UI-11.3.2–11.3.4, aktywacja w IP-2, IP-7 (SMTP), IK-5, usuwanie konta w 4.3 i 2.2.
 8. **Skutki pracy lokalnej do potwierdzenia w SRS:** OG-5 (dane w UE), IK-1 (HTTPS), atrybut `Secure` ciasteczek (IK-3)
     — przy uruchomieniu lokalnym bez HTTPS nie mają zastosowania albo wymagają doprecyzowania.
-9. **Zadania bez osoby (kolumna J):** Klikalne makiety (4 h), „Ochrona aplikacji i RODO” — wszystkie 3 zadania
+9. **Zadania bez osoby (kolumna J):** „Ochrona aplikacji i RODO” (backend) — wszystkie 3 zadania
    (minimalizacja danych, CSRF, ukrywanie błędów), „ograniczenie animacji (prefers-reduced-motion)”
-   oraz 5 nowych zadań bez godzin (punkt 13).
-10. **Nierówne obciążenie** (średnia z szacunków): PW 25,2 h, MM 19,8 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,2 h
+   oraz nowe zadania bez godzin (punkt 13). Klikalne makiety: PE; DTO i tłumaczenia frontendu: PW (2026-12-02).
+10. **Nierówne obciążenie** (stan sprzed przypisania M1 frontendu do PW, 2026-12-02 — po nim PW jeszcze bardziej obciążony): PW 25,2 h, MM 19,8 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,2 h
     (+ 5 zadań bez godzin). Do odciążenia PW, do dociążenia GG i PE.
 13. **Nowe zadania bez godzin** (2026-11-30, szacowanie zamknięte): Połączenie Next.js i Symfony na jednym URL,
     Mechanizm tłumaczeń (API i frontend), Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną.
