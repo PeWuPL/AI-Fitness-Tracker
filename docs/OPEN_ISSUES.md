@@ -48,9 +48,9 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
 
 ## Ogólne
 11. **Kalorie:** przyjęto ręczne wpisywanie. Alternatywa: szacowanie z formy, czasu i wagi z profilu (nowe wymaganie).
-13. **Wiek, waga, wzrost (WF-10.1, UI-11.1.2–4):** pola opcjonalne, dziś nieużywane w obliczeniach (kalorie ręcznie, pkt 11).
-    Zespół potwierdza zostawienie albo usuwa je z SRS i z `User` (osobny PR z migracją). Zasada minimalizacji danych: `SRS.md` 4.3.
 12. Terminy faz (Przygotowanie / Podstawowe / Rozszerzone) od prowadzącego.
+14. **Wiek, waga, wzrost (WF-10.1, UI-11.1.2–4):** pola opcjonalne, dziś nieużywane w obliczeniach (kalorie ręcznie, pkt 11).
+    Zespół potwierdza zostawienie albo usuwa je z SRS i z `User` (osobny PR z migracją). Zasada minimalizacji danych: `SRS.md` 4.3.
 
 ## Rozwiązane (2026-11-26)
 - Liczniki zadań `Backend` / `Frontend`!H5:H8 obejmują wszystkie wiersze danych (2026-11-30).
