@@ -8,6 +8,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\Ignore;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
@@ -20,15 +22,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['user:read'])]
     private ?int $id = null;
 
     #[ORM\Column(name: 'email', length: 180, unique: true)]
     #[Assert\NotBlank]
     #[Assert\Email]
     #[Assert\Length(max: 180)]
+    #[Groups(['user:read'])]
     private ?string $email = null;
 
     #[ORM\Column(name: 'hash_hasla', length: 255)]
+    #[Ignore]
     private ?string $password = null;
 
     #[ORM\Column(name: 'status_konta', length: 20, enumType: AccountStatus::class, options: ['default' => 'active'])]
@@ -36,27 +41,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(name: 'imie', length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
+    #[Groups(['user:read'])]
     private ?string $firstName = null;
 
     #[ORM\Column(name: 'wiek', nullable: true)]
     #[Assert\Range(min: 1, max: 120)]
+    #[Groups(['user:read'])]
     private ?int $age = null;
 
     #[ORM\Column(name: 'waga', type: Types::DECIMAL, precision: 5, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Range(min: 1, max: 500)]
+    #[Groups(['user:read'])]
     private ?string $weight = null;
 
     #[ORM\Column(name: 'wzrost', type: Types::DECIMAL, precision: 5, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Range(min: 30, max: 300)]
+    #[Groups(['user:read'])]
     private ?string $height = null;
 
     #[ORM\Column(name: 'data_rejestracji', type: Types::DATETIME_IMMUTABLE)]
+    #[Groups(['user:read'])]
     private \DateTimeImmutable $registrationDate;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'ulubiona_forma_id', nullable: true, onDelete: 'SET NULL')]
+    #[Groups(['user:read'])]
     private ?ExerciseType $favoriteExerciseType = null;
 
     public function getId(): ?int { return $this->id; }
@@ -68,6 +79,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getRoles(): array { return ['ROLE_USER']; }
 
+    #[Ignore]
     public function getPassword(): ?string { return $this->password; }
     public function setPassword(string $password): static { $this->password = $password; return $this; }
 
