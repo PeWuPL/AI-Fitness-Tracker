@@ -1,0 +1,6 @@
+activity.date.future: "The activity date cannot be in the future."
+activity.measure.required: "Provide at least one activity measure."
+activity.exercise_type.owner: "This exercise type does not belong to the user."
+exercise_type.name.unique: "You already have an exercise type with this name."
+user.email.unique: "An account with this e-mail address already exists."
+user.favorite_exercise_type.owner: "The favourite exercise type must belong to the user."

@@ -1,0 +1,6 @@
+activity.date.future: "Data aktywności nie może być z przyszłości."
+activity.measure.required: "Podaj co najmniej jedną miarę aktywności."
+activity.exercise_type.owner: "Ta forma ćwiczenia nie należy do użytkownika."
+exercise_type.name.unique: "Masz już formę ćwiczenia o tej nazwie."
+user.email.unique: "Konto z tym adresem e-mail już istnieje."
+user.favorite_exercise_type.owner: "Ulubiona forma ćwiczenia musi należeć do użytkownika."

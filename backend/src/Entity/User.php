@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'uzytkownik')]
-#[UniqueEntity(fields: ['email'], message: 'Konto z tym adresem e-mail już istnieje.')]
+#[UniqueEntity(fields: ['email'], message: 'user.email.unique')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -93,7 +93,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function validateFavoriteExerciseTypeOwner(ExecutionContextInterface $context): void
     {
         if ($this->favoriteExerciseType !== null && $this->favoriteExerciseType->getUser() !== $this) {
-            $context->buildViolation('Ulubiona forma ćwiczenia musi należeć do użytkownika.')
+            $context->buildViolation('user.favorite_exercise_type.owner')
                 ->atPath('favoriteExerciseType')
                 ->addViolation();
         }

@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: ExerciseTypeRepository::class)]
 #[ORM\Table(name: 'forma_cwiczenia')]
 #[ORM\UniqueConstraint(name: 'uniq_forma_uzytkownik_nazwa', columns: ['uzytkownik_id', 'nazwa'])]
-#[UniqueEntity(fields: ['user', 'name'], message: 'Masz już formę ćwiczenia o tej nazwie.', errorPath: 'name')]
+#[UniqueEntity(fields: ['user', 'name'], message: 'exercise_type.name.unique', errorPath: 'name')]
 class ExerciseType
 {
     #[ORM\Id]

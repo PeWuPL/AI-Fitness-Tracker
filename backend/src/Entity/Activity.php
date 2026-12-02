@@ -87,7 +87,7 @@ class Activity
     /** Data i godzina rozpoczęcia (czas lokalny, bez strefy — WIL-2). */
     #[ORM\Column(name: 'data_rozpoczecia', type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
-    #[Assert\LessThanOrEqual('now', message: 'Data aktywności nie może być z przyszłości.')]
+    #[Assert\LessThanOrEqual('now', message: 'activity.date.future')]
     #[Groups(['activity:read'])]
     #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
     private ?\DateTimeImmutable $date = null;
@@ -205,14 +205,14 @@ class Activity
                 return;
             }
         }
-        $context->buildViolation('Podaj co najmniej jedną miarę aktywności.')->addViolation();
+        $context->buildViolation('activity.measure.required')->addViolation();
     }
 
     #[Assert\Callback]
     public function validateExerciseTypeOwner(ExecutionContextInterface $context): void
     {
         if ($this->exerciseType !== null && $this->user !== null && $this->exerciseType->getUser() !== $this->user) {
-            $context->buildViolation('Ta forma ćwiczenia nie należy do użytkownika.')
+            $context->buildViolation('activity.exercise_type.owner')
                 ->atPath('exerciseType')
                 ->addViolation();
         }
