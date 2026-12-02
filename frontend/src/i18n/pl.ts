@@ -8,7 +8,8 @@ export const pl = {
     tagline: 'Aplikacja do rejestrowania aktywności fizycznej',
   },
   nav: {
-    home: 'Menu główne',
+    label: 'Nawigacja panelu',
+    activity: 'Aktywność',
     record: 'Mierzenie aktywności',
     about: 'O mnie',
   },
