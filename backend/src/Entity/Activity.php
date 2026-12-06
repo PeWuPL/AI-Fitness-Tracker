@@ -4,8 +4,11 @@ namespace App\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Filter\ActivitySortFilter;
 use App\Filter\DateRangeFilter;
@@ -60,8 +63,13 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
             ),
         ]),
         new Get(security: "is_granted('OWNER', object)"),
+        // Właściciel = zalogowany użytkownik (OwnerDenormalizer), klient go nie podaje.
+        new Post(),
+        new Patch(security: "is_granted('OWNER', object)"),
+        new Delete(security: "is_granted('OWNER', object)"),
     ],
     normalizationContext: ['groups' => ['activity:read']],
+    denormalizationContext: ['groups' => ['activity:write']],
     order: ['date' => 'DESC', 'id' => 'DESC'],
 )]
 #[ORM\Entity(repositoryClass: ActivityRepository::class)]
@@ -82,20 +90,20 @@ class Activity implements OwnedByUserInterface
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'forma_cwiczenia_id', nullable: false, onDelete: 'CASCADE')]
     #[Assert\NotNull]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?ExerciseType $exerciseType = null;
 
     /** Data i godzina rozpoczęcia (czas lokalny, bez strefy — WIL-2). */
     #[ORM\Column(name: 'data_rozpoczecia', type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
     #[Assert\LessThanOrEqual('now', message: 'activity.date.future')]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
     private ?\DateTimeImmutable $date = null;
 
     #[ORM\Column(name: 'tytul', length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?string $title = null;
 
     // Miary (WF-7.5): każda opcjonalna, ale co najmniej jedna wymagana (WF-7.6).
@@ -106,48 +114,48 @@ class Activity implements OwnedByUserInterface
     #[Assert\Type('numeric')]
     #[Assert\PositiveOrZero]
     #[Assert\LessThanOrEqual(1000)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?string $distanceKm = null;
 
     /** Czas trwania w sekundach. */
     #[ORM\Column(name: 'czas_trwania_s', nullable: true)]
     #[Assert\Positive]
     #[Assert\LessThanOrEqual(86400)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?int $durationSeconds = null;
 
     /** Średnie tempo w sekundach na km (np. 330 = 5:30 min/km). */
     #[ORM\Column(name: 'tempo_s_na_km', nullable: true)]
     #[Assert\Positive]
     #[Assert\LessThanOrEqual(3600)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?int $paceSecondsPerKm = null;
 
     /** Średnie tętno w bpm. */
     #[ORM\Column(name: 'tetno', nullable: true)]
     #[Assert\Positive]
     #[Assert\LessThanOrEqual(250)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?int $heartRate = null;
 
     #[ORM\Column(name: 'vo2_max', type: Types::DECIMAL, precision: 4, scale: 1, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Positive]
     #[Assert\LessThanOrEqual(100)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?string $vo2Max = null;
 
     #[ORM\Column(name: 'kroki', nullable: true)]
     #[Assert\PositiveOrZero]
     #[Assert\LessThanOrEqual(200000)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?int $steps = null;
 
     #[ORM\Column(name: 'spalone_kalorie', type: Types::DECIMAL, precision: 8, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\PositiveOrZero]
     #[Assert\LessThanOrEqual(20000)]
-    #[Groups(['activity:read'])]
+    #[Groups(['activity:read', 'activity:write'])]
     private ?string $caloriesBurned = null;
 
     public function getId(): ?int { return $this->id; }
