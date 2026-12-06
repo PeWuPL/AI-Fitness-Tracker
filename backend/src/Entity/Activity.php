@@ -99,46 +99,54 @@ class Activity implements OwnedByUserInterface
     private ?string $title = null;
 
     // Miary (WF-7.5): każda opcjonalna, ale co najmniej jedna wymagana (WF-7.6).
+    // Górne limity odrzucają wartości fizycznie niemożliwe (literówki), bez oceny zdrowotnej (WN-11).
 
     /** Dystans w km. */
     #[ORM\Column(name: 'dystans_km', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\PositiveOrZero]
+    #[Assert\LessThanOrEqual(1000)]
     #[Groups(['activity:read'])]
     private ?string $distanceKm = null;
 
     /** Czas trwania w sekundach. */
     #[ORM\Column(name: 'czas_trwania_s', nullable: true)]
     #[Assert\Positive]
+    #[Assert\LessThanOrEqual(86400)]
     #[Groups(['activity:read'])]
     private ?int $durationSeconds = null;
 
     /** Średnie tempo w sekundach na km (np. 330 = 5:30 min/km). */
     #[ORM\Column(name: 'tempo_s_na_km', nullable: true)]
     #[Assert\Positive]
+    #[Assert\LessThanOrEqual(3600)]
     #[Groups(['activity:read'])]
     private ?int $paceSecondsPerKm = null;
 
     /** Średnie tętno w bpm. */
     #[ORM\Column(name: 'tetno', nullable: true)]
     #[Assert\Positive]
+    #[Assert\LessThanOrEqual(250)]
     #[Groups(['activity:read'])]
     private ?int $heartRate = null;
 
     #[ORM\Column(name: 'vo2_max', type: Types::DECIMAL, precision: 4, scale: 1, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Positive]
+    #[Assert\LessThanOrEqual(100)]
     #[Groups(['activity:read'])]
     private ?string $vo2Max = null;
 
     #[ORM\Column(name: 'kroki', nullable: true)]
     #[Assert\PositiveOrZero]
+    #[Assert\LessThanOrEqual(200000)]
     #[Groups(['activity:read'])]
     private ?int $steps = null;
 
     #[ORM\Column(name: 'spalone_kalorie', type: Types::DECIMAL, precision: 8, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\PositiveOrZero]
+    #[Assert\LessThanOrEqual(20000)]
     #[Groups(['activity:read'])]
     private ?string $caloriesBurned = null;
 

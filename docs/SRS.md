@@ -233,6 +233,9 @@ Wprowadzenie danych o ćwiczeniu na ekranie „Mierzenie aktywności” i obejrz
 - WF-7.6: Aktywność musi mieć co najmniej jedną miarę (obserwacja = data + wartość, OG-6). *(zmiana 2026-11-30)*
 - WF-7.7: System musi odrzucić zapis, gdy brak formy lub daty, data jest z przyszłości, nie podano żadnej miary albo miara
   jest ujemna lub nie jest liczbą (kroki — liczba całkowita), i wskazać błędne pole. *(zmiana 2026-11-30)*
+  Odrzuca też wartości fizycznie niemożliwe (literówki): dystans > 1000 km, czas > 24 h, tempo > 60 min/km,
+  tętno > 250 bpm, VO2 max > 100, kroki > 200 000, kalorie > 20 000 kcal. To kontrola jakości danych, nie ocena
+  zdrowotna (WN-11). *(zmiana 2026-12-06, jeszcze nie w .docx)*
 - WF-7.8: Ekran zawiera stoper (START / ZAKOŃCZ) i mapę — wyłącznie elementy kosmetyczne: bez geolokalizacji i GPS,
   mapa to statyczny obraz zastępczy. *(zmiana 2026-11-30)*
 
