@@ -100,7 +100,8 @@ Sheets in the repo file:
 - Host has no PHP/Composer. Everything runs in the `php` service (root `compose.yaml`,
   image `docker/php/Dockerfile`: PHP 8.4 CLI + intl/zip/opcache, Composer, Symfony CLI),
   `./backend` mounted at `/app`, runs as non-root user `dev` (UID/GID 1000), server on :8000.
-- Start/stop: `scripts/backend.sh [start|stop|logs|shell]` (also composer install + migrations),
+- Start/stop: `scripts/backend.sh [start|stop|logs|shell]` (also composer install, JWT keypair in
+  `backend/config/jwt/` if missing — per machine, gitignored, passphrase in `backend/.env.local` — and migrations),
   `scripts/frontend.sh [...]` (service `frontend`, `node:24-alpine`, compose profile `frontend`,
   `./frontend` → `/app`, `npm install && npm run dev`; refuses to start if `frontend/package.json`
   is missing; also starts `php`). Single URL: Next.js `rewrites` proxy `/api/*` → `BACKEND_INTERNAL_URL`
