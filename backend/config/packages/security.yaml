@@ -34,19 +34,22 @@ security:
             lazy: true
             stateless: true
             provider: app_user_provider
-            # Token JWT z ciasteczka (lexik). Endpointy login/register/logout: M2.
+            # Token JWT z ciasteczka BEARER (lexik).
             jwt: ~
-
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
+            # POST /api/logout → 204 (App\EventListener\LogoutListener), usunięcie ciasteczka,
+            # token na liście zablokowanych do końca ważności (lexik blocklist_token).
+            logout:
+                path: api_logout
+                delete_cookies:
+                    BEARER: { path: /, samesite: lax }
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # Wymóg logowania dla /api włączany w M2 razem z Voters.
-        - { path: ^/api/(login|register), roles: PUBLIC_ACCESS }
+        - { path: ^/api/(login|register|logout)$, roles: PUBLIC_ACCESS }
+        # Dokumentacja API (Swagger UI, OpenAPI, konteksty JSON-LD).
+        - { path: ^/api(/docs|/contexts/|/?$|/?\.), roles: PUBLIC_ACCESS }
+        # Reszta API tylko po zalogowaniu; dostęp do cudzych danych blokują OwnerVoter i CurrentUserExtension.
+        - { path: ^/api, roles: ROLE_USER }
 
 when@test:
     security:

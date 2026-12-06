@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\QueryParameter;
 use App\Filter\ActivitySortFilter;
 use App\Filter\DateRangeFilter;
 use App\Repository\ActivityRepository;
+use App\Security\OwnedByUserInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -58,14 +59,14 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
                 default: 'desc',
             ),
         ]),
-        new Get(),
+        new Get(security: "is_granted('OWNER', object)"),
     ],
     normalizationContext: ['groups' => ['activity:read']],
     order: ['date' => 'DESC', 'id' => 'DESC'],
 )]
 #[ORM\Entity(repositoryClass: ActivityRepository::class)]
 #[ORM\Table(name: 'aktywnosc')]
-class Activity
+class Activity implements OwnedByUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

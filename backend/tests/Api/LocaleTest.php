@@ -14,7 +14,8 @@ final class LocaleTest extends KernelTestCase
     private function message(?string $acceptLanguage): string
     {
         self::bootKernel();
-        $request = Request::create('/api/activities');
+        // Publiczna ścieżka: /api/activities wymaga logowania (firewall przerwałby kernel.request).
+        $request = Request::create('/api/docs');
         // Request::create() domyślnie ustawia Accept-Language: en-us.
         null === $acceptLanguage
             ? $request->headers->remove('Accept-Language')
