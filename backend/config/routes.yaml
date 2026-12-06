@@ -9,3 +9,8 @@
 
 controllers:
     resource: routing.controllers
+
+# Obsługiwane przez firewall "login" (json_login) — bez kontrolera.
+api_login:
+    path: /api/login
+    methods: [POST]

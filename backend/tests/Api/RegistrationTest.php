@@ -4,23 +4,19 @@ namespace App\Tests\Api;
 
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class RegistrationTest extends WebTestCase
 {
+    use ResetDatabaseTrait;
+
     private KernelBrowser $client;
 
     protected function setUp(): void
     {
         $this->client = self::createClient();
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-        $em->getConfiguration()->setUseSchemaEditorApi(true);
-        $tool = new SchemaTool($em);
-        $metadata = $em->getMetadataFactory()->getAllMetadata();
-        $tool->dropSchema($metadata);
-        $tool->createSchema($metadata);
+        $this->resetDatabase();
     }
 
     /** @return array<string, mixed> zdekodowana odpowiedź JSON */

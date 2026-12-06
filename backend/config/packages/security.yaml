@@ -6,15 +6,30 @@ security:
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
         app_user_provider:
+            # Bez "property": użytkownika ładuje UserRepository::loadUserByIdentifier (e-mail bez wielkości liter).
             entity:
                 class: App\Entity\User
-                property: email
 
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        # Logowanie (WF-1.4, WF-1.5): JSON {email, password} → ciasteczko BEARER z tokenem JWT (lexik).
+        # Błędne dane: 401 z ogólnym komunikatem; 5 nieudanych prób → blokada na 15 min (429).
+        login:
+            pattern: ^/api/login$
+            stateless: true
+            provider: app_user_provider
+            json_login:
+                check_path: api_login
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
         main:
             lazy: true
             stateless: true

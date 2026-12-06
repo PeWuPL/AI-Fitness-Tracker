@@ -18,3 +18,12 @@ lexik_jwt_authentication:
             httpOnly: true
             # Lokalnie bez HTTPS (OPEN_ISSUES pkt 8); na HTTPS ustawić true.
             secure: false
+
+# Testy nie czytają .env.local (hasło do kluczy per maszyna) — podpis HS256 ze stałym kluczem testowym.
+when@test:
+    lexik_jwt_authentication:
+        secret_key: 'test-only-jwt-secret-0123456789abcdef'
+        public_key: null
+        pass_phrase: ''
+        encoder:
+            signature_algorithm: HS256
