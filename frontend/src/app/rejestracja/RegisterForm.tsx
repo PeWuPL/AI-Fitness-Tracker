@@ -91,6 +91,8 @@ export default function RegisterForm() {
     const payload: RegisterRequest = {
       email: values.email.trim(),
       password: values.password,
+      repeatPassword: values.confirmPassword,
+      privacyPolicyAccepted: values.privacyAccepted,
       ...(trimmedFirstName ? { firstName: trimmedFirstName } : {}),
     };
 
@@ -109,7 +111,11 @@ export default function RegisterForm() {
           const mapped: RegisterFieldErrors = {};
           if (apiFields.email) mapped.email = apiFields.email;
           if (apiFields.password) mapped.password = apiFields.password;
+          if (apiFields.repeatPassword) mapped.confirmPassword = apiFields.repeatPassword;
           if (apiFields.firstName) mapped.firstName = apiFields.firstName;
+          if (apiFields.privacyPolicyAccepted) {
+            mapped.privacyAccepted = apiFields.privacyPolicyAccepted;
+          }
 
           if (Object.keys(mapped).length > 0) {
             setFieldErrors(mapped);
