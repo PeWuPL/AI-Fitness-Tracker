@@ -4,7 +4,7 @@
  * przypadkowym wyzerowaniem licznika i odliczania po odświeżeniu karty.
  */
 export const MAX_FAILED_ATTEMPTS = 5;
-export const DEFAULT_LOCKOUT_SECONDS = 5 * 60;
+export const DEFAULT_LOCKOUT_SECONDS = 15 * 60;
 
 const STORAGE_KEY = 'login_lockout_state';
 
