@@ -69,6 +69,9 @@ export function useRegisterForm() {
     setSubmitting(true);
     try {
       await api.post('/api/register', payload);
+      // Next.js zachowuje stan opuszczonej strony, więc hasła trzeba wyczyścić.
+      setValues(INITIAL_VALUES);
+      setFieldErrors({});
       router.push('/login?registered=1');
     } catch (error: unknown) {
       if (!(error instanceof ApiError)) {

@@ -99,6 +99,9 @@ export function useLoginForm() {
     try {
       await api.post('/api/login', payload);
       clearLockout();
+      // Next.js zachowuje stan opuszczonej strony, więc dane logowania trzeba wyczyścić.
+      setEmail('');
+      setPassword('');
       router.push('/panel');
     } catch (error: unknown) {
       if (!(error instanceof ApiError)) {
