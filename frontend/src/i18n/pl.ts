@@ -85,6 +85,7 @@ export const pl = {
     close: 'Zamknij',
     confirm: 'Potwierdź',
     processing: 'Przetwarzanie…',
+    retry: 'Spróbuj ponownie',
     loading: 'Ładowanie…',
     empty: 'Brak danych',
   },
@@ -104,6 +105,19 @@ export const pl = {
     deleteExerciseTypeMessage: 'Czy na pewno chcesz usunąć tę formę ćwiczenia?',
     deleteExerciseTypeWarning:
       'Usunięcie formy spowoduje trwałe usunięcie wszystkich przypisanych do niej aktywności.',
+  },
+  states: {
+    loadingDefault: 'Ładowanie danych…',
+    errorTitle: 'Nie udało się wczytać danych',
+    noActivitiesTitle: 'Brak aktywności',
+    noActivitiesDescription: 'Nie zapisano jeszcze żadnej aktywności dla wybranego okresu.',
+    noActivitiesAction: 'Dodaj aktywność',
+    noFilterResultsTitle: 'Brak wyników',
+    noFilterResultsDescription: 'Żadna aktywność nie spełnia wybranych kryteriów filtrowania.',
+    noFilterResultsAction: 'Wyczyść filtry',
+    noExerciseTypesTitle: 'Brak form ćwiczeń',
+    noExerciseTypesDescription: 'Dodaj pierwszą formę ćwiczenia, aby rejestrować treningi.',
+    noExerciseTypesAction: 'Dodaj formę',
   },
   auth: {
     login: 'Zaloguj się',
