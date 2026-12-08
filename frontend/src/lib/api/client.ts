@@ -1,7 +1,8 @@
 import axios, { AxiosError } from 'axios';
 import { ApiError, type Violation } from './errors';
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+// Domyślnie ścieżki względne: /api/* przekazuje do Symfony Next.js (rewrites).
+const baseURL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 type ErrorBody = {
   detail?: string;
