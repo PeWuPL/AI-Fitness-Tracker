@@ -194,7 +194,7 @@ export default function RegisterForm() {
         <label htmlFor="register-password" className="form-label">
           {t('auth.passwordLabel')}
         </label>
-        <div className="input-group has-validation">
+        <div className="input-group">
           <input
             id="register-password"
             name="password"
@@ -215,6 +215,7 @@ export default function RegisterForm() {
           <button
             type="button"
             className="btn btn-outline-secondary d-inline-flex align-items-center"
+            style={{ borderColor: 'var(--bs-border-color)' }}
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             aria-pressed={showPassword}
@@ -222,12 +223,12 @@ export default function RegisterForm() {
           >
             <EyeIcon visible={showPassword} />
           </button>
-          {fieldErrors.password && (
-            <div id="register-password-error" className="invalid-feedback">
-              {fieldErrors.password}
-            </div>
-          )}
         </div>
+        {fieldErrors.password && (
+          <div id="register-password-error" className="invalid-feedback d-block">
+            {fieldErrors.password}
+          </div>
+        )}
         <ul id="register-password-hints" className="small mt-2 mb-0 list-unstyled">
           <li className={lengthOk ? 'text-success' : 'text-secondary'}>
             {lengthOk ? '✓' : '○'} {t('auth.passwordHintMinLength')}
@@ -242,7 +243,7 @@ export default function RegisterForm() {
         <label htmlFor="register-confirm-password" className="form-label">
           {t('auth.confirmPasswordLabel')}
         </label>
-        <div className="input-group has-validation">
+        <div className="input-group">
           <input
             id="register-confirm-password"
             name="confirmPassword"
@@ -261,6 +262,7 @@ export default function RegisterForm() {
           <button
             type="button"
             className="btn btn-outline-secondary d-inline-flex align-items-center"
+            style={{ borderColor: 'var(--bs-border-color)' }}
             onClick={() => setShowConfirmPassword((prev) => !prev)}
             aria-label={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             aria-pressed={showConfirmPassword}
@@ -268,12 +270,12 @@ export default function RegisterForm() {
           >
             <EyeIcon visible={showConfirmPassword} />
           </button>
-          {fieldErrors.confirmPassword && (
-            <div id="register-confirm-password-error" className="invalid-feedback">
-              {fieldErrors.confirmPassword}
-            </div>
-          )}
         </div>
+        {fieldErrors.confirmPassword && (
+          <div id="register-confirm-password-error" className="invalid-feedback d-block">
+            {fieldErrors.confirmPassword}
+          </div>
+        )}
       </div>
 
       <div className="form-check mb-4">
