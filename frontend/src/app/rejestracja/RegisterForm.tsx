@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { t } from '@/i18n';
@@ -22,6 +22,14 @@ const INITIAL_VALUES: RegisterFormValues = {
   password: '',
   confirmPassword: '',
   privacyAccepted: false,
+};
+
+const API_FIELD_MAP: Record<string, RegisterField> = {
+  email: 'email',
+  password: 'password',
+  repeatPassword: 'confirmPassword',
+  firstName: 'firstName',
+  privacyPolicyAccepted: 'privacyAccepted',
 };
 
 function EyeIcon({ visible }: { visible: boolean }) {
@@ -54,13 +62,80 @@ function EyeIcon({ visible }: { visible: boolean }) {
   );
 }
 
+type PasswordFieldProps = {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  error?: string;
+  hintId?: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+  children?: ReactNode;
+};
+
+function PasswordField({
+  id,
+  name,
+  label,
+  value,
+  error,
+  hintId,
+  disabled,
+  onChange,
+  children,
+}: PasswordFieldProps) {
+  const [visible, setVisible] = useState(false);
+  const errorId = `${id}-error`;
+  const describedBy =
+    [error ? errorId : null, hintId ?? null].filter(Boolean).join(' ') || undefined;
+
+  return (
+    <div className="mb-3">
+      <label htmlFor={id} className="form-label">
+        {label}
+      </label>
+      <div className="input-group">
+        <input
+          id={id}
+          name={name}
+          type={visible ? 'text' : 'password'}
+          autoComplete="new-password"
+          required
+          className={`form-control${error ? ' is-invalid' : ''}`}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          disabled={disabled}
+        />
+        <button
+          type="button"
+          className="btn btn-outline-secondary d-inline-flex align-items-center"
+          style={{ borderColor: 'var(--bs-border-color)' }}
+          onClick={() => setVisible((prev) => !prev)}
+          aria-label={visible ? t('auth.hidePassword') : t('auth.showPassword')}
+          aria-pressed={visible}
+          disabled={disabled}
+        >
+          <EyeIcon visible={visible} />
+        </button>
+      </div>
+      {error && (
+        <div id={errorId} className="invalid-feedback d-block">
+          {error}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
 export default function RegisterForm() {
   const router = useRouter();
   const [values, setValues] = useState<RegisterFormValues>(INITIAL_VALUES);
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const lengthOk = hasMinPasswordLength(values.password);
@@ -101,30 +176,23 @@ export default function RegisterForm() {
       await api.post('/api/register', payload);
       router.push('/logowanie?registered=1');
     } catch (error: unknown) {
-      if (error instanceof ApiError) {
-        if (error.status === null) {
-          setFormError(t('errors.network'));
-        } else if (error.status === 409) {
-          setFieldErrors((prev) => ({ ...prev, email: t('auth.validation.emailTaken') }));
-        } else {
-          const apiFields = error.fieldErrors;
-          const mapped: RegisterFieldErrors = {};
-          if (apiFields.email) mapped.email = apiFields.email;
-          if (apiFields.password) mapped.password = apiFields.password;
-          if (apiFields.repeatPassword) mapped.confirmPassword = apiFields.repeatPassword;
-          if (apiFields.firstName) mapped.firstName = apiFields.firstName;
-          if (apiFields.privacyPolicyAccepted) {
-            mapped.privacyAccepted = apiFields.privacyPolicyAccepted;
-          }
-
-          if (Object.keys(mapped).length > 0) {
-            setFieldErrors(mapped);
-          } else {
-            setFormError(error.message || t('errors.generic'));
-          }
-        }
-      } else {
+      if (!(error instanceof ApiError)) {
         setFormError(t('errors.generic'));
+      } else if (error.status === null) {
+        setFormError(t('errors.network'));
+      } else if (error.status === 409) {
+        setFieldErrors((prev) => ({ ...prev, email: t('auth.validation.emailTaken') }));
+      } else {
+        const mapped: RegisterFieldErrors = {};
+        for (const [path, message] of Object.entries(error.fieldErrors)) {
+          const field = API_FIELD_MAP[path];
+          if (field) mapped[field] = message;
+        }
+        if (Object.keys(mapped).length > 0) {
+          setFieldErrors(mapped);
+        } else {
+          setFormError(error.message || t('errors.generic'));
+        }
       }
     } finally {
       setSubmitting(false);
@@ -190,45 +258,16 @@ export default function RegisterForm() {
         )}
       </div>
 
-      <div className="mb-3">
-        <label htmlFor="register-password" className="form-label">
-          {t('auth.passwordLabel')}
-        </label>
-        <div className="input-group">
-          <input
-            id="register-password"
-            name="password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="new-password"
-            required
-            className={`form-control${fieldErrors.password ? ' is-invalid' : ''}`}
-            value={values.password}
-            onChange={(e) => updateField('password', e.target.value)}
-            aria-invalid={Boolean(fieldErrors.password)}
-            aria-describedby={
-              fieldErrors.password
-                ? 'register-password-error register-password-hints'
-                : 'register-password-hints'
-            }
-            disabled={submitting}
-          />
-          <button
-            type="button"
-            className="btn btn-outline-secondary d-inline-flex align-items-center"
-            style={{ borderColor: 'var(--bs-border-color)' }}
-            onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-            aria-pressed={showPassword}
-            disabled={submitting}
-          >
-            <EyeIcon visible={showPassword} />
-          </button>
-        </div>
-        {fieldErrors.password && (
-          <div id="register-password-error" className="invalid-feedback d-block">
-            {fieldErrors.password}
-          </div>
-        )}
+      <PasswordField
+        id="register-password"
+        name="password"
+        label={t('auth.passwordLabel')}
+        value={values.password}
+        error={fieldErrors.password}
+        hintId="register-password-hints"
+        disabled={submitting}
+        onChange={(v) => updateField('password', v)}
+      >
         <ul id="register-password-hints" className="small mt-2 mb-0 list-unstyled">
           <li className={lengthOk ? 'text-success' : 'text-secondary'}>
             {lengthOk ? '✓' : '○'} {t('auth.passwordHintMinLength')}
@@ -237,46 +276,17 @@ export default function RegisterForm() {
             {complexityOk ? '✓' : '○'} {t('auth.passwordHintComplexity')}
           </li>
         </ul>
-      </div>
+      </PasswordField>
 
-      <div className="mb-3">
-        <label htmlFor="register-confirm-password" className="form-label">
-          {t('auth.confirmPasswordLabel')}
-        </label>
-        <div className="input-group">
-          <input
-            id="register-confirm-password"
-            name="confirmPassword"
-            type={showConfirmPassword ? 'text' : 'password'}
-            autoComplete="new-password"
-            required
-            className={`form-control${fieldErrors.confirmPassword ? ' is-invalid' : ''}`}
-            value={values.confirmPassword}
-            onChange={(e) => updateField('confirmPassword', e.target.value)}
-            aria-invalid={Boolean(fieldErrors.confirmPassword)}
-            aria-describedby={
-              fieldErrors.confirmPassword ? 'register-confirm-password-error' : undefined
-            }
-            disabled={submitting}
-          />
-          <button
-            type="button"
-            className="btn btn-outline-secondary d-inline-flex align-items-center"
-            style={{ borderColor: 'var(--bs-border-color)' }}
-            onClick={() => setShowConfirmPassword((prev) => !prev)}
-            aria-label={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-            aria-pressed={showConfirmPassword}
-            disabled={submitting}
-          >
-            <EyeIcon visible={showConfirmPassword} />
-          </button>
-        </div>
-        {fieldErrors.confirmPassword && (
-          <div id="register-confirm-password-error" className="invalid-feedback d-block">
-            {fieldErrors.confirmPassword}
-          </div>
-        )}
-      </div>
+      <PasswordField
+        id="register-confirm-password"
+        name="confirmPassword"
+        label={t('auth.confirmPasswordLabel')}
+        value={values.confirmPassword}
+        error={fieldErrors.confirmPassword}
+        disabled={submitting}
+        onChange={(v) => updateField('confirmPassword', v)}
+      />
 
       <div className="form-check mb-4">
         <input
