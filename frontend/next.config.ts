@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     // Bootstrap 5.3 korzysta jeszcze z @import i starszych funkcji Sass.
     silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
   },
+  // W widoku mobilnym wskaźnik Next.js zasłaniał dolną nawigację.
+  devIndicators: { position: 'top-right' },
   cacheComponents: true,
   partialPrefetching: true,
   // Jeden URL: przeglądarka zawsze rozmawia z Next.js, a /api/* trafia do Symfony
