@@ -1,10 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useLogout } from '@/hooks/useLogout';
 import { t } from '@/i18n';
-import { api } from '@/lib/api/client';
-import { ApiError } from '@/lib/api/errors';
 
 type LogoutButtonProps = {
   /** Opcjonalny callback (np. wyczyszczenie kontekstu sesji po stronie klienta). */
@@ -14,36 +11,7 @@ type LogoutButtonProps = {
 
 /** Przycisk wylogowania (SRS: WF-10.4). */
 export default function LogoutButton({ onLoggedOut, className }: LogoutButtonProps) {
-  const router = useRouter();
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleLogout() {
-    setError(null);
-    setSubmitting(true);
-    try {
-      await api.post('/api/logout');
-      onLoggedOut?.();
-      router.replace('/login');
-      router.refresh();
-    } catch (err: unknown) {
-      if (err instanceof ApiError && err.status === 401) {
-        onLoggedOut?.();
-        router.replace('/login');
-        router.refresh();
-        return;
-      }
-      if (err instanceof ApiError && err.status === null) {
-        setError(t('errors.network'));
-      } else if (err instanceof ApiError) {
-        setError(err.message || t('errors.generic'));
-      } else {
-        setError(t('errors.generic'));
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const { logout, submitting, error } = useLogout(onLoggedOut);
 
   return (
     <div className={className}>
@@ -55,7 +23,7 @@ export default function LogoutButton({ onLoggedOut, className }: LogoutButtonPro
       <button
         type="button"
         className="btn btn-outline-danger w-100 py-2"
-        onClick={handleLogout}
+        onClick={logout}
         disabled={submitting}
       >
         {submitting ? t('auth.logoutSubmitting') : t('auth.logout')}
