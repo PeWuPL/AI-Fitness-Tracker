@@ -3,7 +3,7 @@
 ## What this project is
 University lab project by team **SAMOZAMYKACZ**: a responsive (mobile-first) web app for logging
 physical activity and showing charts per exercise type. Current phase: **KM2 (Podstawowe funkcjonalności) in progress** —
-M1 (Przygotowanie) is merged on both backend and frontend (`backend/`, `frontend/`, PR #4–#16); KM2 auth/activities API, panel layout, registration, and login are merged (PR #17–#21), with logout (PR #22) and Record form (PR #23) open.
+M1 (Przygotowanie) is merged on both backend and frontend (`backend/`, `frontend/`, PR #4–#16); KM2 auth/activities API, panel layout, registration, login, logout and Record form are merged (PR #17–#24, no open PRs).
 
 All project documents are written in **Polish**. Keep writing them in Polish unless asked otherwise.
 The user prefers **concise, factual content** ("nie rozwijaj zbytnio, rzeczowo i konkretnie") and
@@ -131,5 +131,5 @@ Sheets in the repo file:
 - WBS (2026-12-08): `WBS - Czysty` computed task sums PW 76.5 / GG 55.25 / PE 97 / MM 89.5 h = Backend (32.5/22.75/38/32) + Frontend (44/32.5/59/57.5);
   bottom `suma` rows still carry static pre-update numbers (`73 / 53 / 92.5 / 86.5`). All 5 previously unestimated tasks now have hours;
   only 1 task lacks an assignee in the sheet (*Połączenie Next.js i Symfony na jednym URL*, done in PR #16).
-  Record KM2 package was reassigned from PW to GG (PR #23 open); O mnie and Dostępność sit in phase Rozszerzone.
-- Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), finish KM2 (PR #22–#23 + PW Backend/Frontend + PE Frontend/RODO), then KM3.
+  Record KM2 package was reassigned from PW to GG (merged in PR #23); O mnie and Dostępność sit in phase Rozszerzone.
+- Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), finish KM2 (PW Backend/Frontend + PE Frontend/RODO), then KM3.

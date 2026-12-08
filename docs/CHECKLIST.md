@@ -148,7 +148,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] formularz rejestracji (GG)
 - [x] walidacja danych (GG)
 - [x] logowanie (GG)
-- [ ] wylogowanie (GG) — PR #22 (otwarty)
+- [x] wylogowanie (GG)
 - [x] blokada po nieudanych próbach (GG)
 
 **Formy ćwiczeń**
@@ -159,10 +159,10 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Record (formularz aktywności)**
 
-- [ ] formularz aktywności (GG) — PR #23 (otwarty)
-- [ ] pola kroki i spalone kalorie (GG) — PR #23 (otwarty)
-- [ ] walidacja danych (GG) — PR #23 (otwarty)
-- [ ] zapis aktywności (GG) — PR #23 (otwarty)
+- [x] formularz aktywności (GG)
+- [x] pola kroki i spalone kalorie (GG)
+- [x] walidacja danych (GG)
+- [x] zapis aktywności (GG)
 
 **Szczegóły aktywności**
 
@@ -214,6 +214,6 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 ## Uwagi
 - M1 (Przygotowanie): w pełni zmergowane po stronie backendu i frontendu (PR #4–#16).
-- KM2 (Podstawowe): zmergowane PR #17–#21 (backend: uwierzytelnianie i CRUD/filtry/sortowanie aktywności MM; frontend: layout, rejestracja, logowanie z blokadą GG oraz poprawki po przeglądzie PW). Otwarte PR-y: #22 (wylogowanie, GG) i #23 (Record, GG). Formy ćwiczeń na backendzie mają na razie tylko odczyt.
+- KM2 (Podstawowe): zmergowane PR #17–#24 (backend: uwierzytelnianie i CRUD/filtry/sortowanie aktywności MM; frontend: layout, rejestracja, logowanie z blokadą, wylogowanie i formularz Record GG oraz poprawki po przeglądzie PW). Brak otwartych PR-ów. Formy ćwiczeń na backendzie mają na razie tylko odczyt.
 - Arkusz `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` zsynchronizowany z przydziałem zespołu (2026-12-08).
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.
