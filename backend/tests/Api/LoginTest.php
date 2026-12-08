@@ -12,6 +12,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final class LoginTest extends WebTestCase
 {
     use ResetDatabaseTrait;
+    use CsrfTestTrait;
 
     private const PASSWORD = 'Haslo1234';
 
@@ -37,7 +38,7 @@ final class LoginTest extends WebTestCase
         $this->client->request('POST', '/api/login', server: [
             'CONTENT_TYPE' => 'application/json',
             'HTTP_ACCEPT_LANGUAGE' => $lang,
-        ] + $headers, content: json_encode(['email' => $email, 'password' => $password], JSON_THROW_ON_ERROR));
+        ] + $this->csrfHeader($this->client) + $headers, content: json_encode(['email' => $email, 'password' => $password], JSON_THROW_ON_ERROR));
 
         return json_decode((string) $this->client->getResponse()->getContent(), true) ?? [];
     }

@@ -1,2 +1,5 @@
 # Overrides Symfony Security messages (generic login message, WF-1.4).
 "Invalid credentials.": "Invalid e-mail or password."
+# Stateless CSRF protection messages (CsrfProtectionListener).
+"csrf.invalid_title": "CSRF validation failed"
+"csrf.invalid_token": "Invalid or missing CSRF token."

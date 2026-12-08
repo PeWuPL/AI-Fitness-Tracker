@@ -3,7 +3,8 @@ nelmio_cors:
         origin_regex: true
         allow_origin: ['%env(CORS_ALLOW_ORIGIN)%']
         allow_methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']
-        allow_headers: ['Content-Type', 'Authorization']
+        # X-CSRF-Token wymagany przy żądaniach modyfikujących API z innego originu.
+        allow_headers: ['Content-Type', 'Authorization', 'X-CSRF-Token']
         expose_headers: ['Link']
         # Ciasteczka JWT (httpOnly) z frontendu na innym porcie: wymaga konkretnego origin (bez '*').
         allow_credentials: true

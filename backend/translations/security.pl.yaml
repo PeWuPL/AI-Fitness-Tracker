@@ -1,2 +1,5 @@
 # Nadpisuje komunikaty Symfony Security (ogólny komunikat logowania, WF-1.4).
 "Invalid credentials.": "Nieprawidłowy e-mail lub hasło."
+# Komunikaty bezstanowej ochrony CSRF (CsrfProtectionListener).
+"csrf.invalid_title": "Błąd weryfikacji CSRF"
+"csrf.invalid_token": "Nieprawidłowy lub brakujący token CSRF."

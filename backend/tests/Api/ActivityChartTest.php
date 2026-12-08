@@ -14,6 +14,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final class ActivityChartTest extends WebTestCase
 {
     use ResetDatabaseTrait;
+    use CsrfTestTrait;
 
     private const PASSWORD = 'Haslo1234';
 
@@ -51,7 +52,9 @@ final class ActivityChartTest extends WebTestCase
         $this->runId = (int) $run->getId();
         $this->bobTypeId = (int) $bobType->getId();
 
-        $this->client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'],
+        $this->client->request('POST', '/api/login', server: [
+            'CONTENT_TYPE' => 'application/json',
+        ] + $this->csrfHeader($this->client),
             content: json_encode(['email' => 'ala@example.com', 'password' => self::PASSWORD], JSON_THROW_ON_ERROR));
         self::assertResponseIsSuccessful();
     }
@@ -147,7 +150,7 @@ final class ActivityChartTest extends WebTestCase
 
     public function testRequiresLogin(): void
     {
-        $this->client->request('POST', '/api/logout');
+        $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
         $this->range(['measure' => 'steps']);
 
         self::assertResponseStatusCodeSame(401);
