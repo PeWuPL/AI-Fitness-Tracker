@@ -10,7 +10,8 @@ export type HydraCollection<T> = {
 export async function getCollection<T>(
   path: string,
   params?: Record<string, string | number | undefined>,
+  options?: { signal?: AbortSignal },
 ): Promise<HydraCollection<T>> {
-  const { data } = await api.get<HydraCollection<T>>(path, { params });
+  const { data } = await api.get<HydraCollection<T>>(path, { params, signal: options?.signal });
   return data;
 }
