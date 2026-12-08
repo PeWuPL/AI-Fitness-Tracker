@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useState, useSyncExternalStore } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useUser } from '@/components/UserProvider';
 import { t } from '@/i18n';
 import { api } from '@/lib/api/client';
 import { ApiError } from '@/lib/api/errors';
@@ -27,6 +28,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function useLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { refreshSession } = useUser();
   const justRegistered = searchParams.get('registered') === '1';
   const sessionExpired = searchParams.get('expired') === '1';
   const nextParam = searchParams.get('next');
@@ -103,6 +105,7 @@ export function useLoginForm() {
     try {
       await api.post('/api/login', payload);
       clearLockout();
+      await refreshSession();
       // Next.js zachowuje stan opuszczonej strony, więc dane logowania trzeba wyczyścić.
       setEmail('');
       setPassword('');
