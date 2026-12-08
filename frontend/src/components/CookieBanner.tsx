@@ -12,8 +12,8 @@ export default function CookieBanner() {
   return (
     <section
       aria-label="Zgoda na pliki cookie"
-      className="position-fixed bottom-0 start-50 translate-middle-x w-100 p-3"
-      style={{ maxWidth: 480, zIndex: 1080 }}
+      className="position-fixed start-50 translate-middle-x w-100 p-3"
+      style={{ bottom: 'var(--cookie-banner-bottom, 0px)', maxWidth: 480, zIndex: 1080 }}
     >
       <div className="card card-body shadow border-primary">
         <p className="mb-2">

@@ -12,4 +12,8 @@ export type User = {
 };
 
 export type LoginRequest = { email: string; password: string };
-export type RegisterRequest = LoginRequest & { firstName?: string };
+export type RegisterRequest = LoginRequest & {
+  repeatPassword: string;
+  privacyPolicyAccepted: boolean;
+  firstName?: string;
+};

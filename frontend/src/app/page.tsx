@@ -12,7 +12,7 @@ export default function Home() {
           <Link href="/login" className="btn btn-outline-primary btn-sm">
             {t('auth.login')}
           </Link>
-          <Link href="/rejestracja" className="btn btn-primary btn-sm">
+          <Link href="/register" className="btn btn-primary btn-sm">
             {t('auth.register')}
           </Link>
         </nav>

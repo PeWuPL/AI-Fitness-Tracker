@@ -52,18 +52,18 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Bezpieczeństwo konta: hasła, tokeny, autoryzacja**
 
-- [ ] hashowanie haseł (Argon2id / bcrypt – PasswordHasher) (MM)
-- [ ] polityka siły hasła (min. 8 znaków) (MM)
-- [ ] generowanie kluczy JWT (RS256) (MM)
-- [ ] przechowywanie tokenu w ciasteczku httpOnly, Secure, SameSite (MM)
-- [ ] role ROLE_USER (MM)
-- [ ] Voters – dostęp tylko do własnych zasobów (MM)
+- [x] hashowanie haseł (Argon2id / bcrypt – PasswordHasher) (MM)
+- [x] polityka siły hasła (min. 8 znaków) (MM)
+- [x] generowanie kluczy JWT (RS256) (MM)
+- [x] przechowywanie tokenu w ciasteczku httpOnly, Secure, SameSite (MM) — bez flagi Secure lokalnie (OPEN_ISSUES pkt 8)
+- [x] role ROLE_USER (MM)
+- [x] Voters – dostęp tylko do własnych zasobów (MM)
 
 **Endpointy uwierzytelniania**
 
-- [ ] endpoint rejestracji (MM)
-- [ ] endpoint logowania (wydanie tokenu JWT) (MM)
-- [ ] endpoint wylogowania (MM)
+- [x] endpoint rejestracji (MM)
+- [x] endpoint logowania (wydanie tokenu JWT) (MM)
+- [x] endpoint wylogowania (MM)
 
 **Warstwa techniczna API**
 
@@ -76,13 +76,13 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Aktywności: encja i CRUD**
 
-- [ ] CRUD (MM)
+- [x] CRUD (MM)
 
 **Aktywności: filtrowanie, sortowanie, statystyki**
 
 - [x] filtrowanie po zakresie dat i formie (MM)
 - [x] sortowanie po dacie, krokach i spalonych kaloriach (rosnąco/malejąco) (MM)
-- [ ] agregacja danych do wykresu (dzień/tydzień/miesiąc), także dla wielu zmiennych (MM)
+- [ ] agregacja danych do wykresu (dzień/tydzień/miesiąc), także dla wielu zmiennych (MM) — jedna zmienna gotowa (`GET /api/activity_chart`), wiele zmiennych: KM3
 
 **Ochrona aplikacji i RODO**
 
