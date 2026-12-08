@@ -14,6 +14,9 @@ export default function SessionGuard() {
   const redirectingRef = useRef(false);
 
   useEffect(() => {
+    // Panel może zostać ponownie pokazany (React <Activity>) po ponownym logowaniu,
+    // z zachowanym refem — każda nowa subskrypcja zaczyna od stanu „bez przekierowania”.
+    redirectingRef.current = false;
     return onUnauthorized(() => {
       if (redirectingRef.current) return;
       redirectingRef.current = true;
