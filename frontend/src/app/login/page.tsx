@@ -20,7 +20,7 @@ export default function LoginPage() {
       </div>
       <p className="text-center text-secondary mb-0">
         {t('auth.noAccount')}{' '}
-        <Link href="/rejestracja" className="link-primary">
+        <Link href="/register" className="link-primary">
           {t('auth.register')}
         </Link>
       </p>
