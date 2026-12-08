@@ -1,0 +1,84 @@
+/* Wspólne style stanów ładowania i pustych stanów zgodne z ciemnym motywem (MK-0). */
+.stateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.inlineLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  color: var(--bs-secondary-color);
+  font-size: 0.9375rem;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.skeletonLine {
+  height: 1rem;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLineShort {
+  width: 62%;
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--bs-primary);
+}
+
+.iconWrapError {
+  border-color: var(--bs-danger);
+  background-color: rgba(255, 90, 95, 0.1);
+  color: var(--bs-danger);
+}
+
+/* Min. 44 px wysokości dla pól dotykowych (SRS: WF-12.12). */
+.actionControl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Wyłącza animację spinnera/szkieletu przy prefers-reduced-motion (SRS: WF-12.11). */
+@media (prefers-reduced-motion: reduce) {
+  .skeletonLine {
+    animation: none;
+    opacity: 0.65;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
