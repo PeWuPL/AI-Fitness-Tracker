@@ -7,8 +7,9 @@ framework:
 
     # Za proxy Next.js (rewrites /api/*): adresy w odpowiedziach mają wskazywać publiczny host, nie php:8000.
     # Ufamy tylko sieci prywatnej (Docker); przy wdrożeniu zawęzić do adresu proxy.
+    # Bez x-forwarded-for: klient mógłby podszyć dowolny adres i ominąć blokadę logowania (WF-1.5).
     trusted_proxies: 'private_ranges'
-    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
+    trusted_headers: ['x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
 
     #esi: true
     #fragments: true
