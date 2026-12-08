@@ -89,6 +89,7 @@ export const pl = {
     login: 'Zaloguj się',
     register: 'Utwórz konto',
     logout: 'Wyloguj się',
+    logoutSubmitting: 'Wylogowywanie…',
     emailLabel: 'Adres e-mail',
     emailPlaceholder: 'np. jan@example.com',
     passwordLabel: 'Hasło',
