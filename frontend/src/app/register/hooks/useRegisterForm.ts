@@ -69,7 +69,7 @@ export function useRegisterForm() {
     setSubmitting(true);
     try {
       await api.post('/api/register', payload);
-      router.push('/logowanie?registered=1');
+      router.push('/login?registered=1');
     } catch (error: unknown) {
       if (!(error instanceof ApiError)) {
         setFormError(t('errors.generic'));

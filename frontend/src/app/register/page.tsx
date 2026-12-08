@@ -17,7 +17,7 @@ export default function RegisterPage() {
       </div>
       <p className="text-center text-secondary mb-0">
         {t('auth.haveAccount')}{' '}
-        <Link href="/logowanie" className="link-primary">
+        <Link href="/login" className="link-primary">
           {t('auth.login')}
         </Link>
       </p>
