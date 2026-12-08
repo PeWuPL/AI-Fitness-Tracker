@@ -5,8 +5,11 @@ namespace App\EventSubscriber;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
-/** Ustawia język odpowiedzi API (komunikaty walidacji) z nagłówka Accept-Language: pl lub en. */
-#[AsEventListener(event: RequestEvent::class, priority: 20)]
+/**
+ * Ustawia język żądania (pl/en) z Accept-Language.
+ * Zmiana priorytetu z 20 na 40 (> RouterListener 32): przy 20 błędy 404/405 z routingu omijały ustawienie języka.
+ */
+#[AsEventListener(event: RequestEvent::class, priority: 40)]
 final class LocaleSubscriber
 {
     /** @param string[] $enabledLocales */
