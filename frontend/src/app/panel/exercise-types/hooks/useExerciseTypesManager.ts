@@ -12,7 +12,7 @@ function sortByName(items: readonly ExerciseType[]): ExerciseType[] {
 }
 
 /**
- * Zarządza pobieraniem, tworzeniem i edycją form ćwiczeń (/api/exercise_types).
+ * Zarządza pobieraniem, tworzeniem, edycją i usuwaniem form ćwiczeń (/api/exercise_types).
  */
 export function useExerciseTypesManager() {
   const [reloadTick, setReloadTick] = useState(0);
@@ -73,6 +73,14 @@ export function useExerciseTypesManager() {
     return data;
   }, []);
 
+  const deleteExerciseType = useCallback(async (id: number) => {
+    await api.delete(`/api/exercise_types/${id}`);
+    setState((prev) => ({
+      ...prev,
+      items: prev.items.filter((item) => item.id !== id),
+    }));
+  }, []);
+
   const loading = state.tick !== reloadTick;
 
   return {
@@ -82,5 +90,6 @@ export function useExerciseTypesManager() {
     reload,
     createExerciseType,
     updateExerciseType,
+    deleteExerciseType,
   };
 }
