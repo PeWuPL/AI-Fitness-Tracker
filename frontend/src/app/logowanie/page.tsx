@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <main className="container py-4">
       <Link href="/" className="link-secondary d-inline-block mb-3">
-        ← {t('auth.backHome')}
+        {t('auth.backHome')}
       </Link>
       <h1 className="h3 fw-bold mb-4">{t('auth.loginTitle')}</h1>
       <div className="card card-body mb-3">

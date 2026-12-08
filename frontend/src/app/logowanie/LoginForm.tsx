@@ -206,7 +206,7 @@ export default function LoginForm() {
         <label htmlFor="login-password" className="form-label">
           {t('auth.passwordLabel')}
         </label>
-        <div className="input-group has-validation">
+        <div className="input-group">
           <input
             id="login-password"
             name="password"
@@ -228,6 +228,7 @@ export default function LoginForm() {
           <button
             type="button"
             className="btn btn-outline-secondary d-inline-flex align-items-center"
+            style={{ borderColor: 'var(--bs-border-color)' }}
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             aria-pressed={showPassword}
@@ -235,12 +236,12 @@ export default function LoginForm() {
           >
             <EyeIcon visible={showPassword} />
           </button>
-          {fieldErrors.password && (
-            <div id="login-password-error" className="invalid-feedback">
-              {fieldErrors.password}
-            </div>
-          )}
         </div>
+        {fieldErrors.password && (
+          <div id="login-password-error" className="invalid-feedback d-block">
+            {fieldErrors.password}
+          </div>
+        )}
       </div>
 
       <button type="submit" className="btn btn-primary w-100 py-2 mb-3" disabled={disabled}>
