@@ -32,7 +32,9 @@ export function useExerciseTypes() {
     let active = true;
     getCollection<ExerciseType>('/api/exercise_types')
       .then((collection) => {
-        if (active) setExerciseTypes(collection.member ?? []);
+        if (!active) return;
+        setExerciseTypes(collection.member ?? []);
+        setError(null);
       })
       .catch((err: unknown) => {
         if (!active) return;

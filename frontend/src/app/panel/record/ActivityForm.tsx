@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { t } from '@/i18n';
 import { formatNumber } from '@/lib/format';
@@ -30,12 +31,30 @@ export default function ActivityForm() {
     handleSubmit,
   } = useActivityForm(defaultTypeId);
   const stopwatch = useStopwatch();
+  const [moreMeasuresOpen, setMoreMeasuresOpen] = useState(false);
+  const [prevFieldErrors, setPrevFieldErrors] = useState(fieldErrors);
+
+  const hasMoreMeasuresError = Boolean(
+    fieldErrors.distanceKm ||
+    fieldErrors.durationMinutes ||
+    fieldErrors.pace ||
+    fieldErrors.heartRate ||
+    fieldErrors.vo2Max,
+  );
+
+  if (fieldErrors !== prevFieldErrors) {
+    setPrevFieldErrors(fieldErrors);
+    if (hasMoreMeasuresError) {
+      setMoreMeasuresOpen(true);
+    }
+  }
 
   function applyStopwatchToForm() {
     if (stopwatch.elapsedSeconds <= 0) return;
     const minutes = Math.max(0.1, Math.round((stopwatch.elapsedSeconds / 60) * 10) / 10);
     stopwatch.stop();
     updateField('durationMinutes', String(minutes).replace('.', ','));
+    setMoreMeasuresOpen(true);
   }
 
   const kcalPer1000 = computeCaloriesPer1000Steps(values.steps, values.caloriesBurned);
@@ -170,7 +189,11 @@ export default function ActivityForm() {
             </p>
           )}
 
-          <details className="mb-3" open={Boolean(values.durationMinutes)}>
+          <details
+            className="mb-3"
+            open={moreMeasuresOpen}
+            onToggle={(e) => setMoreMeasuresOpen(e.currentTarget.open)}
+          >
             <summary className="text-primary small fw-semibold py-2" style={{ cursor: 'pointer' }}>
               {t('record.moreMeasuresTitle')}
             </summary>
