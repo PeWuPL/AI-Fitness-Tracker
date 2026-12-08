@@ -9,7 +9,7 @@ export default function Home() {
       <header className="container d-flex align-items-center justify-content-between py-3">
         <span className="fw-bold text-primary">{t('app.name')}</span>
         <nav className="d-flex gap-2" aria-label="Konto">
-          <Link href="/logowanie" className="btn btn-outline-primary btn-sm">
+          <Link href="/login" className="btn btn-outline-primary btn-sm">
             {t('auth.login')}
           </Link>
           <Link href="/register" className="btn btn-primary btn-sm">
