@@ -40,20 +40,24 @@ export function useActivityChart(params: ActivityChartParams | null) {
       return;
     }
 
-    let active = true;
-    getCollection<ActivityChartPoint>('/api/activity_chart', {
-      exerciseType,
-      measure,
-      period,
-      from,
-      to,
-    })
+    const controller = new AbortController();
+    getCollection<ActivityChartPoint>(
+      '/api/activity_chart',
+      {
+        exerciseType,
+        measure,
+        period,
+        from,
+        to,
+      },
+      { signal: controller.signal },
+    )
       .then((collection) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setState({ key: requestKey, points: collection.member ?? [], error: null });
       })
       .catch((err: unknown) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         const message =
           err instanceof ApiError && err.status === null
             ? t('errors.network')
@@ -62,7 +66,7 @@ export function useActivityChart(params: ActivityChartParams | null) {
       });
 
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [requestKey, exerciseType, measure, period, from, to]);
 

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useId, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
+import LoadingState from '@/components/LoadingState';
 import { useExerciseTypes } from '@/app/panel/record/hooks/useExerciseTypes';
 import { useActivityChart } from '@/hooks/useActivityChart';
 import { t } from '@/i18n';
@@ -21,6 +22,10 @@ import SingleVariableChart from './SingleVariableChart';
  * Pobiera formy i dane z GET /api/activity_chart; domyślny typ wykresu pochodzi z wybranej formy.
  */
 export default function ActivityChartCard() {
+  const id = useId();
+  const exerciseTypeSelectId = `${id}-exercise-type`;
+  const measureSelectId = `${id}-measure`;
+
   const {
     exerciseTypes,
     loading: loadingTypes,
@@ -83,46 +88,37 @@ export default function ActivityChartCard() {
       </div>
 
       {loadingTypes ? (
-        <div role="status" aria-live="polite" className="d-flex align-items-center gap-2 py-4">
-          <span className="spinner-border spinner-border-sm text-primary" aria-hidden="true" />
-          <span className="text-secondary">{t('charts.loading')}</span>
-        </div>
+        <LoadingState variant="inline" label={t('charts.loading')} className="py-4" />
       ) : typesError ? (
-        <div
-          role="alert"
-          className="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0"
-        >
-          <span>{typesError}</span>
-          <button
-            type="button"
-            className="btn btn-sm btn-outline-warning"
-            style={{ minHeight: '2.75rem' }}
-            onClick={reloadTypes}
-          >
-            {t('charts.retry')}
-          </button>
-        </div>
+        <EmptyState
+          tone="error"
+          title={t('states.errorTitle')}
+          description={typesError}
+          action={{ label: t('common.retry'), onClick: reloadTypes, variant: 'secondary' }}
+          className="border-0 bg-transparent py-3"
+        />
       ) : !activeType ? (
-        <div role="status" aria-live="polite" className="text-center py-3">
-          <p className="text-secondary mb-3">{t('charts.noTypes')}</p>
-          <Link
-            href="/panel/record"
-            className="btn btn-primary d-inline-flex align-items-center"
-            style={{ minHeight: '2.75rem' }}
-          >
-            {t('charts.addActivity')}
-          </Link>
-        </div>
+        <EmptyState
+          tone="empty"
+          title={t('states.noExerciseTypesTitle')}
+          description={t('charts.noTypes')}
+          action={{ label: t('charts.addActivity'), href: '/panel/record' }}
+          className="border-0 bg-transparent py-3"
+        />
       ) : (
         <>
           <div className="row g-2 mb-3">
             <div className="col-12 col-sm-6">
-              <label htmlFor="chart-exercise-type" className="form-label small text-secondary mb-1">
+              <label
+                htmlFor={exerciseTypeSelectId}
+                className="form-label small text-secondary mb-1"
+              >
                 {t('charts.exerciseTypeLabel')}
               </label>
               <select
-                id="chart-exercise-type"
+                id={exerciseTypeSelectId}
                 className="form-select"
+                style={{ minHeight: '2.75rem' }}
                 value={String(activeType.id)}
                 onChange={(e) => setSelectedTypeId(Number(e.target.value))}
               >
@@ -134,12 +130,13 @@ export default function ActivityChartCard() {
               </select>
             </div>
             <div className="col-12 col-sm-6">
-              <label htmlFor="chart-measure" className="form-label small text-secondary mb-1">
+              <label htmlFor={measureSelectId} className="form-label small text-secondary mb-1">
                 {t('charts.measureLabel')}
               </label>
               <select
-                id="chart-measure"
+                id={measureSelectId}
                 className="form-select"
+                style={{ minHeight: '2.75rem' }}
                 value={measure}
                 onChange={(e) => setMeasure(e.target.value as ChartMeasure)}
               >
@@ -168,43 +165,30 @@ export default function ActivityChartCard() {
           </div>
 
           {loadingChart ? (
-            <div role="status" aria-live="polite" className="d-flex align-items-center gap-2 py-5">
-              <span className="spinner-border spinner-border-sm text-primary" aria-hidden="true" />
-              <span className="text-secondary">{t('charts.loading')}</span>
-            </div>
+            <LoadingState variant="inline" label={t('charts.loading')} className="py-5" />
           ) : chartError ? (
-            <div
-              role="alert"
-              className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0"
-            >
-              <span>{chartError}</span>
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-light"
-                style={{ minHeight: '2.75rem' }}
-                onClick={reloadChart}
-              >
-                {t('charts.retry')}
-              </button>
-            </div>
+            <EmptyState
+              tone="error"
+              title={t('states.errorTitle')}
+              description={chartError}
+              action={{ label: t('common.retry'), onClick: reloadChart, variant: 'secondary' }}
+              className="border-0 bg-transparent py-3"
+            />
           ) : points.length === 0 ? (
-            <div role="status" aria-live="polite" className="text-center py-4">
-              <p className="fw-semibold mb-1">{t('charts.empty')}</p>
-              <p className="text-secondary small mb-3">{t('charts.emptyHint')}</p>
-              <Link
-                href="/panel/record"
-                className="btn btn-primary d-inline-flex align-items-center"
-                style={{ minHeight: '2.75rem' }}
-              >
-                {t('charts.addActivity')}
-              </Link>
-            </div>
+            <EmptyState
+              tone="empty"
+              title={t('charts.empty')}
+              description={t('charts.emptyHint')}
+              action={{ label: t('charts.addActivity'), href: '/panel/record' }}
+              className="border-0 bg-transparent py-3"
+            />
           ) : (
             <SingleVariableChart
               points={points}
               measure={measure}
               chartType={activeChartType}
               seriesLabel={activeType.name}
+              period={period}
             />
           )}
         </>

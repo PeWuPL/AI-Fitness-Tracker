@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { ChartData, ChartOptions } from 'chart.js';
 import { Bar, Line } from 'react-chartjs-2';
 import { t } from '@/i18n';
@@ -12,7 +12,7 @@ import {
   formatNumber,
   formatPace,
 } from '@/lib/format';
-import type { ActivityChartPoint, ChartDisplayType, ChartMeasure } from '@/types';
+import type { ActivityChartPoint, ChartDisplayType, ChartMeasure, ChartPeriod } from '@/types';
 import './chart-setup';
 
 export type SingleVariableChartProps = {
@@ -20,6 +20,7 @@ export type SingleVariableChartProps = {
   measure: ChartMeasure;
   chartType: ChartDisplayType;
   seriesLabel: string;
+  period?: ChartPeriod;
   ariaLabel?: string;
   height?: number;
 };
@@ -30,6 +31,33 @@ const BAR_FILL = 'rgba(31, 209, 195, 0.65)';
 const MAX_HIGHLIGHT = '#3ddc84';
 const AXIS_TEXT = '#9aa0aa';
 const GRID_COLOR = 'rgba(255, 255, 255, 0.08)';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+const monthFormat = new Intl.DateTimeFormat('pl-PL', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function subscribeReducedMotion(onStoreChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener('change', onStoreChange);
+  return () => mediaQuery.removeEventListener('change', onStoreChange);
+}
+
+function getReducedMotionSnapshot(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);
+}
 
 /** Formatuje wartość miary zgodnie z locale pl-PL i jednostką z SRS/DESIGN. */
 export function formatChartMeasureValue(measure: ChartMeasure, value: number): string {
@@ -51,10 +79,24 @@ export function formatChartMeasureValue(measure: ChartMeasure, value: number): s
   }
 }
 
-/** Skrócona etykieta osi X (`RRRR-MM-DD` → `DD.MM`). */
-function formatAxisPeriod(period: string): string {
-  const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(period);
-  return m ? `${m[2]}.${m[1]}` : period;
+/** Skrócona etykieta osi X (`MM.RRRR` dla miesięcy lub `DD.MM` dla dni/tygodni). */
+function formatAxisPeriod(periodValue: string, period: ChartPeriod): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(periodValue);
+  if (!m) return periodValue;
+  return period === 'month' ? `${m[2]}.${m[1]}` : `${m[3]}.${m[2]}`;
+}
+
+/** Pełna etykieta okresu dla podpowiedzi tooltipa i wyróżnienia maksimum. */
+function formatFullPeriod(periodValue: string, period: ChartPeriod): string {
+  if (period === 'month') {
+    const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(periodValue);
+    if (!m) return periodValue;
+    return monthFormat.format(new Date(Date.UTC(+m[1], +m[2] - 1, 1)));
+  }
+  if (period === 'week') {
+    return t('charts.weekOf', { date: formatDate(periodValue) });
+  }
+  return formatDate(periodValue);
 }
 
 function findMaxIndex(points: readonly ActivityChartPoint[]): number {
@@ -69,7 +111,7 @@ function findMaxIndex(points: readonly ActivityChartPoint[]): number {
 }
 
 /**
- * Wykres pojedynczej zmiennej (SRS: WF-4.1, WF-4.3, WF-12.10, WF-12.17; DESIGN: MK-0.2, MK-1.1).
+ * Wykres pojedynczej zmiennej (SRS: WF-4.1, WF-4.3, WF-12.10, WF-12.11, WF-12.17; DESIGN: MK-0.2, MK-1.1).
  * Obsługuje typ liniowy i słupkowy oraz wyróżnia maksimum kształtem, kolorem i opisem.
  */
 export default function SingleVariableChart({
@@ -77,11 +119,16 @@ export default function SingleVariableChart({
   measure,
   chartType,
   seriesLabel,
+  period = 'day',
   ariaLabel,
   height = 220,
 }: SingleVariableChartProps) {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const maxIndex = useMemo(() => findMaxIndex(points), [points]);
-  const labels = useMemo(() => points.map((p) => formatAxisPeriod(p.period)), [points]);
+  const labels = useMemo(
+    () => points.map((p) => formatAxisPeriod(p.period, period)),
+    [points, period],
+  );
   const values = useMemo(() => points.map((p) => p.value), [points]);
 
   const sharedPlugins = useMemo(
@@ -97,7 +144,7 @@ export default function SingleVariableChart({
           title: (items: { dataIndex: number }[]) => {
             const idx = items[0]?.dataIndex ?? -1;
             const point = idx >= 0 ? points[idx] : undefined;
-            return point ? formatDate(point.period) : '';
+            return point ? formatFullPeriod(point.period, period) : '';
           },
           label: (item: { dataIndex: number }) => {
             const point = points[item.dataIndex];
@@ -110,7 +157,7 @@ export default function SingleVariableChart({
         },
       },
     }),
-    [points, measure, seriesLabel],
+    [points, measure, seriesLabel, period],
   );
 
   const sharedScales = useMemo(
@@ -120,11 +167,16 @@ export default function SingleVariableChart({
         grid: { color: GRID_COLOR },
       },
       y: {
-        beginAtZero: measure !== 'heartRate' && measure !== 'vo2Max',
+        beginAtZero:
+          measure !== 'heartRate' && measure !== 'vo2Max' && measure !== 'paceSecondsPerKm',
         ticks: {
           color: AXIS_TEXT,
-          callback: (tickValue: string | number) =>
-            formatChartMeasureValue(measure, Number(tickValue)),
+          precision: measure === 'steps' || measure === 'heartRate' ? 0 : undefined,
+          callback: (tickValue: string | number) => {
+            const numeric = Number(tickValue);
+            if (!Number.isFinite(numeric) || numeric < 0) return '';
+            return formatChartMeasureValue(measure, numeric);
+          },
         },
         grid: { color: GRID_COLOR },
       },
@@ -136,22 +188,24 @@ export default function SingleVariableChart({
     () => ({
       responsive: true,
       maintainAspectRatio: false,
+      animation: prefersReducedMotion ? false : undefined,
       interaction: { mode: 'index', intersect: false },
       plugins: sharedPlugins,
       scales: sharedScales,
     }),
-    [sharedPlugins, sharedScales],
+    [prefersReducedMotion, sharedPlugins, sharedScales],
   );
 
   const barOptions: ChartOptions<'bar'> = useMemo(
     () => ({
       responsive: true,
       maintainAspectRatio: false,
+      animation: prefersReducedMotion ? false : undefined,
       interaction: { mode: 'index', intersect: false },
       plugins: sharedPlugins,
       scales: sharedScales,
     }),
-    [sharedPlugins, sharedScales],
+    [prefersReducedMotion, sharedPlugins, sharedScales],
   );
 
   const lineData: ChartData<'line', number[], string> = useMemo(
@@ -205,11 +259,12 @@ export default function SingleVariableChart({
 
   return (
     <div>
-      <div style={{ height }}>
+      <div style={{ position: 'relative', height }}>
         {chartType === 'bar' ? (
           <Bar
             data={barData}
             options={barOptions}
+            role="img"
             aria-label={fallback}
             fallbackContent={<p className="text-secondary small mb-0">{fallback}</p>}
           />
@@ -217,6 +272,7 @@ export default function SingleVariableChart({
           <Line
             data={lineData}
             options={lineOptions}
+            role="img"
             aria-label={fallback}
             fallbackContent={<p className="text-secondary small mb-0">{fallback}</p>}
           />
@@ -226,7 +282,7 @@ export default function SingleVariableChart({
         <p className="small text-secondary mt-2 mb-0">
           {t('charts.maxPoint', {
             value: formatChartMeasureValue(measure, maxPoint.value),
-            period: formatDate(maxPoint.period),
+            period: formatFullPeriod(maxPoint.period, period),
           })}
         </p>
       )}

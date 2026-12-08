@@ -39,13 +39,20 @@ const UserContext = createContext<UserContextValue | null>(null);
  * Tymczasowa weryfikacja sesji przez chroniony endpoint KM2 (ROLE_USER).
  * Gdy MM doda w KM3 endpoint profilu (/api/me), wystarczy podmienić to wywołanie i zwrócić User.
  */
-async function fetchSessionState(): Promise<SessionState> {
+async function fetchSessionState(signal: AbortSignal): Promise<SessionState | null> {
   try {
-    await api.get('/api/exercise_types');
+    const response = await api.get('/api/exercise_types', {
+      signal,
+      // 401 podczas sprawdzania sesji jest oczekiwanym stanem na stronach publicznych — nie wyzwalamy onUnauthorized.
+      validateStatus: (status) => (status >= 200 && status < 300) || status === 401,
+    });
+    if (response.status === 401) {
+      return { status: 'unauthenticated', user: null, error: null };
+    }
     return { status: 'authenticated', user: null, error: null };
   } catch (err: unknown) {
-    if (err instanceof ApiError && err.status === 401) {
-      return { status: 'unauthenticated', user: null, error: null };
+    if (signal.aborted) {
+      return null;
     }
     const message =
       err instanceof ApiError && err.status === null ? t('errors.network') : t('errors.generic');
@@ -63,41 +70,50 @@ export function UserProvider({ children }: { children: ReactNode }) {
     user: null,
     error: null,
   });
-  const mountedRef = useRef(true);
+  const requestIdRef = useRef(0);
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  const cancelPending = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    requestIdRef.current += 1;
+  }, []);
 
   const clearSession = useCallback(() => {
+    cancelPending();
     setState({ status: 'unauthenticated', user: null, error: null });
-  }, []);
+  }, [cancelPending]);
 
   const refreshSession = useCallback(async (): Promise<boolean> => {
-    const next = await fetchSessionState();
-    if (mountedRef.current) {
-      setState(next);
+    cancelPending();
+    const requestId = requestIdRef.current;
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    const next = await fetchSessionState(controller.signal);
+    if (next === null || requestId !== requestIdRef.current || controller.signal.aborted) {
+      return false;
     }
+
+    abortControllerRef.current = null;
+    setState(next);
     return next.status === 'authenticated';
-  }, []);
+  }, [cancelPending]);
 
   useEffect(() => {
-    mountedRef.current = true;
-    let active = true;
-
-    fetchSessionState().then((next) => {
-      if (active) {
-        setState(next);
-      }
-    });
+    void refreshSession();
 
     // Każde 401 z dowolnego żądania API automatycznie czyści kontekst sesji.
     const unsubscribe = onUnauthorized(() => {
+      cancelPending();
       setState({ status: 'unauthenticated', user: null, error: null });
     });
 
     return () => {
-      active = false;
-      mountedRef.current = false;
+      cancelPending();
       unsubscribe();
     };
-  }, []);
+  }, [refreshSession, cancelPending]);
 
   const value = useMemo<UserContextValue>(
     () => ({
