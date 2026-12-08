@@ -9,7 +9,14 @@ api_platform:
         jsonld: ['application/ld+json']
         jsonopenapi: ['application/vnd.openapi+json']
         html: ['text/html']
+    # Kieruje wyjątki Symfony (404/405/błędy kontrolerów) przez ErrorProvider API Platform zamiast domyślnych odpowiedzi.
+    handle_symfony_errors: true
     defaults:
         stateless: true
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
+
+when@prod:
+    api_platform:
+        # Ukrywa maskotkę Webby w UI dokumentacji na produkcji.
+        show_webby: false
