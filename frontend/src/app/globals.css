@@ -1,3 +1,8 @@
 html {
   color-scheme: dark;
 }
+
+/* Wysokość dolnej nawigacji panelu (używa jej też baner cookie). */
+:root {
+  --panel-navigation-height: 5rem;
+}
