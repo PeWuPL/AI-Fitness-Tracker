@@ -2,7 +2,7 @@
 
 Kamienie milowe = fazy arkuszy `Backend` i `Frontend` (razem dają `WBS - Czysty`): 3 fazy × 2 strony = 6 kamieni.
 Zadania i osoby (kolumna J) dokładnie wg arkuszy `Backend` / `Frontend` (`docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx`).
-`[x]` = potwierdzone w repo (stan 2026-12-02), reszta do zaznaczenia przez zespół.
+`[x]` = potwierdzone w repo (stan 2026-12-08), reszta do zaznaczenia przez zespół.
 Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”.
 
 
@@ -13,7 +13,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Utworzenie repozytorium github (PW)
 - [x] Przygotowanie struktury projektu (backend + frontend) (PW)
 - [x] README – instrukcja uruchomienia (PW)
-- [x] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby) (bez godzin)
+- [x] Połączenie Next.js i Symfony na jednym URL (wspólne) (bez osoby)
 
 **Konfiguracja Symfony**
 
@@ -22,7 +22,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Instalacja API Platform (MM)
 - [x] Konfiguracja uwierzytelniania JWT (MM)
 - [x] Konfiguracja CORS (PW)
-- [x] Mechanizm tłumaczeń po stronie API (Symfony) (bez osoby) (bez godzin)
+- [x] Mechanizm tłumaczeń po stronie API (Symfony) (PE) — wykonane przez PW w PR #16
 
 **Model danych i migracje**
 
@@ -46,7 +46,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Ochrona aplikacji i RODO**
 
-- [x] minimalizacja zbieranych danych (bez osoby)
+- [x] minimalizacja zbieranych danych (MM) — wykonane przez PW w PR #16
 
 ## Backend — Podstawowe funkcjonalności aplikacji
 
@@ -86,8 +86,8 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Ochrona aplikacji i RODO**
 
-- [ ] ochrona CSRF dla ciasteczek (SameSite + token) (bez osoby)
-- [ ] brak ujawniania szczegółów błędów na produkcji (bez osoby)
+- [ ] ochrona CSRF dla ciasteczek (SameSite + token) (PE)
+- [ ] brak ujawniania szczegółów błędów na produkcji (PE)
 
 ## Backend — Rozszerzone funkcjonalności aplikacji
 
@@ -111,8 +111,8 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 - [x] Konfiguracja stylów (np. Bootstrap) (PW)
 - [x] Instalacja biblioteki wykresów (Chart.js + zoom) (PW)
 - [x] Konfiguracja ESLint / Prettier (PW)
-- [x] Obiekty DTO w Next.js (TypeScript) (PW) (bez godzin)
-- [x] Mechanizm tłumaczeń po stronie frontendu (Next.js) (PW) (bez godzin)
+- [x] Obiekty DTO w Next.js (TypeScript) (PW)
+- [x] Mechanizm tłumaczeń po stronie frontendu (Next.js) (PW)
 
 **Klient API, layout i komponenty wspólne**
 
@@ -129,7 +129,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Klient API, layout i komponenty wspólne**
 
-- [ ] layout aplikacji i wstążka nawigacji (GG)
+- [x] layout aplikacji i wstążka nawigacji (GG)
 - [ ] komunikaty (toast) i potwierdzenia (PE)
 - [ ] stany ładowania i puste stany (PE)
 
@@ -145,11 +145,11 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Rejestracja i logowanie**
 
-- [ ] formularz rejestracji (GG)
-- [ ] walidacja danych (GG)
-- [ ] logowanie (GG)
-- [ ] wylogowanie (GG)
-- [ ] blokada po nieudanych próbach (GG)
+- [x] formularz rejestracji (GG)
+- [x] walidacja danych (GG)
+- [x] logowanie (GG)
+- [ ] wylogowanie (GG) — PR #22 (otwarty)
+- [x] blokada po nieudanych próbach (GG)
 
 **Formy ćwiczeń**
 
@@ -159,10 +159,10 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Record (formularz aktywności)**
 
-- [ ] formularz aktywności (PW)
-- [ ] pola kroki i spalone kalorie (PW)
-- [ ] walidacja danych (PW)
-- [ ] zapis aktywności (PW)
+- [ ] formularz aktywności (GG) — PR #23 (otwarty)
+- [ ] pola kroki i spalone kalorie (GG) — PR #23 (otwarty)
+- [ ] walidacja danych (GG) — PR #23 (otwarty)
+- [ ] zapis aktywności (GG) — PR #23 (otwarty)
 
 **Szczegóły aktywności**
 
@@ -189,7 +189,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 - [ ] przewijanie wykresów (PW)
 - [ ] przybliżanie wykresów (PW)
-- [ ] Wykresy uwzględniające więcej niż jedną zmienną (bez osoby) (bez godzin)
+- [ ] Wykresy uwzględniające więcej niż jedną zmienną (PW)
 
 **O mnie: podsumowanie okresowe**
 
@@ -209,15 +209,11 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Dostępność: ruch i dotyk**
 
-- [ ] ograniczenie animacji (prefers-reduced-motion) (bez osoby)
+- [ ] ograniczenie animacji (prefers-reduced-motion) (PE)
 - [ ] duże pola dotykowe (min. 44×44 px) (GG)
 
 ## Uwagi
-- Backend: JWT skonfigurowany (klucze lokalne, `backend/.env.local.example`), endpointy i wymóg logowania w M2; CRUD formy i aktywności ma na razie tylko odczyt.
-- Makiety: w `docs/` są tylko PNG, brak klikalnych makiet.
-- Frontend, faza Przygotowanie: wszystko zrobione na gałęzi `PW_CH_bootstrap-setup` (jeszcze bez PR, stąd `[x]` przed merge):
-  Bootstrap, Prettier, Chart.js + zoom, klient API (axios), DTO, formaty pl-PL, tłumaczenia, strony publiczne, baner cookie.
-  Klikalne makiety: statyczny HTML w `docs/makiety/` (przypisane PE w arkuszu, wykonał PW).
-- Przydział M1 frontendu (2026-12-02, wg zrzutu arkusza `Frontend`): PW — wszystko poza inicjalizacją Next.js (GG) i klikalnymi
-  makietami (PE). `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` w repo ma jeszcze stare przypisania — do zaktualizowania.
+- M1 (Przygotowanie): w pełni zmergowane po stronie backendu i frontendu (PR #4–#16).
+- KM2 (Podstawowe): zmergowane PR #17–#21 (backend: uwierzytelnianie i CRUD/filtry/sortowanie aktywności MM; frontend: layout, rejestracja, logowanie z blokadą GG oraz poprawki po przeglądzie PW). Otwarte PR-y: #22 (wylogowanie, GG) i #23 (Record, GG). Formy ćwiczeń na backendzie mają na razie tylko odczyt.
+- Arkusz `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` zsynchronizowany z przydziałem zespołu (2026-12-08).
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.

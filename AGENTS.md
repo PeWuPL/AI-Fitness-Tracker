@@ -2,8 +2,8 @@
 
 ## What this project is
 University lab project by team **SAMOZAMYKACZ**: a responsive (mobile-first) web app for logging
-physical activity and showing charts per exercise type. Current phase: **implementation started** — Symfony backend scaffold
-in `backend/` (PR #4); SRS + WBS (Delphi estimates) in `docs/`. Next.js scaffold in `frontend/` (PR #12, test scaffold: still create-next-app defaults); no real UI yet.
+physical activity and showing charts per exercise type. Current phase: **KM2 (Podstawowe funkcjonalności) in progress** —
+M1 (Przygotowanie) is merged on both backend and frontend (`backend/`, `frontend/`, PR #4–#16); KM2 auth/activities API, panel layout, registration, and login are merged (PR #17–#21), with logout (PR #22) and Record form (PR #23) open.
 
 All project documents are written in **Polish**. Keep writing them in Polish unless asked otherwise.
 The user prefers **concise, factual content** ("nie rozwijaj zbytnio, rzeczowo i konkretnie") and
@@ -77,7 +77,7 @@ Sheets in the repo file:
 - `WBS - Czysty` layout: A = phase (**Przygotowanie aplikacji / Podstawowe funkcjonalności aplikacji /
   Rozszerzone funkcjonalności aplikacji**), tree levels in **B–E** (B = top level),
   **K = Patryk Woźnicki (PW), L = Gracjan Grzeszczak (GG), M = Paweł Ewald (PE), N = Michał Marcinkowski (MM)**.
-  Row 3 "Klikalne makiety (4h)" covers all mockups. Sum row **145** (`=SUM(K3:K144)`).
+  Row 3 "Klikalne makiety (4h)" covers all mockups. Sum row **162** (still holds static values from before the 5 new tasks had hours).
 - `Backend` / `Frontend` layout: rows 1–3 headers, data from row 4, sum row at the bottom.
   A = phase, B = package (no codes; the same name may appear in several phases), C = task (same name as in
   `WBS - Czysty`), **J = assignee** (PW / GG / PE / MM) per task, K–N = hours,
@@ -128,7 +128,8 @@ Sheets in the repo file:
 - SRS .docx has sections 1–7 filled (functional reqs 3.1–3.12, UI-1…UI-13, interfaces, quality, i18n);
   still empty: 1.4, 4.1 data model, 8, glossary (Suplement A), Suplement B. Out-of-scope items still to
   be removed from the .docx (OPEN_ISSUES item 7).
-- WBS (estimation closed): `WBS - Czysty` PW 73 / GG 53 / PE 92.5 / MM 86.5 h = Backend + Frontend (2026-11-30).
-  O mnie and Dostępność sit in phase Rozszerzone. 5 new tasks without hours; 7 tasks without assignee (OPEN_ISSUES). 2026-12-02: M1 frontend (Przygotowanie) assigned to PW, except Next.js init (GG) and mockups (PE) — per team screenshot; the repo xlsx still has the old column J.
-- Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), assign the remaining tasks (column J),
-  phase dates, data model (ERD), mockups, then scaffold the Symfony + Next.js repos.
+- WBS (2026-12-08): `WBS - Czysty` computed task sums PW 76.5 / GG 55.25 / PE 97 / MM 89.5 h = Backend (32.5/22.75/38/32) + Frontend (44/32.5/59/57.5);
+  bottom `suma` rows still carry static pre-update numbers (`73 / 53 / 92.5 / 86.5`). All 5 previously unestimated tasks now have hours;
+  only 1 task lacks an assignee in the sheet (*Połączenie Next.js i Symfony na jednym URL*, done in PR #16).
+  Record KM2 package was reassigned from PW to GG (PR #23 open); O mnie and Dostępność sit in phase Rozszerzone.
+- Next likely steps: resolve `docs/OPEN_ISSUES.md` (esp. item 5), finish KM2 (PR #22–#23 + PW Backend/Frontend + PE Frontend/RODO), then KM3.
