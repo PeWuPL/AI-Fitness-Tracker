@@ -6,13 +6,14 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use App\Repository\ExerciseTypeRepository;
+use App\Security\OwnedByUserInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ApiResource(
-    operations: [new GetCollection(), new Get()],
+    operations: [new GetCollection(), new Get(security: "is_granted('OWNER', object)")],
     normalizationContext: ['groups' => ['exercise_type:read']],
     order: ['name' => 'ASC'],
 )]
@@ -20,7 +21,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'forma_cwiczenia')]
 #[ORM\UniqueConstraint(name: 'uniq_forma_uzytkownik_nazwa', columns: ['uzytkownik_id', 'nazwa'])]
 #[UniqueEntity(fields: ['user', 'name'], message: 'exercise_type.name.unique', errorPath: 'name')]
-class ExerciseType
+class ExerciseType implements OwnedByUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

@@ -84,6 +84,36 @@ final class EntityValidationTest extends KernelTestCase
         self::assertEqualsCanonicalizing(['date', 'steps'], $paths);
     }
 
+    /** @return iterable<string, array{string, int|string, int|string}> pole, wartość graniczna, wartość za duża */
+    public static function measureLimits(): iterable
+    {
+        yield 'dystans 1000 km' => ['distanceKm', '1000', '1000.01'];
+        yield 'czas 24 h' => ['durationSeconds', 86400, 86401];
+        yield 'tempo 60 min/km' => ['paceSecondsPerKm', 3600, 3601];
+        yield 'tętno 250 bpm' => ['heartRate', 250, 251];
+        yield 'VO2 max 100' => ['vo2Max', '100', '100.1'];
+        yield 'kroki 200 000' => ['steps', 200000, 200001];
+        yield 'kalorie 20 000 kcal' => ['caloriesBurned', '20000', '20000.01'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('measureLimits')]
+    public function testActivityMeasureUpperLimit(string $field, int|string $max, int|string $tooBig): void
+    {
+        $user = $this->user('a@example.com');
+        $activity = (new Activity())
+            ->setUser($user)
+            ->setExerciseType($this->exerciseType($user, 'Bieganie'))
+            ->setDate(new \DateTimeImmutable('2026-11-30 07:30'));
+        $setter = 'set'.ucfirst($field);
+
+        $activity->$setter($max);
+        self::assertCount(0, $this->validator->validate($activity), "$field = $max powinno przejść");
+
+        $activity->$setter($tooBig);
+        $paths = array_map(fn ($v) => $v->getPropertyPath(), iterator_to_array($this->validator->validate($activity)));
+        self::assertSame([$field], $paths);
+    }
+
     public function testCaloriesPer1000Steps(): void
     {
         $activity = (new Activity())->setCaloriesBurned('645')->setSteps(10420);
