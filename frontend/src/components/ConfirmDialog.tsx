@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { t } from '@/i18n';
 import styles from './confirm-dialog.module.css';
 
@@ -38,8 +38,8 @@ export default function ConfirmDialog({
   const titleId = useId();
   const messageId = useId();
   const warningId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
-  const confirmButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -64,6 +64,64 @@ export default function ConfirmDialog({
     };
   }, [open]);
 
+  // Fokus nie może wypaść poza okno: w trakcie żądania (przyciski wyłączone) trafia na samo okno,
+  // a po błędzie wraca na „Anuluj” (WF-12.1).
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (loading) {
+      dialog.focus();
+    } else if (!dialog.contains(document.activeElement) || document.activeElement === dialog) {
+      cancelButtonRef.current?.focus();
+    }
+  }, [open, loading]);
+
+  // Escape i pułapka Tab na poziomie dokumentu — działają także, gdy fokus jest na samym oknie
+  // (kliknięcie w tekst) lub na <body> (po wyłączeniu przycisków).
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key === 'Escape') {
+        if (!loading) {
+          event.stopPropagation();
+          onCancel();
+        }
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusable = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button')).filter(
+        (el) => !el.disabled,
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const outside = !(active instanceof Node) || !dialog.contains(active) || active === dialog;
+
+      if (event.shiftKey && (outside || active === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (outside || active === last)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open, loading, onCancel]);
+
   if (!open) return null;
 
   const isDanger = variant === 'danger';
@@ -71,35 +129,6 @@ export default function ConfirmDialog({
   const resolvedConfirmLabel =
     confirmLabel ?? (isDanger ? t('confirm.deleteAction') : t('common.confirm'));
   const describedBy = warning ? `${messageId} ${warningId}` : messageId;
-
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'Escape') {
-      if (!loading) {
-        event.stopPropagation();
-        onCancel();
-      }
-      return;
-    }
-
-    // Prosta pułapka fokusu między przyciskami dialogu (WF-12.1).
-    if (event.key === 'Tab') {
-      const cancelEl = cancelButtonRef.current;
-      const confirmEl = confirmButtonRef.current;
-      if (!cancelEl || !confirmEl || confirmEl.disabled) {
-        event.preventDefault();
-        cancelEl?.focus();
-        return;
-      }
-
-      if (event.shiftKey && document.activeElement === cancelEl) {
-        event.preventDefault();
-        confirmEl.focus();
-      } else if (!event.shiftKey && document.activeElement === confirmEl) {
-        event.preventDefault();
-        cancelEl.focus();
-      }
-    }
-  }
 
   return (
     <div
@@ -109,9 +138,10 @@ export default function ConfirmDialog({
           onCancel();
         }
       }}
-      onKeyDown={handleKeyDown}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role={isDanger ? 'alertdialog' : 'dialog'}
         aria-modal="true"
         aria-labelledby={titleId}
@@ -158,7 +188,6 @@ export default function ConfirmDialog({
             {resolvedCancelLabel}
           </button>
           <button
-            ref={confirmButtonRef}
             type="button"
             className={`btn ${
               isDanger ? 'btn-outline-danger' : 'btn-primary'

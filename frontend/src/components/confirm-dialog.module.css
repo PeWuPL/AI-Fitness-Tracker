@@ -6,6 +6,9 @@
   display: grid;
   place-items: center;
   padding: 1rem;
+  /* Przy powiększeniu tekstu (200%) lub niskim ekranie okno można przewinąć (SRS: WF-12.9). */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: rgba(10, 12, 16, 0.76);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -21,6 +24,11 @@
   color: var(--bs-body-color);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   animation: popIn 160ms ease-out;
+}
+
+/* Okno dostaje fokus programowo (tabIndex -1) — bez obrysu. */
+.dialog:focus {
+  outline: none;
 }
 
 .warningBox {
