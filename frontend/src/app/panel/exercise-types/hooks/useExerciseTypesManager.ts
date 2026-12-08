@@ -12,8 +12,7 @@ function sortByName(items: readonly ExerciseType[]): ExerciseType[] {
 }
 
 /**
- * Zarządza pobieraniem i tworzeniem form ćwiczeń (/api/exercise_types).
- * Kolejne operacje (edycja/usuwanie) zostaną dopisane w następnym etapie.
+ * Zarządza pobieraniem, tworzeniem i edycją form ćwiczeń (/api/exercise_types).
  */
 export function useExerciseTypesManager() {
   const [reloadTick, setReloadTick] = useState(0);
@@ -62,6 +61,18 @@ export function useExerciseTypesManager() {
     return data;
   }, []);
 
+  const updateExerciseType = useCallback(async (id: number, payload: ExerciseTypeInput) => {
+    // API Platform dla PATCH wymaga application/merge-patch+json.
+    const { data } = await api.patch<ExerciseType>(`/api/exercise_types/${id}`, payload, {
+      headers: { 'Content-Type': 'application/merge-patch+json' },
+    });
+    setState((prev) => ({
+      ...prev,
+      items: sortByName(prev.items.map((item) => (item.id === id ? data : item))),
+    }));
+    return data;
+  }, []);
+
   const loading = state.tick !== reloadTick;
 
   return {
@@ -70,5 +81,6 @@ export function useExerciseTypesManager() {
     error: state.error,
     reload,
     createExerciseType,
+    updateExerciseType,
   };
 }
