@@ -27,8 +27,8 @@ const tabs: readonly TabItem[] = [
     ),
   },
   {
-    href: '/panel/mierzenie-aktywnosci',
-    segment: 'mierzenie-aktywnosci',
+    href: '/panel/record',
+    segment: 'record',
     label: 'nav.record',
     icon: (
       <>
@@ -38,8 +38,8 @@ const tabs: readonly TabItem[] = [
     ),
   },
   {
-    href: '/panel/o-mnie',
-    segment: 'o-mnie',
+    href: '/panel/about',
+    segment: 'about',
     label: 'nav.about',
     icon: (
       <>
