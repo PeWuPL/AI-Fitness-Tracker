@@ -1,5 +1,6 @@
 'use client';
 
+import { useUser } from '@/components/UserProvider';
 import { useLogout } from '@/hooks/useLogout';
 import { t } from '@/i18n';
 
@@ -11,7 +12,11 @@ type LogoutButtonProps = {
 
 /** Przycisk wylogowania (SRS: WF-10.4). */
 export default function LogoutButton({ onLoggedOut, className }: LogoutButtonProps) {
-  const { logout, submitting, error } = useLogout(onLoggedOut);
+  const { clearSession } = useUser();
+  const { logout, submitting, error } = useLogout(() => {
+    clearSession();
+    onLoggedOut?.();
+  });
 
   return (
     <div className={className}>
