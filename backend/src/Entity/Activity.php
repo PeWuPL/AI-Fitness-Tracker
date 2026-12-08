@@ -14,6 +14,7 @@ use App\Filter\ActivitySortFilter;
 use App\Filter\DateRangeFilter;
 use App\Repository\ActivityRepository;
 use App\Security\OwnedByUserInterface;
+use App\Serializer\LocalDateTimeDenormalizer;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -98,7 +99,10 @@ class Activity implements OwnedByUserInterface
     #[Assert\NotNull]
     #[Assert\LessThanOrEqual('now', message: 'activity.date.future')]
     #[Groups(['activity:read', 'activity:write'])]
-    #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'])]
+    #[Context(
+        normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d\TH:i'],
+        denormalizationContext: [LocalDateTimeDenormalizer::CONTEXT_KEY => true],
+    )]
     private ?\DateTimeImmutable $date = null;
 
     #[ORM\Column(name: 'tytul', length: 100, nullable: true)]

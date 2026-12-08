@@ -32,12 +32,12 @@ final class LoginTest extends WebTestCase
     }
 
     /** @return array<string, mixed> */
-    private function login(string $email, string $password, string $lang = 'pl'): array
+    private function login(string $email, string $password, string $lang = 'pl', array $headers = []): array
     {
         $this->client->request('POST', '/api/login', server: [
             'CONTENT_TYPE' => 'application/json',
             'HTTP_ACCEPT_LANGUAGE' => $lang,
-        ], content: json_encode(['email' => $email, 'password' => $password], JSON_THROW_ON_ERROR));
+        ] + $headers, content: json_encode(['email' => $email, 'password' => $password], JSON_THROW_ON_ERROR));
 
         return json_decode((string) $this->client->getResponse()->getContent(), true) ?? [];
     }
@@ -98,5 +98,17 @@ final class LoginTest extends WebTestCase
         self::assertResponseStatusCodeSame(429);
         self::assertStringStartsWith('Zbyt wiele nieudanych prób logowania', $data['message']);
         self::assertNull($this->bearerCookie());
+    }
+
+    public function testForwardedForHeaderDoesNotBypassBlock(): void
+    {
+        for ($i = 0; $i < 5; ++$i) {
+            $this->login('ala@example.com', 'ZleHaslo1', headers: ['HTTP_X_FORWARDED_FOR' => "9.9.9.$i"]);
+            self::assertResponseStatusCodeSame(401);
+        }
+
+        $this->login('ala@example.com', self::PASSWORD, headers: ['HTTP_X_FORWARDED_FOR' => '9.9.9.100']);
+
+        self::assertResponseStatusCodeSame(429);
     }
 }

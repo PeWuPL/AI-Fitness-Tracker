@@ -122,6 +122,16 @@ final class ActivityCrudTest extends WebTestCase
         self::assertEqualsCanonicalizing(['date', ''], $this->violationPaths($data), 'Data z przyszłości i brak miary.');
     }
 
+    public function testCreateRejectsNonLocalOrImpossibleDate(): void
+    {
+        foreach (['2026-11-30T23:30:00.000Z', '2026-11-30T23:30+01:00', '2026-02-30T10:00', '2026-12-01', 'now'] as $date) {
+            $data = $this->createActivity(['date' => $date]);
+
+            self::assertResponseStatusCodeSame(422, $date);
+            self::assertSame(['date'], $this->violationPaths($data), $date);
+        }
+    }
+
     public function testCreateRejectsTooBigMeasure(): void
     {
         $data = $this->createActivity(['heartRate' => 400]);
