@@ -82,8 +82,28 @@ export const pl = {
     delete: 'Usuń',
     edit: 'Edytuj',
     back: 'Wstecz',
+    close: 'Zamknij',
+    confirm: 'Potwierdź',
+    processing: 'Przetwarzanie…',
     loading: 'Ładowanie…',
     empty: 'Brak danych',
+  },
+  toast: {
+    regionLabel: 'Powiadomienia',
+    dismiss: 'Zamknij powiadomienie',
+    variants: {
+      success: 'Sukces',
+      error: 'Błąd',
+      info: 'Informacja',
+    },
+  },
+  confirm: {
+    deleteTitle: 'Potwierdź usunięcie',
+    deleteAction: 'Usuń',
+    deleteActivityMessage: 'Czy na pewno chcesz usunąć tę aktywność?',
+    deleteExerciseTypeMessage: 'Czy na pewno chcesz usunąć tę formę ćwiczenia?',
+    deleteExerciseTypeWarning:
+      'Usunięcie formy spowoduje trwałe usunięcie wszystkich przypisanych do niej aktywności.',
   },
   auth: {
     login: 'Zaloguj się',

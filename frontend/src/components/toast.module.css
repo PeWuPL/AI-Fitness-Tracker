@@ -1,0 +1,123 @@
+/* Kontener toastów u góry ekranu (nie koliduje z dolną wstążką PanelNavigation i CookieBanner). */
+.viewport {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 480px);
+  padding-inline: 0.75rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem 0.75rem 0.875rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  animation: toastEnter 180ms ease-out;
+}
+
+.toastSuccess {
+  border-color: var(--bs-success);
+}
+
+.toastError {
+  border-color: var(--bs-danger);
+}
+
+.toastInfo {
+  border-color: var(--bs-primary);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
+}
+
+.iconSuccess {
+  color: var(--bs-success);
+}
+
+.iconError {
+  color: var(--bs-danger);
+}
+
+.iconInfo {
+  color: var(--bs-primary);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin-bottom: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* Min. 44x44 px pola dotykowego (SRS: WF-12.12). */
+.closeButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: -0.375rem -0.125rem -0.375rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: var(--bs-body-color);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Szanuje preferencję ograniczenia animacji (SRS: WF-12.11). */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
