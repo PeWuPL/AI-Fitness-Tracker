@@ -24,12 +24,12 @@ export default function LogoutButton({ onLoggedOut, className }: LogoutButtonPro
     try {
       await api.post('/api/logout');
       onLoggedOut?.();
-      router.replace('/logowanie');
+      router.replace('/login');
       router.refresh();
     } catch (err: unknown) {
       if (err instanceof ApiError && err.status === 401) {
         onLoggedOut?.();
-        router.replace('/logowanie');
+        router.replace('/login');
         router.refresh();
         return;
       }
