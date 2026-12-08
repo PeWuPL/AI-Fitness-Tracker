@@ -14,6 +14,7 @@ export default function LoginForm() {
     formError,
     submitting,
     justRegistered,
+    sessionExpired,
     isLocked,
     remainingMs,
     attempts,
@@ -30,6 +31,12 @@ export default function LoginForm() {
       {justRegistered && !formError && !isLocked && (
         <div role="status" className="alert alert-success py-2">
           {t('auth.registeredNotice')}
+        </div>
+      )}
+
+      {sessionExpired && !justRegistered && !formError && !isLocked && (
+        <div role="alert" className="alert alert-warning py-2">
+          {t('errors.unauthorized')}
         </div>
       )}
 
