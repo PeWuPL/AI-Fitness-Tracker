@@ -26,15 +26,18 @@ Stan: SRS z .docx i `estimates/WBS_SAMOZAMYKACZ_2026.xlsx` z arkuszami `WBS - Cz
 8. **Skutki pracy lokalnej do potwierdzenia w SRS:** OG-5 (dane w UE), IK-1 (HTTPS), atrybut `Secure` ciasteczek (IK-3)
     — przy uruchomieniu lokalnym bez HTTPS nie mają zastosowania albo wymagają doprecyzowania.
     Od 2026-12-02 frontend i API działają pod jednym originem (proxy `/api` w Next.js), co upraszcza SameSite/`Secure`.
-9. **Zadania bez osoby (kolumna J):** „Ochrona aplikacji i RODO” (backend) — wszystkie 3 zadania
-   (minimalizacja danych, CSRF, ukrywanie błędów), „ograniczenie animacji (prefers-reduced-motion)”
-   oraz nowe zadania bez godzin (punkt 13). Klikalne makiety: PE; DTO i tłumaczenia frontendu: PW (2026-12-02).
-10. **Nierówne obciążenie** (stan sprzed przypisania M1 frontendu do PW, 2026-12-02 — po nim PW jeszcze bardziej obciążony): PW 25,2 h, MM 19,8 h, PE 14,1 h, GG 9,9 h, nieprzypisane 7,2 h
-    (+ 5 zadań bez godzin). Do odciążenia PW, do dociążenia GG i PE.
-13. **Nowe zadania bez godzin** (2026-11-30, szacowanie zamknięte): Połączenie Next.js i Symfony na jednym URL,
-    Mechanizm tłumaczeń (API i frontend), Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną.
-    Rozszerzony zakres przy starych godzinach: edycja pomiarów na liście, agregacja dla wielu zmiennych,
-    komponent wykresu. Ustalić, czy szacujemy (zgoda prowadzącego?).
+9. **Zadania bez osoby (kolumna J):** po aktualizacji arkusza (2026-12-08) bez wykonawcy pozostało już tylko 1 zadanie:
+   „Połączenie Next.js i Symfony na jednym URL (wspólne)” (zrealizowane w PR #16). Pozostałe wcześniej nieprzypisane zadania
+   zostały przypisane: RODO KM2, tłumaczenia API i `prefers-reduced-motion` → PE, minimalizacja danych → MM,
+   wykresy wielozmienne → PW, DTO i tłumaczenia frontendu → PW.
+10. **Nierówne obciążenie** (stan z arkusza 2026-12-08, po przepisaniu pakietu Record KM2 na GG): PW 30,3 h (36 zadań),
+    MM 20,8 h (26 zadań), PE 16,9 h (17 zadań), GG 10,8 h (12 zadań), nieprzypisane 0,8 h (1 zadanie).
+    Przejęcie pakietu Record przez GG częściowo odciążyło PW, ale PW nadal ma największe obciążenie (szczególnie w KM3).
+13. **Nowe zadania (2026-11-30) i rozszerzony zakres:** godziny dla wszystkich 5 nowych zadań (Połączenie Next.js i Symfony na jednym URL,
+    Mechanizm tłumaczeń po stronie API i frontendu, Obiekty DTO w Next.js, Wykresy uwzględniające więcej niż jedną zmienną)
+    zostały już wpisane w arkuszach (2026-12-08); w arkuszu pozostaje ewentualne odświeżenie statycznego wiersza `suma`.
+    Otwarta pozostaje kwestia rozszerzonego zakresu przy starych godzinach dla 3 zadań: edycja pomiarów na liście,
+    agregacja dla wielu zmiennych, komponent wykresu.
 
 14. **Makiety — otwarte po decyzjach z 2026-11-30** (`DESIGN.md`):
     - nazwy ekranów: makiety „AKTYWNOŚĆ” / „MIERZ AKT.”, SRS „Menu główne” / „Mierzenie aktywności” (R-10),
