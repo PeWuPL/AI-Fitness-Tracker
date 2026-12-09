@@ -64,7 +64,7 @@ Po zmianie w `WBS - Czysty` trzeba ją przenieść do `Backend` / `Frontend`.
 | Podstawowe | B: Ochrona aplikacji i RODO | PE | 1,6 |
 | Podstawowe | F: Klient API, layout i komponenty wspólne | GG, PE | 3,4 |
 | Podstawowe | F: Komponent wykresu | PE | 1,6 |
-| Podstawowe | F: Sesja i routing | PE | 2,3 |
+| Podstawowe | F: Sesja i routing | GG (ochrona tras, wygaśnięcie sesji), PE (kontekst użytkownika) | 2,3 |
 | Podstawowe | F: Rejestracja i logowanie | GG | 4,3 |
 | Podstawowe | F: Formy ćwiczeń | PE | 2,4 |
 | Podstawowe | F: Record (formularz aktywności) | GG | 3,8 |
@@ -91,8 +91,8 @@ Po zmianie w `WBS - Czysty` trzeba ją przenieść do `Backend` / `Frontend`.
 |---|---|---|---|
 | PW | 36 | 29,5 | 30,3 |
 | MM | 26 | 22 | 20,8 |
-| PE | 17 | 20 | 16,9 |
-| GG | 12 | 8,25 | 10,8 |
+| PE | 15 | 19 | 15,6 |
+| GG | 14 | 9,25 | 12,2 |
 | nieprzypisane | 1 | — | 0,8 |
 
 ## Sumy godzin
@@ -120,4 +120,6 @@ po usunięciu w przesłanej wersji arkusza).
    dokładnie według `WBS - Czysty`; godziny i przydział przypisane po nazwach zadań.
 9. Uzupełnienie godzin 5 nowych zadań oraz aktualizacja przydziałów (2026-12-08): M1 frontendu → PW,
    RODO KM2 + tłumaczenia API + `prefers-reduced-motion` → PE, minimalizacja danych → MM, wykresy wielozmienne → PW,
-   pakiet Record KM2 (PW → GG); prefiksy faz `1.`/`2.`/`3.` w `WBS - Czysty`. **Aktualna.**
+   pakiet Record KM2 (PW → GG); prefiksy faz `1.`/`2.`/`3.` w `WBS - Czysty`.
+10. Przeniesienie zadań „ochrona tras (middleware Next.js)” i „przekierowanie po wygaśnięciu sesji” w arkuszu
+    `Frontend` z PE na GG (2026-12-09, po scaleniu PR #27). **Aktualna.**
