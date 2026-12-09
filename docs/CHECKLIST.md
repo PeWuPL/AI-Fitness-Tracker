@@ -2,7 +2,7 @@
 
 Kamienie milowe = fazy arkuszy `Backend` i `Frontend` (razem dają `WBS - Czysty`): 3 fazy × 2 strony = 6 kamieni.
 Zadania i osoby (kolumna J) dokładnie wg arkuszy `Backend` / `Frontend` (`docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx`).
-`[x]` = potwierdzone w repo (stan 2026-12-08), reszta do zaznaczenia przez zespół.
+`[x]` = potwierdzone w repo (stan 2026-12-09), reszta do zaznaczenia przez zespół.
 Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”.
 
 
@@ -87,7 +87,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 **Ochrona aplikacji i RODO**
 
 - [ ] ochrona CSRF dla ciasteczek (SameSite + token) (PE)
-- [ ] brak ujawniania szczegółów błędów na produkcji (PE)
+- [x] brak ujawniania szczegółów błędów na produkcji (PE)
 
 ## Backend — Rozszerzone funkcjonalności aplikacji
 
@@ -130,18 +130,18 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 **Klient API, layout i komponenty wspólne**
 
 - [x] layout aplikacji i wstążka nawigacji (GG)
-- [ ] komunikaty (toast) i potwierdzenia (PE)
-- [ ] stany ładowania i puste stany (PE)
+- [x] komunikaty (toast) i potwierdzenia (PE)
+- [x] stany ładowania i puste stany (PE)
 
 **Komponent wykresu**
 
-- [ ] komponent wykresu i wyświetlanie wykresu pojedynczej zmiennej (konfigurowalny typ) (PE)
+- [x] komponent wykresu i wyświetlanie wykresu pojedynczej zmiennej (konfigurowalny typ) (PE)
 
 **Sesja i routing**
 
-- [ ] ochrona tras (middleware Next.js) (PE)
-- [ ] przekierowanie po wygaśnięciu sesji (PE)
-- [ ] kontekst zalogowanego użytkownika (PE)
+- [x] ochrona tras (middleware Next.js) (GG)
+- [x] przekierowanie po wygaśnięciu sesji (GG)
+- [x] kontekst zalogowanego użytkownika (PE)
 
 **Rejestracja i logowanie**
 
@@ -214,6 +214,6 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 ## Uwagi
 - M1 (Przygotowanie): w pełni zmergowane po stronie backendu i frontendu (PR #4–#16).
-- KM2 (Podstawowe): zmergowane PR #17–#24 (backend: uwierzytelnianie i CRUD/filtry/sortowanie aktywności MM; frontend: layout, rejestracja, logowanie z blokadą, wylogowanie i formularz Record GG oraz poprawki po przeglądzie PW). Brak otwartych PR-ów. Formy ćwiczeń na backendzie mają na razie tylko odczyt.
-- Arkusz `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` zsynchronizowany z przydziałem zespołu (2026-12-08).
+- KM2 (Podstawowe): zmergowane PR #17–#24 oraz #27–#34 (backend: uwierzytelnianie i CRUD/filtry/sortowanie aktywności MM, ukrywanie szczegółów błędów na produkcji PE; frontend: layout, rejestracja, logowanie z blokadą, wylogowanie, formularz Record, ochrona tras i wygasanie sesji GG, poprawki PW oraz toasty/potwierdzenia, stany ładowania/puste, komponent wykresu i kontekst użytkownika PE). Oczekują na merge gałęzie PE: `PE_FT_csrf-protection` oraz `PE_FT_exercise-types`. Formy ćwiczeń na backendzie mają na razie tylko odczyt.
+- Arkusz `docs/estimates/WBS_SAMOZAMYKACZ_2026.xlsx` zsynchronizowany z przydziałem zespołu (2026-12-09: ochrona tras i wygaśnięcie sesji PE → GG).
 - Terminy kamieni od prowadzącego: `OPEN_ISSUES.md` pkt 12.
