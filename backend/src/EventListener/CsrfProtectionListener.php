@@ -12,11 +12,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Weryfikuje bezstanowy token CSRF (double-submit cookie) dla żądań modyfikujących pod /api/*.
- * Priorytet 12: po LocaleSubscriber (20) i LocaleAwareListener (15), przed firewallem (8 — obsługuje /api/login i /api/logout).
+ * Priorytet 12: po LocaleSubscriber (40) i LocaleAwareListener (15), przed firewallem (8 — obsługuje /api/login i /api/logout).
  */
 #[AsEventListener(event: RequestEvent::class, priority: 12)]
 final readonly class CsrfProtectionListener
 {
+    public const ERROR_TYPE = 'urn:samozamykacz:error:csrf';
     private const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
     public function __construct(
@@ -55,6 +56,7 @@ final readonly class CsrfProtectionListener
 
         $locale = $request->getLocale();
         $event->setResponse(new JsonResponse([
+            'type' => self::ERROR_TYPE,
             'title' => $this->translator->trans('csrf.invalid_title', [], 'security', $locale),
             'detail' => $this->translator->trans('csrf.invalid_token', [], 'security', $locale),
             'status' => Response::HTTP_FORBIDDEN,

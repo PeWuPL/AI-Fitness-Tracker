@@ -5,6 +5,7 @@ namespace App\Tests\Api;
 use App\Entity\Activity;
 use App\Entity\ExerciseType;
 use App\Entity\User;
+use App\EventListener\CsrfProtectionListener;
 use App\Security\CsrfTokenService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -128,6 +129,7 @@ final class CsrfProtectionTest extends WebTestCase
         ], JSON_THROW_ON_ERROR));
         self::assertResponseStatusCodeSame(403);
         $error = json_decode((string) $this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(CsrfProtectionListener::ERROR_TYPE, $error['type'] ?? null);
         self::assertSame('Nieprawidłowy lub brakujący token CSRF.', $error['detail']);
 
         $this->client->request('PATCH', '/api/activities/'.$this->activityId, server: [
@@ -137,6 +139,7 @@ final class CsrfProtectionTest extends WebTestCase
         ], content: json_encode(['steps' => 9999], JSON_THROW_ON_ERROR));
         self::assertResponseStatusCodeSame(403);
         $enError = json_decode((string) $this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(CsrfProtectionListener::ERROR_TYPE, $enError['type'] ?? null);
         self::assertSame('Invalid or missing CSRF token.', $enError['detail']);
 
         $this->client->request('DELETE', '/api/activities/'.$this->activityId);
@@ -211,5 +214,29 @@ final class CsrfProtectionTest extends WebTestCase
 
         $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
         self::assertResponseStatusCodeSame(204);
+    }
+
+    public function testCsrfEndpointSucceedsWithInvalidOrBlocklistedBearerCookie(): void
+    {
+        // 1. Niepoprawny lub wygasły token BEARER nie może blokować pobrania tokena CSRF przed ponownym logowaniem.
+        $this->client->getCookieJar()->set(new BrowserKitCookie('BEARER', 'invalid.jwt.token'));
+        $this->client->request('GET', '/api/csrf-token');
+        self::assertResponseIsSuccessful();
+        self::assertNotNull($this->client->getCookieJar()->get(CsrfTokenService::COOKIE_NAME));
+
+        // 2. Wylogowany (zablokowany na blocklist) token BEARER również nie może zwracać 401 na /api/csrf-token.
+        $this->client->getCookieJar()->expire('BEARER');
+        $this->loginWithCsrf();
+        $blocklistedBearer = $this->client->getCookieJar()->get('BEARER')?->getValue();
+        self::assertNotNull($blocklistedBearer);
+
+        $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
+        self::assertResponseStatusCodeSame(204);
+
+        $this->client->getCookieJar()->set(new BrowserKitCookie('BEARER', $blocklistedBearer));
+        $this->client->getCookieJar()->expire(CsrfTokenService::COOKIE_NAME);
+        $this->client->request('GET', '/api/csrf-token');
+        self::assertResponseIsSuccessful();
+        self::assertNotNull($this->client->getCookieJar()->get(CsrfTokenService::COOKIE_NAME));
     }
 }

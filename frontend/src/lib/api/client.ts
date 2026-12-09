@@ -6,9 +6,11 @@ const baseURL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const CSRF_COOKIE_NAME = 'XSRF-TOKEN';
 const CSRF_HEADER_NAME = 'X-CSRF-Token';
+const CSRF_ERROR_TYPE = 'urn:samozamykacz:error:csrf';
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 type ErrorBody = {
+  type?: string;
   detail?: string;
   description?: string;
   title?: string;
@@ -79,6 +81,11 @@ api.interceptors.request.use(async (config) => {
   const method = (config.method ?? 'GET').toUpperCase();
   if (SAFE_METHODS.has(method)) return config;
 
+  const csrfConfig = config as CsrfRequestConfig;
+  if (csrfConfig._csrfRetried && config.headers.get(CSRF_HEADER_NAME)) {
+    return config;
+  }
+
   const token = await ensureCsrfToken();
   if (token) {
     config.headers.set(CSRF_HEADER_NAME, token);
@@ -95,10 +102,11 @@ api.interceptors.response.use(
     const config = err.config as CsrfRequestConfig | undefined;
     const method = (config?.method ?? 'GET').toUpperCase();
 
-    // Jeśli token CSRF wygasł lub pochodził sprzed zmiany sekretu, jednorazowo go odświeżamy przy 403.
+    // Jeśli token CSRF wygasł lub pochodził sprzed zmiany sekretu, jednorazowo go odświeżamy przy błędzie CSRF 403.
     if (
       typeof document !== 'undefined' &&
       status === 403 &&
+      err.response?.data?.type === CSRF_ERROR_TYPE &&
       config &&
       !SAFE_METHODS.has(method) &&
       !config._csrfRetried
