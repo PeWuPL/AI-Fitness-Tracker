@@ -13,6 +13,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final class ActivityCrudTest extends WebTestCase
 {
     use ResetDatabaseTrait;
+    use CsrfTestTrait;
 
     private const PASSWORD = 'Haslo1234';
 
@@ -43,7 +44,9 @@ final class ActivityCrudTest extends WebTestCase
         $this->bobTypeId = (int) $bobType->getId();
         $this->bobActivityId = (int) $bobActivity->getId();
 
-        $this->client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'],
+        $this->client->request('POST', '/api/login', server: [
+            'CONTENT_TYPE' => 'application/json',
+        ] + $this->csrfHeader($this->client),
             content: json_encode(['email' => 'ala@example.com', 'password' => self::PASSWORD], JSON_THROW_ON_ERROR));
         self::assertResponseIsSuccessful();
     }
@@ -61,11 +64,15 @@ final class ActivityCrudTest extends WebTestCase
     private function send(string $method, string $uri, ?array $body = null): array
     {
         $contentType = 'PATCH' === $method ? 'application/merge-patch+json' : 'application/json';
-        $this->client->request($method, $uri, server: [
+        $headers = [
             'CONTENT_TYPE' => $contentType,
             'HTTP_ACCEPT' => 'application/json',
             'HTTP_ACCEPT_LANGUAGE' => 'pl',
-        ], content: null === $body ? null : json_encode($body, JSON_THROW_ON_ERROR));
+        ];
+        if (!\in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
+            $headers += $this->csrfHeader($this->client);
+        }
+        $this->client->request($method, $uri, server: $headers, content: null === $body ? null : json_encode($body, JSON_THROW_ON_ERROR));
 
         return json_decode((string) $this->client->getResponse()->getContent(), true) ?? [];
     }

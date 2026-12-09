@@ -14,6 +14,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final class AccessControlTest extends WebTestCase
 {
     use ResetDatabaseTrait;
+    use CsrfTestTrait;
 
     private const PASSWORD = 'Haslo1234';
 
@@ -56,7 +57,9 @@ final class AccessControlTest extends WebTestCase
 
     private function login(string $email): void
     {
-        $this->client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'],
+        $this->client->request('POST', '/api/login', server: [
+            'CONTENT_TYPE' => 'application/json',
+        ] + $this->csrfHeader($this->client),
             content: json_encode(['email' => $email, 'password' => self::PASSWORD], JSON_THROW_ON_ERROR));
         self::assertResponseIsSuccessful();
     }
@@ -121,7 +124,7 @@ final class AccessControlTest extends WebTestCase
         $token = $this->client->getCookieJar()->get('BEARER')?->getValue();
         self::assertNotNull($token);
 
-        $this->client->request('POST', '/api/logout');
+        $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
         self::assertResponseStatusCodeSame(204);
         self::assertNull($this->client->getCookieJar()->get('BEARER'), 'Ciasteczko usunięte.');
 
@@ -133,7 +136,7 @@ final class AccessControlTest extends WebTestCase
 
     public function testLogoutWithoutLoginIsHarmless(): void
     {
-        $this->client->request('POST', '/api/logout');
+        $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
         self::assertResponseStatusCodeSame(204);
     }
 }

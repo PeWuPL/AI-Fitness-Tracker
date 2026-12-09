@@ -15,6 +15,10 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        # Publiczny bezstanowy endpoint CSRF: bez firewalla JWT, aby wygasłe/zablokowane ciasteczko BEARER nie zwracało 401.
+        csrf:
+            pattern: ^/api/csrf-token$
+            security: false
         # Logowanie (WF-1.4, WF-1.5): JSON {email, password} → ciasteczko BEARER z tokenem JWT (lexik).
         # Błędne dane: 401 z ogólnym komunikatem; 5 nieudanych prób → blokada na 15 min (429).
         login:
@@ -45,6 +49,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        # Publiczne endpointy uwierzytelniania (/api/csrf-token obsługuje firewall csrf bez uwierzytelniania).
         - { path: ^/api/(login|register|logout)$, roles: PUBLIC_ACCESS }
         # Dokumentacja API (Swagger UI, OpenAPI, konteksty JSON-LD).
         - { path: ^/api(/docs|/contexts/|/?$|/?\.), roles: PUBLIC_ACCESS }

@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 final class RegistrationTest extends WebTestCase
 {
     use ResetDatabaseTrait;
+    use CsrfTestTrait;
 
     private KernelBrowser $client;
 
@@ -26,7 +27,7 @@ final class RegistrationTest extends WebTestCase
             'CONTENT_TYPE' => 'application/ld+json',
             'HTTP_ACCEPT' => 'application/ld+json',
             'HTTP_ACCEPT_LANGUAGE' => $lang,
-        ], content: json_encode($overrides + [
+        ] + $this->csrfHeader($this->client), content: json_encode($overrides + [
                 'email' => 'nowy@example.com',
                 'password' => 'Haslo1234',
                 'repeatPassword' => 'Haslo1234',
