@@ -28,8 +28,9 @@ export function useExerciseTypesManager() {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
 
-    getCollection<ExerciseType>('/api/exercise_types')
+    getCollection<ExerciseType>('/api/exercise_types', undefined, { signal: controller.signal })
       .then((collection) => {
         if (!active) return;
         setState({
@@ -39,7 +40,7 @@ export function useExerciseTypesManager() {
         });
       })
       .catch((err: unknown) => {
-        if (!active) return;
+        if (!active || controller.signal.aborted) return;
         const message =
           err instanceof ApiError && err.status === null
             ? t('errors.network')
@@ -49,6 +50,7 @@ export function useExerciseTypesManager() {
 
     return () => {
       active = false;
+      controller.abort();
     };
   }, [reloadTick]);
 

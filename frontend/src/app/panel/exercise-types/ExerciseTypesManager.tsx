@@ -73,7 +73,7 @@ export default function ExerciseTypesManager() {
 
   return (
     <div>
-      {!formOpen && !loading && !error && (
+      {!formOpen && !loading && !error && exerciseTypes.length > 0 && (
         <button
           type="button"
           className="btn btn-primary w-100 mb-3"
@@ -146,7 +146,7 @@ export default function ExerciseTypesManager() {
                 key={item.id}
                 className="list-group-item d-flex justify-content-between align-items-center gap-2 py-3"
               >
-                <div className="min-w-0">
+                <div className="flex-grow-1 overflow-hidden" style={{ minWidth: 0 }}>
                   <div className="fw-semibold text-truncate">{item.name}</div>
                   <div className="small text-secondary">
                     {t('exerciseTypes.chartTypeSummary', { type: chartLabel })}
@@ -154,7 +154,7 @@ export default function ExerciseTypesManager() {
                       ` · ${formatActivitiesCount(item.activitiesCount)}`}
                   </div>
                 </div>
-                <div className="d-flex flex-none gap-2">
+                <div className="d-flex flex-shrink-0 gap-2">
                   <button
                     type="button"
                     className="btn btn-outline-primary d-inline-flex align-items-center justify-content-center"

@@ -150,6 +150,7 @@ export default function ExerciseTypeForm({
               if (fieldErrors.chartType) {
                 setFieldErrors((prev) => ({ ...prev, chartType: undefined }));
               }
+              if (formError) setFormError(null);
             }}
             aria-invalid={Boolean(fieldErrors.chartType)}
             aria-describedby={fieldErrors.chartType ? 'exercise-type-chart-error' : undefined}
