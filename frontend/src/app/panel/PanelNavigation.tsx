@@ -9,6 +9,7 @@ import styles from './panel.module.css';
 type TabItem = {
   href: string;
   segment: string | null;
+  childSegments?: readonly string[];
   label: TranslationKey;
   icon: ReactNode;
 };
@@ -40,6 +41,7 @@ const tabs: readonly TabItem[] = [
   {
     href: '/panel/about',
     segment: 'about',
+    childSegments: ['exercise-types'],
     label: 'nav.about',
     icon: (
       <>
@@ -56,31 +58,38 @@ export default function PanelNavigation() {
   return (
     <nav aria-label={t('nav.label')} className={styles.navigation}>
       <div className={styles.tabs}>
-        {tabs.map(({ href, segment, label, icon }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={activeSegment === segment ? 'page' : undefined}
-            className={styles.tab}
-          >
-            <span aria-hidden="true" className={styles.iconBadge}>
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={styles.icon}
-              >
-                {icon}
-              </svg>
-            </span>
-            <span className={styles.label}>{t(label)}</span>
-          </Link>
-        ))}
+        {tabs.map(({ href, segment, childSegments, label, icon }) => {
+          const isExact = activeSegment === segment;
+          const isSectionActive =
+            isExact || (activeSegment !== null && Boolean(childSegments?.includes(activeSegment)));
+
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isExact ? 'page' : undefined}
+              data-active={isSectionActive ? 'true' : undefined}
+              className={styles.tab}
+            >
+              <span aria-hidden="true" className={styles.iconBadge}>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={styles.icon}
+                >
+                  {icon}
+                </svg>
+              </span>
+              <span className={styles.label}>{t(label)}</span>
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );
