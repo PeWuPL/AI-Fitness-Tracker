@@ -82,7 +82,7 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 - [x] filtrowanie po zakresie dat i formie (MM)
 - [x] sortowanie po dacie, krokach i spalonych kaloriach (rosnąco/malejąco) (MM)
-- [ ] agregacja danych do wykresu (dzień/tydzień/miesiąc), także dla wielu zmiennych (MM) — jedna zmienna gotowa (`GET /api/activity_chart`), wiele zmiennych: KM3
+- [x] agregacja danych do wykresu (dzień/tydzień/miesiąc), także dla wielu zmiennych (MM) — jedna zmienna: `GET /api/activity_chart`, wiele zmiennych: `GET /api/activity_chart_series`
 
 **Ochrona aplikacji i RODO**
 
@@ -93,11 +93,11 @@ Zadanie bez osoby: „bez osoby”; bez godzin (czerwone tło): „bez godzin”
 
 **Aktywności: statystyki i podsumowania okresowe**
 
-- [ ] zapytania agregujące (SUM, AVG, MAX, COUNT) (MM)
+- [x] zapytania agregujące (SUM, AVG, MAX, COUNT) (MM) — `GET /api/activity_stats`
 
 **Profil użytkownika (API)**
 
-- [ ] Profil użytkownika (MM)
+- [x] Profil użytkownika (MM) — `GET/PATCH /api/me`
 
 ## Frontend — Przygotowanie aplikacji
 
