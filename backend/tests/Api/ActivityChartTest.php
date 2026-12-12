@@ -20,6 +20,7 @@ final class ActivityChartTest extends WebTestCase
 
     private KernelBrowser $client;
     private int $runId;
+    private int $bikeId;
     private int $bobTypeId;
 
     protected function setUp(): void
@@ -50,6 +51,7 @@ final class ActivityChartTest extends WebTestCase
         $em->flush();
 
         $this->runId = (int) $run->getId();
+        $this->bikeId = (int) $bike->getId();
         $this->bobTypeId = (int) $bobType->getId();
 
         $this->client->request('POST', '/api/login', server: [
@@ -159,5 +161,89 @@ final class ActivityChartTest extends WebTestCase
     public function testMeasureListsAreConsistent(): void
     {
         self::assertSame(array_keys(ActivityChartPoint::MEASURES), ActivityChartPoint::MEASURE_NAMES);
+    }
+
+    /** @return array<mixed> */
+    private function series(array $query): array
+    {
+        $this->client->request('GET', '/api/activity_chart_series?'.http_build_query($query + ['from' => '2026-11-01', 'to' => '2026-12-31']), server: [
+            'HTTP_ACCEPT' => 'application/json',
+        ]);
+
+        return json_decode((string) $this->client->getResponse()->getContent(), true) ?? [];
+    }
+
+    public function testSeriesForSeveralExerciseTypesAndMeasures(): void
+    {
+        $data = $this->series([
+            'exerciseTypes' => $this->runId.','.$this->bikeId,
+            'measures' => 'steps,heartRate',
+            'period' => 'month',
+        ]);
+
+        self::assertResponseIsSuccessful();
+        // Formy alfabetycznie (Bieganie, Rower), w każdej miary w kolejności z zapytania.
+        self::assertSame([
+            $this->runId.':steps', $this->runId.':heartRate', $this->bikeId.':steps', $this->bikeId.':heartRate',
+        ], array_column($data, 'key'));
+        self::assertSame(['Bieganie', 'Bieganie', 'Rower', 'Rower'], array_column($data, 'exerciseTypeName'));
+        self::assertSame(['sum', 'avg', 'sum', 'avg'], array_column($data, 'aggregation'));
+        self::assertEquals([
+            ['period' => '2026-11-01', 'value' => 18000, 'count' => 4],
+            ['period' => '2026-12-01', 'value' => 1000, 'count' => 1],
+        ], $data[0]['points']);
+        self::assertEquals([['period' => '2026-11-01', 'value' => 155, 'count' => 4]], $data[1]['points']);
+        self::assertEquals([['period' => '2026-11-01', 'value' => 99999, 'count' => 1]], $data[2]['points']);
+    }
+
+    public function testSeriesPointsMatchSingleChart(): void
+    {
+        $series = $this->series(['exerciseTypes' => (string) $this->runId, 'measures' => 'steps', 'period' => 'week']);
+        $single = $this->range(['measure' => 'steps', 'period' => 'week']);
+
+        self::assertCount(1, $series);
+        self::assertEquals($single, $series[0]['points']);
+    }
+
+    public function testSeriesDefaultsToAllOwnExerciseTypesAndSkipsForeignOnes(): void
+    {
+        self::assertSame(['Bieganie', 'Rower'], array_column($this->series(['measures' => 'steps']), 'exerciseTypeName'));
+
+        $data = $this->series(['exerciseTypes' => $this->bobTypeId.','.$this->bikeId.',999999', 'measures' => 'steps']);
+        self::assertResponseIsSuccessful();
+        self::assertSame([$this->bikeId.':steps'], array_column($data, 'key'), 'Cudza i nieistniejąca forma pominięte.');
+    }
+
+    public function testSeriesValidatesParameters(): void
+    {
+        $data = $this->series(['exerciseTypes' => '1,abc', 'measures' => 'steps,tetno', 'period' => 'rok']);
+        self::assertResponseStatusCodeSame(422);
+        self::assertEqualsCanonicalizing(['exerciseTypes', 'measures', 'period'], array_column($data['violations'], 'propertyPath'));
+
+        $this->series(['exerciseTypes' => implode(',', range(1, 11)), 'measures' => 'steps']);
+        self::assertResponseStatusCodeSame(422, 'Najwyżej 10 form.');
+
+        $this->series([]);
+        self::assertResponseStatusCodeSame(422, 'Miary są wymagane.');
+    }
+
+    public function testSeriesRequiresLogin(): void
+    {
+        $this->client->request('POST', '/api/logout', server: $this->csrfHeader($this->client));
+        $this->series(['measures' => 'steps']);
+
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testSeriesJsonLdFormatUsedByFrontend(): void
+    {
+        $this->client->request('GET', '/api/activity_chart_series?'.http_build_query([
+            'exerciseTypes' => (string) $this->runId, 'measures' => 'steps', 'period' => 'month', 'from' => '2026-11-01', 'to' => '2026-12-31',
+        ]), server: ['HTTP_ACCEPT' => 'application/ld+json']);
+
+        self::assertResponseIsSuccessful();
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true);
+        self::assertSame(1, $data['totalItems']);
+        self::assertSame(['period' => '2026-11-01', 'value' => 18000, 'count' => 4], array_intersect_key($data['member'][0]['points'][0], ['period' => 0, 'value' => 0, 'count' => 0]));
     }
 }

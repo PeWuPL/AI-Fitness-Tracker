@@ -26,7 +26,7 @@ class ExerciseType implements OwnedByUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['exercise_type:read', 'activity:read'])]
+    #[Groups(['exercise_type:read', 'activity:read', 'user:read'])]
     private ?int $id = null;
 
     #[ORM\ManyToOne]
@@ -37,7 +37,7 @@ class ExerciseType implements OwnedByUserInterface
     #[ORM\Column(name: 'nazwa', length: 100, options: ['collation' => 'NOCASE'])]
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
-    #[Groups(['exercise_type:read', 'activity:read'])]
+    #[Groups(['exercise_type:read', 'activity:read', 'user:read'])]
     private ?string $name = null;
 
     #[ORM\Column(name: 'typ_wykresu', length: 30)]

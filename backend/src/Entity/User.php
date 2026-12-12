@@ -2,7 +2,11 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
 use App\Enum\AccountStatus;
+use App\State\CurrentUserProvider;
 use App\Repository\UserRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -14,6 +18,20 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
+/**
+ * Profil zalogowanego użytkownika (WF-10.1, WF-10.3): GET/PATCH /api/me.
+ * Zmienne: imię, wiek, waga, wzrost, ulubiona forma ćwiczenia. E-mail, hasło i status — tylko do odczytu / ukryte.
+ */
+#[ApiResource(
+    shortName: 'Profile',
+    operations: [
+        new Get(uriTemplate: '/me', provider: CurrentUserProvider::class, description: 'Profil zalogowanego użytkownika.'),
+        // read: true — bez zmiennych w URL API Platform domyślnie nie wczytuje obiektu przed PATCH.
+        new Patch(uriTemplate: '/me', provider: CurrentUserProvider::class, read: true, description: 'Edycja profilu (imię, wiek, waga, wzrost, ulubiona forma).'),
+    ],
+    normalizationContext: ['groups' => ['user:read']],
+    denormalizationContext: ['groups' => ['user:write']],
+)]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'uzytkownik')]
 #[UniqueEntity(fields: ['email'], message: 'user.email.unique')]
@@ -41,24 +59,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(name: 'imie', length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'user:write'])]
     private ?string $firstName = null;
 
     #[ORM\Column(name: 'wiek', nullable: true)]
     #[Assert\Range(min: 1, max: 120)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'user:write'])]
     private ?int $age = null;
 
     #[ORM\Column(name: 'waga', type: Types::DECIMAL, precision: 5, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Range(min: 1, max: 500)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'user:write'])]
     private ?string $weight = null;
 
     #[ORM\Column(name: 'wzrost', type: Types::DECIMAL, precision: 5, scale: 2, nullable: true)]
     #[Assert\Type('numeric')]
     #[Assert\Range(min: 30, max: 300)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'user:write'])]
     private ?string $height = null;
 
     #[ORM\Column(name: 'data_rejestracji', type: Types::DATETIME_IMMUTABLE)]
@@ -67,7 +85,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'ulubiona_forma_id', nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'user:write'])]
     private ?ExerciseType $favoriteExerciseType = null;
 
     public function getId(): ?int { return $this->id; }

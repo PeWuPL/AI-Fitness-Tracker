@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Punkt wykresu jednej miary jednej formy ćwiczenia (WF-4.1–4.3, WF-5.2), zagregowany po dniu / tygodniu / miesiącu.
- * Przesuwanie wykresu (WF-4.2) = inny zakres from/to. Wiele zmiennych naraz: KM3.
+ * Przesuwanie wykresu (WF-4.2) = inny zakres from/to. Wiele zmiennych naraz: ActivityChartSeries.
  */
 #[ApiResource(
     shortName: 'ActivityChart',
